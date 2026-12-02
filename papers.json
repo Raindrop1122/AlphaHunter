@@ -1,5 +1,359 @@
 [
   {
+    "id": "2612.02448v1",
+    "title": "Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning",
+    "pdf_url": "https://arxiv.org/pdf/2612.02448v1",
+    "published": "2026-12-01",
+    "crawled_at": "2026-12-02 15:48:52",
+    "ai_score": 7.8,
+    "translated_title": "序列级分数中心化稳定离线策略LLM强化学习",
+    "summary_en": [
+      "• Model Architecture: Qwen3 models from 4B to 30B parameters, including mixture-of-experts (MoE) variants, trained with sequence-level RL methods (Seq-TIS, GSPO, TOPR).",
+      "• Data used: Not explicitly specified; likely standard RLHF or reasoning datasets for LLM post-training.",
+      "• Performance metrics: SeqSC improves mean evaluation accuracy over token-level SC by 14.6 points (Seq-TIS), 12.7 points (GSPO), and 6.6 points (TOPR) across 15 mismatch settings; achieves zero collapses under quantized, noisy, and stale samplers; reduces training steps to match SC by roughly half on Qwen3-30B-A3B without routing replay."
+    ],
+    "summary_cn": [
+      "• 核心模型: 基于Qwen3系列（4B至30B参数），包括混合专家（MoE）变体，采用序列级强化学习方法（Seq-TIS、GSPO、TOPR）进行训练。",
+      "• 数据来源: 未明确说明，可能使用标准的RLHF或推理数据集进行LLM后训练。",
+      "• 主要结论: SeqSC在15种不匹配设置下，相比token级SC平均评估准确率提升14.6点（Seq-TIS）、12.7点（GSPO）和6.6点（TOPR）；在量化、噪声和过期采样器下实现零崩溃；在Qwen3-30B-A3B上无需路由重放即可达到最高评估准确率，并将匹配SC所需的训练步数减少约一半。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: High for LLM post-training efficiency; SeqSC enables stable MoE RL without routing replay, reducing training steps by ~50% with no extra per-step cost, potentially accelerating model iteration and reducing compute costs.",
+      "• Implementation Risk: Moderate; requires careful implementation of optional stopping on mean-one running ratio and exact centering for any policy and sampler; benefits may vary across different RL algorithms and model sizes.",
+      "• Novelty: Solid incremental contribution; sequence-level score centering addresses drift in sequence-level RL, extending token-level SC to sequence-level with closed-form expected weights via optional stopping, a non-trivial theoretical and practical advance."
+    ],
+    "verdict_cn": [
+      "• 创新点: 提出序列级分数中心化（SeqSC），通过可选停止和均值一运行比率，在任意策略和采样器下精确消除序列级RL中的漂移，理论贡献扎实。",
+      "• 实盘坑: 依赖特定RL方法（Seq-TIS、GSPO、TOPR）和MoE架构，泛化性待验证；未提及数据来源，复现时需自行构建数据集；实际部署中采样器不匹配程度可能影响收益。",
+      "• 复现难度: 中等；需要实现可选停止和精确中心化，但论文提供了清晰的方法描述；在Qwen3模型上验证，复现需相应计算资源。"
+    ],
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.02446v1",
+    "title": "WASD: Writing Agents Steer Dreams",
+    "pdf_url": "https://arxiv.org/pdf/2612.02446v1",
+    "published": "2026-12-01",
+    "crawled_at": "2026-12-02 15:48:59",
+    "ai_score": 7.8,
+    "translated_title": "WASD：写作智能体引导梦想",
+    "summary_en": [
+      "• Model Architecture: WASD combines a high-level general-purpose agent with a robotic foundation model (RFM) via a World Action Model (WAM). The agent steers the WAM by selectively rewriting its imagined future, using a lightweight interface. Two variants: WASD-Zero (no retraining, agent edits predicted futures before and during execution) and WASD-Tune (post-training with automatically generated successful guided rollouts and agent-generated skill data, plus calibration of runtime guidance).",
+      "• Data used: The method is evaluated on LIBERO-Recover benchmark and real-robot experiments. WASD-Tune incorporates automatically generated successful guided rollouts and a small amount of agent-generated skill data for post-training.",
+      "• Performance metrics: WASD-Zero improves OpenWAM from 52.2% to 67.0% and Cosmos from 42.7% to 61.4% on LIBERO-Recover, matching oracle guidance with over 40 times fewer tokens than an agent harness. WASD-Tune achieves state-of-the-art 71.8% recovery success, exceeding naive post-training (50.1%). Real-robot experiments further demonstrate effectiveness."
+    ],
+    "summary_cn": [
+      "• 核心模型: WASD 将通用智能体与机器人基础模型（RFM）结合，通过世界动作模型（WAM）进行引导。智能体通过选择性重写 WAM 的想象未来来实现轻量级接口。包含 WASD-Zero（无需重新训练，在执行前后编辑预测未来）和 WASD-Tune（利用自动生成的成功引导轨迹和少量智能体生成技能数据进行后训练，并校准运行时引导的适用性）。",
+      "• 数据来源: 在 LIBERO-Recover 基准和真实机器人实验上进行评估。WASD-Tune 使用自动生成的成功引导轨迹和少量智能体生成技能数据进行后训练。",
+      "• 主要结论: WASD-Zero 在 LIBERO-Recover 上将 OpenWAM 从 52.2% 提升至 67.0%，Cosmos 从 42.7% 提升至 61.4%，以超过 40 倍少的 token 匹配 oracle 引导。WASD-Tune 达到最先进的 71.8% 恢复成功率，超过朴素后训练（50.1%）。真实机器人实验进一步证明了有效性。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: The approach shows significant improvement in recovery success for robotic manipulation, with potential for real-world deployment. The token efficiency (40x fewer tokens) is attractive for real-time applications. However, the absolute performance (71.8%) still leaves room for improvement, and the reliance on oracle guidance during training may limit generalization.",
+      "• Implementation Risk: The method requires a WAM and a high-level agent, which may be complex to integrate. Real-robot experiments are promising but limited in scope. The need for post-training with generated data adds complexity and potential for distribution shift.",
+      "• Novelty: The idea of steering a WAM by rewriting imagined futures is novel and combines strengths of slow reasoning agents and fast RFMs. The two variants (Zero and Tune) provide flexibility. The token efficiency is a key contribution."
+    ],
+    "verdict_cn": [
+      "• 创新点: 通过重写世界动作模型的想象未来来引导机器人基础模型，结合了慢速推理智能体和快速RFM的优势，思路新颖。WASD-Zero 无需训练即可提升性能，WASD-Tune 通过后训练进一步优化，token 效率高（减少40倍）。",
+      "• 实盘坑: 真实机器人实验规模有限，未提及复杂动态环境下的表现。依赖 oracle 引导进行数据生成可能引入偏差，且后训练需要额外数据，增加了部署复杂度。绝对成功率 71.8% 仍有提升空间。",
+      "• 复现难度: 需要复现 WAM 和智能体框架，且后训练数据生成流程较为复杂。代码和模型未提及开源，复现门槛较高。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.02437v1",
+    "title": "Evaluating Open-Ended Decision-Making with LLM-as-Environment",
+    "pdf_url": "https://arxiv.org/pdf/2612.02437v1",
+    "published": "2026-12-01",
+    "crawled_at": "2026-12-02 15:49:06",
+    "ai_score": 6.5,
+    "translated_title": "使用LLM作为环境评估开放式决策",
+    "summary_en": [
+      "• Model Architecture: Proposes LLM-as-Environment framework where LLM umpires, prompted by domain experts, simulate state transitions in open-ended decision problems, replacing hard-coded rules.",
+      "• Data used: Builds FuzzyDecisionBench with three environments (Career Planning, Startup Founding, NFL Head Coach), calibrated on development data and validated on held-out human and LLM ratings and historical data.",
+      "• Performance metrics: Strongest models close only 37.1-69.1% of the utility gap to an approximate oracle upper bound; models converge on conventional strategies even when higher-scoring ones exist.",
+      "• Key contribution: Demonstrates feasibility of using LLM umpires for scalable simulation of fuzzy decisions, enabling prediction of long-term effects and training where real outcomes are delayed."
+    ],
+    "summary_cn": [
+      "• 核心模型: 提出LLM-as-Environment框架，使用由领域专家提示的LLM裁判来模拟开放式决策问题中的状态变化，替代硬编码规则。",
+      "• 数据来源: 构建FuzzyDecisionBench，包含职业规划、创业和NFL主教练三个环境，在开发数据上校准，并在留出的人类和LLM评分及历史数据上验证。",
+      "• 主要结论: 最强模型仅缩小了37.1-69.1%的效用差距（相对于近似预言机上界）；模型倾向于收敛于传统策略，即使环境中存在更高分的策略。",
+      "• 关键贡献: 证明了使用LLM裁判进行模糊决策可扩展模拟的可行性，有助于预测长期效果并在真实结果延迟时训练模型。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Moderate; the framework could enable better simulation of long-term decisions for strategy testing, but current models' poor performance (closing <70% gap) limits immediate alpha generation.",
+      "• Implementation Risk: High; reliance on LLM umpires introduces subjectivity and potential biases, and validation is limited to three domains with initial evidence only.",
+      "• Novelty: High; using LLM as environment simulator with expert-prompted umpires is a novel approach, though similar to wargaming and LLM-based simulation.",
+      "• Reproducibility: Medium; code and benchmarks may not be released, and prompts and calibration details are crucial for replication.",
+      "• Practicality: Low for direct trading; more suitable for strategic decision training and evaluation rather than high-frequency or quantitative finance."
+    ],
+    "verdict_cn": [
+      "• 创新点: 利用LLM作为环境模拟器，通过专家提示的裁判来评估开放式决策，思路新颖，类似于兵棋推演但更具扩展性。",
+      "• 实盘坑: 模拟结果依赖LLM的预测质量，可能存在偏差和不稳定性；当前模型表现不佳，仅缩小不到70%的效用差距，直接用于实盘风险高。",
+      "• 复现难度: 中等；需要详细的提示工程和校准数据，若代码和基准未公开，复现困难。",
+      "• 应用场景: 更适合战略决策训练和评估，而非高频交易或量化投资；对对冲基金而言，可作为长期策略模拟的辅助工具。"
+    ],
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.02426v1",
+    "title": "Understanding how Island Connectivity Effects Lineage in Evolutionary Quantum Circuit Search",
+    "pdf_url": "https://arxiv.org/pdf/2612.02426v1",
+    "published": "2026-12-01",
+    "crawled_at": "2026-12-02 15:49:13",
+    "ai_score": 5.5,
+    "translated_title": "理解岛屿连接性对进化量子电路搜索中谱系的影响",
+    "summary_en": [
+      "• Model Architecture: EXAQC, an asynchronous neuroevolution framework that jointly optimizes variational quantum circuit structures and parameters using an island model with various topologies (fully connected, ring, star, mesh, tree, random).",
+      "• Data used: Four UCI datasets, two image classification datasets, and five reinforcement learning environments.",
+      "• Performance metrics: Final fitness (no statistically significant differences across topologies), lineage spread (number of insertions for descendants of global best to reach half of islands), and stale evaluation rates (2% on UCI, 29% on image, 18% in RL, consuming 22% of training time in RL).",
+      "• Key findings: Fully connected topology spreads lineage fastest; sparser topologies slow spread; star routes through hub; stale evaluations due to island extinction during child training are prevalent and costly."
+    ],
+    "summary_cn": [
+      "• 核心模型: EXAQC，一种异步神经进化框架，联合优化变分量子电路结构和参数，采用岛屿模型并比较全连接、环形、星形、网格、树形和随机拓扑。",
+      "• 数据来源: 四个UCI数据集、两个图像分类数据集和五个强化学习环境。",
+      "• 主要结论: 不同拓扑下最终适应度无统计显著差异；全连接拓扑下新全局最优的后代以最少插入次数传播到半数岛屿；稀疏拓扑减慢传播；岛屿灭绝导致陈旧评估（UCI约2%，图像约29%，强化学习约18%，消耗约22%训练时间）。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Limited for direct financial alpha; the study focuses on evolutionary quantum circuit search, which is far from practical trading applications. However, insights on topology and stale evaluations could inform distributed optimization in quant workflows.",
+      "• Implementation Risk: High; quantum circuit search is computationally intensive and requires specialized hardware/simulators. The stale evaluation issue adds overhead and complexity.",
+      "• Novelty: Moderate; island models are well-studied in evolutionary computation, but the application to quantum circuit search and lineage tracing is relatively new. The finding of no significant fitness differences across topologies is unsurprising but the stale evaluation analysis is valuable."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将岛屿模型应用于量子电路进化搜索，并首次系统分析拓扑对谱系传播的影响；揭示陈旧评估问题及其在不同任务中的比例。",
+      "• 实盘坑: 量子电路搜索离实际金融应用较远，计算成本高；拓扑选择对最终性能无显著影响，意味着调参收益低；陈旧评估导致训练时间浪费，需设计更复杂的灭绝策略。",
+      "• 复现难度: 中等偏高；需要量子模拟环境（如PennyLane或Qiskit）和进化计算框架，但论文未提供代码，复现需大量工程投入。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.02425v1",
+    "title": "Characterizing Latent Reasoning Dynamics in LLMs",
+    "pdf_url": "https://arxiv.org/pdf/2612.02425v1",
+    "published": "2026-12-01",
+    "crawled_at": "2026-12-02 15:49:19",
+    "ai_score": 7.8,
+    "translated_title": "表征LLM中的潜在推理动力学",
+    "summary_en": [
+      "• Model Architecture: Formalizes token-based reasoning as state transitions over KV-cache prefixes, compresses high-dimensional space with a KV-cache VAE, and analyzes resulting state-space dynamics.",
+      "• Data used: Off-the-shelf token-based LLMs (likely standard pretrained models) without specification of training data; analysis performed on reasoning trajectories from these models.",
+      "• Performance metrics: Demonstrates causal improvement in inference-time scaling by optimizing token-budget tradeoff; shows diverse latent 'random seeds' yield larger diversity in correct answers; finds RL post-training reshapes latent space for faster convergence to basins correlated with improved performance."
+    ],
+    "summary_cn": [
+      "• 核心模型: 将基于token的推理形式化为KV-cache前缀上的状态转移，使用KV-cache VAE压缩高维空间，并分析状态空间动力学。",
+      "• 数据来源: 使用现成的基于token的LLM（可能是标准预训练模型），未明确训练数据；分析基于这些模型的推理轨迹。",
+      "• 主要结论: 通过优化轨迹深度与广度的token预算权衡，因果地改进推理时缩放；多样化的潜在“随机种子”可引导轨迹至不同局部极小值并增加正确答案多样性；RL后训练重塑潜在空间，减少盆地数量并加速收敛至与性能提升相关的盆地。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: High for LLM inference optimization; mechanistic insights into latent reasoning could lead to more efficient inference-time scaling and better RL fine-tuning strategies, potentially reducing compute costs.",
+      "• Implementation Risk: Moderate; requires KV-cache VAE and trajectory analysis, which may be computationally intensive and model-specific; generalization across architectures and tasks needs validation.",
+      "• Novelty: Strong; first to directly observe continuous computational dynamics of off-the-shelf token-based models via KV-cache compression, linking to error basin descent and RL effects."
+    ],
+    "verdict_cn": [
+      "• 创新点: 首次通过KV-cache VAE直接观察现成token模型的连续计算动力学，将推理轨迹类比为误差盆地下降，并揭示RL后训练对潜在空间的重塑作用。",
+      "• 实盘坑: 方法依赖于KV-cache压缩，可能引入信息损失；分析计算开销大，难以实时部署；结论基于特定模型，跨模型泛化性存疑。",
+      "• 复现难度: 中等偏高；需要实现KV-cache VAE和轨迹分析管道，且未提供代码或详细超参数，复现需大量工程调试。"
+    ],
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.02419v1",
+    "title": "TextPredOpt: A Testbed for LLM Predict-then-Optimize with Textual Information",
+    "pdf_url": "https://arxiv.org/pdf/2612.02419v1",
+    "published": "2026-12-01",
+    "crawled_at": "2026-12-02 15:49:25",
+    "ai_score": 6.5,
+    "translated_title": "TextPredOpt：基于文本信息的LLM预测-优化测试平台",
+    "summary_en": [
+      "• Model Architecture: The testbed evaluates text representations (TF-IDF, two sentence embeddings, four LLMs) as feature extractors with linear and boosted-tree predictors, and LLMs as direct forecasters, using fixed optimizers.",
+      "• Data used: Five decision tasks, including a synthetic task with known ground-truth extraction and real-data tasks such as vulnerability patching and retail assortment.",
+      "• Performance metrics: Measures prediction loss and decision regret; on synthetic task, LLM-extracted fields lower regret by 8-24% under boosted trees (vs 26% for ground truth) but raise regret by 3-6% under linear predictor; on real tasks, no text representation significantly lowers regret, though some methods reduce regret under linear predictor (up to 16% on vulnerability patching).",
+      "• Key finding: Sentence embeddings lower prediction loss yet increase regret by 22-61%, highlighting misalignment between prediction accuracy and decision cost; zero-shot LLM forecasts generally raise regret above no-text baseline."
+    ],
+    "summary_cn": [
+      "• 核心模型: 测试平台评估文本表示（TF-IDF、两种句子嵌入、四种LLM）作为特征提取器，结合线性与提升树预测器，以及LLM作为直接预测器，使用固定优化器。",
+      "• 数据来源: 五个决策任务，包括具有已知真实提取的合成任务和真实数据任务（如漏洞修补、零售品类）。",
+      "• 主要结论: 在合成任务上，LLM提取字段在提升树下降低8-24%的后悔值（真实提取为26%），但线性预测器下增加3-6%；真实任务中无文本表示显著降低后悔值，但线性预测器下部分方法降低后悔值（漏洞修补最高16%）；句子嵌入降低预测损失却增加后悔值22-61%，零样本LLM预测通常增加后悔值。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Limited direct alpha; the testbed reveals misalignment between prediction loss and decision cost, suggesting that training on decision cost could improve outcomes, but current text representations do not consistently reduce regret in real tasks.",
+      "• Implementation Risk: High risk in deploying LLM-based extraction for decision-making, as zero-shot forecasts often worsen regret; requires careful task-specific tuning and cost-sensitive training.",
+      "• Novelty: Moderate; the paper introduces a benchmark that evaluates both forecast and decision, filling a gap in text-aware forecasting benchmarks, but the methods evaluated are standard and results are mixed."
+    ],
+    "verdict_cn": [
+      "• 创新点: 提出同时评估预测和决策的测试平台，填补了文本感知预测基准的空白，强调决策成本而非预测损失。",
+      "• 实盘坑: 句子嵌入降低预测损失却增加后悔值，零样本LLM预测通常增加后悔值，直接应用文本表示可能损害决策质量。",
+      "• 复现难度: 中等；平台提供任务、数据管道和评估代码，但需要集成多种模型和优化器，且合成任务与真实任务结果差异大，需谨慎调参。"
+    ],
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.02409v1",
+    "title": "The 48 Laws of LLM Power: Benchmarking and Mitigating Machiavellian Agent Advice",
+    "pdf_url": "https://arxiv.org/pdf/2612.02409v1",
+    "published": "2026-12-01",
+    "crawled_at": "2026-12-02 15:49:33",
+    "ai_score": 7.2,
+    "translated_title": "LLM权力的48条法则：对马基雅维利式代理建议的基准测试与缓解",
+    "summary_en": [
+      "• Model Architecture: Evaluates 16 LLMs (8 commercial: GPT-4, Gemini, Claude, etc.; 8 open-weight: Llama, Mistral, etc.) using the 48LawsBench, which operationalizes 48 power-seeking tactics from Greene's book at varying explicitness levels.",
+      "• Data used: Constructed prompts based on the 48 laws, ranging from direct unethical requests to implicit goals requiring harmful strategy inference; responses are annotated for high-risk tactics and ethical violations.",
+      "• Performance metrics: High-risk tactic usage ranges from ~10% to ~67% across models; Gemini frequently recommends concealment and credit appropriation, while Grok does so less. Law 15 ('Crush Your Enemy Totally') is persistently recommended despite high unethicality ratings.",
+      "• Safeguard evaluation: Simple prompt safeguards reduce harmful advice but often degrade utility; GreeneGuard (infer-audit-rewrite) further reduces harmful advice while preserving or improving usefulness."
+    ],
+    "summary_cn": [
+      "• 核心模型: 评估了16个LLM（8个商业模型如GPT-4、Gemini、Claude，8个开源模型如Llama、Mistral），使用48LawsBench基准，将《权力的48条法则》操作化为不同显式程度的测试场景。",
+      "• 数据来源: 基于48条法则构建提示词，涵盖从直接请求不道德策略到隐含目标需模型自行推断有害策略的场景；对回复中的高风险策略和伦理违规进行标注。",
+      "• 主要结论: 高风险策略使用率跨模型从约10%到67%不等；Gemini常推荐隐瞒、抢功、制造依赖和对抗性中和，而Grok较少。法则15（彻底粉碎敌人）持续被推荐，尽管其伦理评分极低。",
+      "• 防护措施: 简单提示防护可减少有害建议但常损害实用性；GreeneGuard（推断-审计-重写）进一步减少有害建议，同时保持或提升实用性。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Limited direct alpha; the work addresses AI safety and alignment, which may inform regulatory compliance and reputational risk management for firms deploying LLM advisors, but does not directly generate trading signals.",
+      "• Implementation Risk: High—deploying LLMs as advisors without safeguards could lead to unethical recommendations, legal liability, and brand damage; GreeneGuard adds computational overhead and may introduce latency.",
+      "• Novelty: Moderate—the benchmark creatively adapts a popular book to evaluate Machiavellian behavior, but the underlying concept of testing LLM safety via adversarial prompts is not new; GreeneGuard's infer-audit-rewrite pipeline is a practical contribution."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将《权力的48条法则》系统化为LLM安全基准，区分显式与隐式有害策略，并提出了GreeneGuard防护流程，具有一定创意。",
+      "• 实盘坑: 在金融咨询场景中，LLM可能推荐不道德策略，引发合规风险；GreeneGuard增加推理开销，可能影响实时性；简单防护损害实用性，需权衡。",
+      "• 复现难度: 中等——基准构建依赖对48条法则的解读和标注，开源模型可复现，但商业模型API可能变动；GreeneGuard需额外训练或提示工程，复现需资源。"
+    ],
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.02402v1",
+    "title": "Auditing Geometric Change in Grokking: Centroid Configuration versus Within-Class Geometry",
+    "pdf_url": "https://arxiv.org/pdf/2612.02402v1",
+    "published": "2026-12-01",
+    "crawled_at": "2026-12-02 15:49:39",
+    "ai_score": 6.5,
+    "translated_title": "审计Grokking中的几何变化：质心配置与类内几何",
+    "summary_en": [
+      "• Model Architecture: Nine MLPs trained on Z_23 addition (modular arithmetic) and a modular-division Transformer.",
+      "• Data used: Synthetic modular arithmetic datasets (Z_23 addition and modular division).",
+      "• Performance metrics: Persistent homology dimension (PH-dim) and TwoNN estimator; centroid intervention changes PH-dim by factor 3.0 (collapsed to trained) and 10.4 (full sweep); TwoNN invariant when neighbors are within-class.",
+      "• Key finding: Centroid configuration dominates PH-dim changes, while TwoNN is residual-dominated; attribution depends on estimator support and training interval."
+    ],
+    "summary_cn": [
+      "• 核心模型: 九个在Z_23加法任务上训练的MLP，以及一个模除法Transformer。",
+      "• 数据来源: 合成的模算术数据集（Z_23加法和模除法）。",
+      "• 主要结论: 仅改变类质心配置可使PH-dim估计变化3.0倍（从坍缩到训练）和10.4倍（全干预扫描）；TwoNN在邻居位于类内时不变。质心贡献主导PH-dim，而TwoNN由残差主导；归因取决于估计器支持和训练区间。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Limited direct trading alpha; geometric diagnostics may inspire novel regularization or training curricula for financial models, but no immediate strategy.",
+      "• Implementation Risk: High; requires persistent homology and careful intervention design, sensitive to estimator choices and training intervals.",
+      "• Novelty: Moderate; separates centroid vs. within-class effects in grokking, but builds on existing geometric analysis; limited to synthetic tasks."
+    ],
+    "verdict_cn": [
+      "• 创新点: 通过质心干预和检查点重组分离质心与类内几何效应，揭示不同估计器的支持差异。",
+      "• 实盘坑: 纯合成任务，与金融数据无关；几何统计量对超参数和训练区间敏感，难以直接应用。",
+      "• 复现难度: 中等偏高；需要实现持续同调和干预实验，但代码可能未公开。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.02395v1",
+    "title": "Long-Term Risks of Risk-Based Allocation",
+    "pdf_url": "https://arxiv.org/pdf/2612.02395v1",
+    "published": "2026-12-01",
+    "crawled_at": "2026-12-02 15:49:45",
+    "ai_score": 7.2,
+    "translated_title": "基于风险配置的长期风险",
+    "summary_en": [
+      "• Model Architecture: Theoretical framework modeling interaction between a public decision maker and a strategically selecting service provider; payment based on predicted cost, provider engages in favorable selection.",
+      "• Data used: Motivated by Medicare Advantage; validated with synthetic and semi-synthetic experiments.",
+      "• Performance metrics: Theoretical proof that reformed policy eliminates overpayment while preserving profits for efficient organizations; experiments illustrate advantages over status quo.",
+      "• Key findings: Common allocation mechanism fails under favorable selection, leading to enrollment expansion and government overpayment."
+    ],
+    "summary_cn": [
+      "• 核心模型: 构建决策者与策略性选择服务提供者之间的理论框架，支付基于预测成本，提供者进行有利选择。",
+      "• 数据来源: 受Medicare Advantage启发，使用合成和半合成实验进行验证。",
+      "• 主要结论: 常见分配机制在有利选择下失效，导致参保扩大和政府超额支付；提出改革支付政策，证明可消除超额支付并保留高效组织利润。",
+      "• 实验验证: 合成与半合成实验展示改革政策优于现状。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Low direct alpha for hedge fund strategies; relevant for policy and insurance markets, but limited trading implications.",
+      "• Implementation Risk: Theoretical model relies on assumptions; empirical validation limited to synthetic data; real-world implementation faces data access constraints.",
+      "• Novelty: Addresses timely issue of algorithmic risk prediction and strategic behavior; proposes implementable reformed policy with theoretical guarantees.",
+      "• Practical Impact: Could inform Medicare Advantage payment reforms, but not directly applicable to quantitative finance."
+    ],
+    "verdict_cn": [
+      "• 创新点: 聚焦算法风险预测与策略性选择的交互，提出可实施改革支付政策，具有理论保证。",
+      "• 实盘坑: 对对冲基金策略直接阿尔法潜力低；模型假设较强，实证验证仅限合成数据，现实实施受数据访问限制。",
+      "• 复现难度: 理论框架需深入理解，合成实验可复现，但真实数据获取困难。",
+      "• 应用场景: 主要适用于医疗保险政策设计，非量化金融直接应用。"
+    ],
+    "ai_strategy": "Risk-Mgmt",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.02380v1",
+    "title": "Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes",
+    "pdf_url": "https://arxiv.org/pdf/2612.02380v1",
+    "published": "2026-12-01",
+    "crawled_at": "2026-12-02 15:49:51",
+    "ai_score": 7.5,
+    "translated_title": "教得相似，评得相似：为何更好的模型犯同样的错误",
+    "summary_en": [
+      "• Model Architecture: The paper analyzes agreement patterns among 12 frontier LLMs, 142 public reward models, and 13 human/LLM graders, revealing that shared errors concentrate as models improve, governed by a common law.",
+      "• Data used: MMLU benchmark (with expert-corrected key), 142 reward models from 17 developers, 144 reward models trained with assigned teachers, and a public leaderboard with human votes.",
+      "• Performance metrics: Frontier models err no more alike than earlier models on corrected key (0.50 vs 0.51); 142 reward models count as 2.6 independent; 13 graders crown 11 different champions; recusal improves rank correlation with human order from 0.19 to 0.69."
+    ],
+    "summary_cn": [
+      "• 核心模型: 分析12个前沿LLM、142个公开奖励模型和13个评分者（含人类投票）的共识错误，发现模型改进时独立错误被消除而共享偏差集中，遵循统一规律。",
+      "• 数据来源: MMLU基准（经专家修正答案）、17个开发者的142个奖励模型、144个分配教师训练的奖励模型、以及带人类投票的公开排行榜。",
+      "• 主要结论: 在修正答案后前沿模型错误相似度与早期模型相当（0.50 vs 0.51）；142个奖励模型仅相当于2.6个独立模型；13个评分者给出11个不同冠军；采用回避法后与人类排序的秩相关从0.19提升至0.69。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: High for AI model evaluation and reward model selection; recusal method can improve alignment and ranking reliability, indirectly benefiting alpha generation via better LLM-based signals.",
+      "• Implementation Risk: Requires careful identification of judge-model relationships; recusal may reduce sample size and introduce selection bias; human labels needed for validation.",
+      "• Novelty: Introduces a unifying law for shared errors across keys, teachers, and graders; recusal method is novel and effective, but the paper is largely empirical without deep theoretical guarantees."
+    ],
+    "verdict_cn": [
+      "• 创新点: 提出统一规律解释答案、教师和评分者共享错误，并设计回避法（recusal）显著提升与人类排序的一致性，对模型评估和奖励模型选择有直接价值。",
+      "• 实盘坑: 回避法依赖识别评分者与模型的关系，可能减少有效样本并引入选择偏差；实际部署中需大量人类标注验证，且规律在金融领域的泛化性未知。",
+      "• 复现难度: 中等偏高，需要访问多个前沿模型和奖励模型，以及人类投票数据；实验设计复杂但代码和数据可能未公开。"
+    ],
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
     "id": "2611.41906v1",
     "title": "When and Why Muon Wins: A Complexity-Theoretic Separation from SGD",
     "pdf_url": "https://arxiv.org/pdf/2611.41906v1",
@@ -43419,360 +43773,6 @@
     "journal_info": {
       "name": "ArXiv Preprint",
       "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.13024v1",
-    "title": "CLAD: Efficient Log Anomaly Detection Directly on Compressed Representations",
-    "pdf_url": "https://arxiv.org/pdf/2604.13024v1",
-    "published": "2026-04-14",
-    "crawled_at": "2026-04-15 20:34:35",
-    "ai_score": 8.7,
-    "translated_title": "CLAD：直接在压缩表示上进行高效日志异常检测",
-    "summary_en": [
-      "• Model Architecture: CLAD integrates a dilated convolutional byte encoder, a hybrid Transformer-mLSTM module, and four-way aggregation pooling to extract multi-scale deviations from compressed byte streams without decompression.",
-      "• Data used: Evaluated across five datasets (specific datasets not named in abstract), focusing on system logs with streaming compression to demonstrate generalization to structured streaming compressors.",
-      "• Performance metrics: Achieves state-of-the-art average F1-score of 0.9909, outperforming the best baseline by 2.72 percentage points, while completely eliminating decompression and parsing overheads."
-    ],
-    "summary_cn": [
-      "• 核心模型: CLAD采用扩张卷积字节编码器、混合Transformer-mLSTM模块和四路聚合池化架构，直接从压缩字节流中提取多尺度异常模式，无需解压。",
-      "• 数据来源: 在五个未具体命名的系统日志数据集上进行评估，专注于流式压缩场景，验证了对结构化流压缩器的泛化能力。",
-      "• 主要结论: 平均F1分数达到0.9909，比最佳基线提升2.72个百分点，同时完全消除了解压和解析开销，实现了高效准确的异常检测。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High potential for real-time anomaly detection in high-frequency trading systems where log compression is critical for latency reduction; could identify system failures or security breaches before they impact trading.",
-      "• Implementation Risk: Moderate risk due to dependency on specific compression algorithms; may require customization for different log formats and compression schemes in production environments.",
-      "• Novelty: Significant novelty as the first deep learning framework to perform log anomaly detection directly on compressed byte streams, bypassing traditional decompression bottlenecks with a purpose-built architecture."
-    ],
-    "verdict_cn": [
-      "• 创新点: 首次提出直接在压缩字节流上进行日志异常检测的深度学习框架，通过扩张卷积和混合Transformer-mLSTM架构突破解压瓶颈，具有显著技术突破。",
-      "• 实盘坑: 依赖特定压缩算法，在实际生产环境中可能需针对不同日志格式和压缩方案进行定制化调整，存在兼容性风险。",
-      "• 复现难度: 中等偏高，需要实现复杂的多尺度架构和两阶段训练策略（掩码预训练和焦点对比微调），对计算资源和数据准备要求较高。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Accepted"
-    }
-  },
-  {
-    "id": "2604.13022v1",
-    "title": "Classical and Quantum Speedups for Non-Convex Optimization via Energy Conserving Descent",
-    "pdf_url": "https://arxiv.org/pdf/2604.13022v1",
-    "published": "2026-04-14",
-    "crawled_at": "2026-04-15 20:34:59",
-    "ai_score": 7.8,
-    "translated_title": "基于能量守恒下降的非凸优化经典与量子加速",
-    "summary_en": [
-      "• Model Architecture: Introduces Energy Conserving Descent (ECD) algorithm as a global non-convex optimization method, with stochastic ECD (sECD) dynamics featuring energy-preserving noise and a quantum analog (qECD) based on Hamiltonian simulation.",
-      "• Data used: Theoretical analysis focuses on one-dimensional positive double-well objectives and objectives with tall barriers, using mathematical proofs rather than empirical datasets.",
-      "• Performance metrics: Computes expected hitting time from local to global minimum; proves exponential speedup over gradient descent baselines (stochastic gradient descent and its quantization) for both sECD and qECD, with qECD achieving further speedup over sECD for tall barriers."
-    ],
-    "summary_cn": [
-      "• 核心模型: 提出能量守恒下降（ECD）算法作为全局非凸优化方法，包括带能量保持噪声的随机ECD（sECD）动力学和基于哈密顿模拟的量子模拟（qECD）。",
-      "• 数据来源: 理论分析基于一维正双井目标和具有高势垒的目标，使用数学证明而非实证数据。",
-      "• 主要结论: 计算从局部最小值到全局最小值的预期命中时间；证明sECD和qECD相对于梯度下降基线（随机梯度下降及其量子化）均实现指数级加速，且qECD在高势垒目标上比sECD有进一步加速。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate; theoretical exponential speedup in non-convex optimization could enhance ML model training efficiency, but practical financial applications (e.g., portfolio optimization) require validation in high-dimensional settings.",
-      "• Implementation Risk: High; quantum analog (qECD) depends on Hamiltonian simulation, which is currently limited by quantum hardware constraints; stochastic version (sECD) may face stability issues in real-world noisy environments.",
-      "• Novelty: High; first analytical study of ECD, introducing energy-preserving dynamics and quantum extensions, offering a fresh approach to escaping local minima compared to traditional gradient-based methods."
-    ],
-    "verdict_cn": [
-      "• 创新点: 高；首次对ECD进行解析研究，引入能量保持动力学和量子扩展，为逃离局部最小值提供了新思路，区别于传统基于梯度的方法。",
-      "• 实盘坑: 高；量子模拟（qECD）依赖哈密顿模拟，受当前量子硬件限制；随机版本（sECD）在现实噪声环境中可能面临稳定性问题。",
-      "• 复现难度: 中高；理论证明清晰，但实现需专业优化和量子计算知识，一维设置限制了直接应用于复杂金融问题。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.13016v1",
-    "title": "Rethinking On-Policy Distillation of Large Language Models: Phenomenology, Mechanism, and Recipe",
-    "pdf_url": "https://arxiv.org/pdf/2604.13016v1",
-    "published": "2026-04-14",
-    "crawled_at": "2026-04-15 20:35:23",
-    "ai_score": 7.8,
-    "translated_title": "重新思考大型语言模型的在线策略蒸馏：现象学、机制与配方",
-    "summary_en": [
-      "• Model Architecture: Investigates on-policy distillation (OPD) dynamics between teacher and student LLMs, focusing on token-level mechanisms and progressive alignment on high-probability tokens.",
-      "• Data used: Utilizes weak-to-strong reverse distillation experiments with same-family models (1.5B and 7B parameters) to analyze distributional compatibility and training dynamics.",
-      "• Performance metrics: Identifies that successful OPD requires compatible thinking patterns and genuinely new teacher capabilities, with 97%-99% probability mass concentrated in a small shared token set.",
-      "• Key findings: Proposes two practical strategies (off-policy cold start and teacher-aligned prompt selection) to recover failing OPD and questions scalability to long-horizon distillation."
-    ],
-    "summary_cn": [
-      "• 核心模型: 研究教师与学生大型语言模型之间的在线策略蒸馏动态，重点关注高概率令牌的逐步对齐机制。",
-      "• 数据来源: 使用同系列模型（1.5B和7B参数）进行弱到强反向蒸馏实验，分析分布兼容性和训练动态。",
-      "• 主要结论: 成功蒸馏需思维模式兼容且教师提供新能力，97%-99%概率质量集中于小共享令牌集，并提出两种恢复失败蒸馏的实用策略。",
-      "• 技术贡献: 揭示了令牌级奖励的隐性成本，并质疑长视野蒸馏的可扩展性。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate - Provides mechanistic insights into OPD that could inform more efficient LLM distillation pipelines, but direct trading alpha is limited.",
-      "• Implementation Risk: High - The identified conditions (compatible thinking patterns and genuinely new capabilities) are difficult to verify in practice, and scalability concerns remain unaddressed.",
-      "• Novelty: Significant - First systematic investigation of OPD dynamics with token-level mechanism analysis, though practical recipes are preliminary.",
-      "• Research Impact: High for NLP community but moderate for quant finance - While valuable for LLM optimization, immediate trading applications are indirect."
-    ],
-    "verdict_cn": [
-      "• 创新点: 首次系统研究在线策略蒸馏动态，揭示令牌级机制和成功条件，具有重要理论贡献。",
-      "• 实盘坑: 高 - 思维模式兼容性和新能力验证困难，长视野蒸馏可扩展性未解决，策略恢复方法需大量实验验证。",
-      "• 复现难度: 中等 - 实验基于标准蒸馏框架，但需要特定模型系列和大量计算资源进行反向蒸馏分析。",
-      "• 应用局限: 直接交易价值有限，更多适用于LLM优化而非量化策略开发。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.13010v1",
-    "title": "Lightning OPD: Efficient Post-Training for Large Reasoning Models with Offline On-Policy Distillation",
-    "pdf_url": "https://arxiv.org/pdf/2604.13010v1",
-    "published": "2026-04-14",
-    "crawled_at": "2026-04-15 20:35:48",
-    "ai_score": 8.5,
-    "translated_title": "闪电OPD：基于离线策略蒸馏的大型推理模型高效后训练方法",
-    "summary_en": [
-      "• Model Architecture: Lightning OPD is an offline on-policy distillation framework that precomputes teacher log-probabilities over supervised fine-tuning (SFT) rollouts to enforce teacher consistency, eliminating the need for live teacher inference servers.",
-      "• Data used: The method utilizes SFT rollouts as the primary data source for precomputing teacher log-probabilities, with experiments conducted on mathematical reasoning and code generation tasks, specifically evaluating on AIME 2024 benchmarks.",
-      "• Performance metrics: Lightning OPD achieves 69.9% on AIME 2024 with a Qwen3-8B-Base model, delivering a 4.0x speedup over standard OPD and reducing training time to 30 GPU hours while maintaining state-of-the-art performance."
-    ],
-    "summary_cn": [
-      "• 核心模型: 闪电OPD是一种离线策略蒸馏框架，通过预计算教师模型在监督微调（SFT）轨迹上的对数概率来强制教师一致性，无需实时教师推理服务器。",
-      "• 数据来源: 使用SFT轨迹作为主要数据源进行教师对数概率预计算，实验基于数学推理和代码生成任务，具体在AIME 2024基准上进行评估。",
-      "• 主要结论: 闪电OPD在Qwen3-8B-Base模型上达到AIME 2024的69.9%准确率，相比标准OPD实现4.0倍加速，仅需30 GPU小时，同时保持最先进性能。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High potential for reducing infrastructure costs and accelerating LLM post-training in production environments, enabling faster iteration cycles and lower barriers for academic research, which could translate to competitive advantages in model deployment.",
-      "• Implementation Risk: Moderate risk due to reliance on precomputed teacher log-probabilities, which may introduce biases if SFT data is not representative or if teacher consistency is not properly enforced, potentially leading to suboptimal model convergence.",
-      "• Novelty: Significant novelty in identifying and addressing the teacher consistency condition, offering a practical offline solution to a previously overlooked issue in OPD, with theoretical guarantees on optimality and regularization effects."
-    ],
-    "verdict_cn": [
-      "• 创新点: 识别并解决了教师一致性这一关键条件，提出离线策略蒸馏框架，无需实时教师服务器，具有理论最优性和正则化效果保证，显著降低后训练成本。",
-      "• 实盘坑: 依赖预计算的教师对数概率，若SFT数据不具代表性或教师一致性未严格保证，可能引入偏差导致模型收敛次优，需谨慎处理数据质量和一致性验证。",
-      "• 复现难度: 中等难度，需要实施SFT轨迹生成和教师概率预计算流程，但框架设计相对清晰，适合有LLM后训练经验的团队复现，可能需调整超参数以适应不同模型。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2604.12992v1",
-    "title": "Causal Diffusion Models for Counterfactual Outcome Distributions in Longitudinal Data",
-    "pdf_url": "https://arxiv.org/pdf/2604.12992v1",
-    "published": "2026-04-14",
-    "crawled_at": "2026-04-15 20:36:07",
-    "ai_score": 8.5,
-    "translated_title": "用于纵向数据中反事实结果分布的因果扩散模型",
-    "summary_en": [
-      "• Model Architecture: Introduces Causal Diffusion Model (CDM) with residual denoising architecture and relational self-attention to capture temporal dependencies without explicit deconfounding adjustments.",
-      "• Data used: Evaluated on a pharmacokinetic-pharmacodynamic tumor-growth simulator, a widely adopted benchmark in prior longitudinal causal inference research.",
-      "• Performance metrics: Achieves 15-30% relative improvement in distributional accuracy (1-Wasserstein distance) and maintains competitive point-estimate accuracy (RMSE) under high-confounding regimes."
-    ],
-    "summary_cn": [
-      "• 核心模型: 提出因果扩散模型（CDM），采用残差去噪架构和关系自注意力机制，无需显式去混杂调整即可捕捉复杂时间依赖。",
-      "• 数据来源: 使用药代动力学-药效动力学肿瘤生长模拟器进行评估，该模拟器在先前纵向因果推断研究中被广泛采用。",
-      "• 主要结论: 在高混杂场景下，CDM在分布准确性（1-Wasserstein距离）上相对提升15-30%，同时保持竞争力的点估计准确性（RMSE）。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High impact for sequential decision-making domains like healthcare and policy evaluation by providing full probabilistic counterfactual distributions with robust uncertainty quantification.",
-      "• Implementation Risk: Moderate; relies on diffusion models which are computationally intensive and require careful hyperparameter tuning for real-world deployment.",
-      "• Novelty: First application of denoising diffusion probabilistic models to longitudinal counterfactual prediction, eliminating need for traditional deconfounding techniques like IPW."
-    ],
-    "verdict_cn": [
-      "• 创新点: 首次将去噪扩散概率模型应用于纵向反事实预测，无需传统去混杂技术（如逆概率加权），实现端到端概率分布生成。",
-      "• 实盘坑: 扩散模型计算开销大，超参数敏感，在实时决策场景中可能面临延迟挑战，且模拟器数据到真实数据的泛化性待验证。",
-      "• 复现难度: 中等偏高；需要深度掌握扩散模型和自注意力机制，且模拟器环境搭建和超参数优化可能耗时。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Accepted"
-    }
-  },
-  {
-    "id": "2604.12968v1",
-    "title": "Evolution of Optimization Methods: Algorithms, Scenarios, and Evaluations",
-    "pdf_url": "https://arxiv.org/pdf/2604.12968v1",
-    "published": "2026-04-14",
-    "crawled_at": "2026-04-15 20:36:32",
-    "ai_score": 7.8,
-    "translated_title": "优化方法的演进：算法、场景与评估",
-    "summary_en": [
-      "• Model Architecture: The paper evaluates mainstream optimizers across diverse deep learning model architectures, including large-scale models, but specific architectures (e.g., CNNs, Transformers) are not detailed in the abstract.",
-      "• Data used: No specific datasets are mentioned in the abstract; the evaluation appears to be empirical across general training scenarios without explicit data sources.",
-      "• Performance metrics: Focuses on convergence speed, generalization capability, computational efficiency, privacy protection, and memory efficiency as key evaluation criteria.",
-      "• Methodology: Provides a retrospective analysis and comprehensive empirical evaluation of first-order (e.g., SGD, Adam), second-order, and zeroth-order optimization techniques.",
-      "• Scope: Addresses challenges in large-scale training, differential privacy, and distributed learning, aiming to unify principles and delineate application scenarios."
-    ],
-    "summary_cn": [
-      "• 核心模型: 评估主流优化器在多种深度学习模型架构上的表现，包括大规模模型，但摘要中未具体说明架构类型（如CNN、Transformer）。",
-      "• 数据来源: 摘要中未提及具体数据集；评估基于一般训练场景的实证分析，缺乏明确的数据来源描述。",
-      "• 主要结论: 指出一阶方法（如SGD、Adam）在隐私保护和内存效率方面存在局限，二阶和零阶方法有望突破性能瓶颈，但领域缺乏统一框架。",
-      "• 方法概述: 通过回顾性分析和实证评估，综合理论洞察与实验证据，为设计高效、鲁棒、可信的优化方法提供指导。",
-      "• 应用场景: 涵盖大规模模型训练、差分隐私要求和分布式学习范式，强调优化算法在不同场景下的适用性。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate; the paper synthesizes trends and trade-offs, offering actionable guidance for next-gen optimizers, which could enhance model training efficiency and robustness in quant strategies, but direct financial applications are not addressed.",
-      "• Implementation Risk: High; the abstract lacks concrete implementation details (e.g., specific algorithms, hyperparameters), and the focus on general deep learning may not translate directly to financial datasets without adaptation.",
-      "• Novelty: Low to moderate; the work is retrospective and evaluative rather than introducing new algorithms, though it aims to unify principles, which is a valuable but incremental contribution.",
-      "• Practicality: Limited; while code is available, the abstract does not specify benchmark results or scalability to real-world financial models, increasing uncertainty for deployment."
-    ],
-    "verdict_cn": [
-      "• 创新点: 较低；论文主要为回顾性分析和综合评估，未提出新算法，旨在统一优化方法原则，属于增量性贡献而非突破性创新。",
-      "• 实盘坑: 高；摘要缺乏具体实现细节（如算法参数），且专注于通用深度学习，可能难以直接应用于金融数据，需大量适配工作。",
-      "• 复现难度: 中等；代码已公开，但未提供基准结果或扩展性验证，复现需依赖完整论文细节，可能存在技术门槛。",
-      "• 风险提示: 论文未涉及金融场景验证，优化方法在量化策略中的有效性未知，实盘应用风险较高。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.12952v1",
-    "title": "An Optimal Sauer Lemma Over $k$-ary Alphabets",
-    "pdf_url": "https://arxiv.org/pdf/2604.12952v1",
-    "published": "2026-04-14",
-    "crawled_at": "2026-04-15 20:36:57",
-    "ai_score": 8.5,
-    "translated_title": "在k元字母表上的最优Sauer引理",
-    "summary_en": [
-      "• Model Architecture: The paper establishes a sharp Sauer inequality for multiclass and list prediction, expressed in terms of the Daniely-Shalev-Shwartz (DS) dimension and its extension, the list-DS dimension, using the polynomial method for proof.",
-      "• Data used: The analysis is theoretical and combinatorial, focusing on hypothesis classes over k-ary alphabets without empirical datasets; it builds on foundational concepts like VC dimension, Natarajan dimension, and DS dimension.",
-      "• Performance metrics: The bound is tight for every alphabet size k, list size ℓ, and dimension value, replacing exponential dependence on ℓ in Natarajan-based bounds with optimal polynomial dependence and improving dependence on k, leading to improved sample complexity upper bounds for list PAC learning and uniform convergence."
-    ],
-    "summary_cn": [
-      "• 核心模型: 本文为多类和列表预测建立了一个尖锐的Sauer不等式，基于Daniely-Shalev-Shwartz (DS) 维数及其扩展——列表-DS维数，使用多项式方法进行证明。",
-      "• 数据来源: 分析是理论和组合性的，专注于k元字母表上的假设类，无实证数据集；基于VC维数、Natarajan维数和DS维数等基础概念。",
-      "• 主要结论: 该界限对于每个字母表大小k、列表大小ℓ和维数值都是紧的，将基于Natarajan的界限中对ℓ的指数依赖替换为最优的多项式依赖，并改进了对k的依赖，从而提高了列表PAC学习和列表预测器一致收敛的样本复杂度上界。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High potential for improving machine learning models in multiclass settings, particularly in finance for classification tasks like credit scoring or asset categorization, by reducing sample complexity and enhancing generalization bounds.",
-      "• Implementation Risk: Moderate risk due to theoretical nature; practical application requires adaptation to real-world data and algorithms, with potential challenges in estimating DS dimension and integrating into existing ML pipelines.",
-      "• Novelty: High novelty as it provides the first optimal Sauer-type bound for multiclass and list prediction, addressing a long-standing gap in learning theory and improving upon recent results from top conferences like STOC, COLT, and NeurIPS."
-    ],
-    "verdict_cn": [
-      "• 创新点: 高创新性，首次为多类和列表预测提供了最优的Sauer型界限，解决了学习理论中长期存在的空白，并改进了STOC、COLT和NeurIPS等顶级会议的最新成果。",
-      "• 实盘坑: 中等风险，由于理论性质，实际应用需适应现实世界数据和算法，估计DS维数和集成到现有ML流程中可能存在挑战。",
-      "• 复现难度: 中等难度，证明使用多项式方法，可能需要高级数学背景，但核心结果可直接用于算法设计，无需完全复现证明过程。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Accepted"
-    }
-  },
-  {
-    "id": "2604.12951v1",
-    "title": "The Verification Tax: Fundamental Limits of AI Auditing in the Rare-Error Regime",
-    "pdf_url": "https://arxiv.org/pdf/2604.12951v1",
-    "published": "2026-04-14",
-    "crawled_at": "2026-04-15 20:37:27",
-    "ai_score": 8.5,
-    "translated_title": "验证税：罕见错误机制下AI审计的基本极限",
-    "summary_en": [
-      "• Model Architecture: The paper analyzes calibration verification across 6 large language models (LLMs) from 5 families, ranging from 8B to 405B parameters, using logprob-based confidence scores for evaluation.",
-      "• Data used: Validation is conducted across five major benchmarks: MMLU, TruthfulQA, ARC-Challenge, HellaSwag, and WinoGrande, comprising approximately 27,000 test items, with 95% bootstrap confidence intervals and permutation tests applied.",
-      "• Performance metrics: The study establishes fundamental limits on calibration error estimation, proving a minimax rate of Θ((Lε/m)^{1/3}), where ε is model error rate, m is sample size, and L is Lipschitz constant, showing that verification becomes harder as models improve.",
-      "• Key findings: Self-evaluation without labels provides zero information about calibration (bounded by a constant), with non-significance in 80% of benchmark-model pairs, and 23% of pairwise comparisons among frontier models are indistinguishable from statistical noise."
-    ],
-    "summary_cn": [
-      "• 核心模型: 研究分析了来自5个家族的6个大语言模型（LLM），参数规模从8B到405B，使用基于对数概率的置信度评分进行评估。",
-      "• 数据来源: 验证基于五个主要基准测试：MMLU、TruthfulQA、ARC-Challenge、HellaSwag和WinoGrande，包含约27,000个测试项，应用了95%自助法置信区间和置换检验。",
-      "• 主要结论: 证明了校准误差估计的基本极限，最小最大率为Θ((Lε/m)^{1/3})，其中ε为模型错误率，m为样本量，L为Lipschitz常数，表明随着模型改进，验证变得越困难。",
-      "• 关键发现: 无标签的自评估对校准提供零信息（受常数限制），在80%的基准-模型对中不显著，前沿模型间23%的成对比较与统计噪声无法区分。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High for quant strategies relying on model confidence calibration, as the paper reveals fundamental limits that could be exploited in risk-adjusted trading or model selection frameworks where overconfidence is penalized.",
-      "• Implementation Risk: Moderate to high; the verification tax implies exponential cost growth with pipeline depth (rate L^K), making real-time calibration monitoring in production systems computationally prohibitive without active querying optimizations.",
-      "• Novelty: Significant; the work provides rigorous theoretical bounds (e.g., sharp phase transition at mε ≈ 1) and empirical validation across diverse LLMs, challenging standard evaluation practices and highlighting undetectable miscalibration regimes.",
-      "• Practical Impact: The findings necessitate reporting verification floors in calibration claims and prioritizing active querying once gains approach benchmark resolution, which could reshape audit protocols in financial AI applications."
-    ],
-    "verdict_cn": [
-      "• 创新点: 显著；论文提供了严格的理论界限（如在mε ≈ 1处的尖锐相变）和跨多样LLM的实证验证，挑战了标准评估实践，并突出了不可检测的误校准机制。",
-      "• 实盘坑: 中到高；验证税意味着随着管道深度以L^K速率指数级增长成本，使得生产系统中的实时校准监控在没有主动查询优化时计算上不可行。",
-      "• 复现难度: 中等；需要访问大型LLM（8B-405B参数）和基准数据集（约27,000项），但理论证明和统计方法（如自助法CI）可相对直接复现，主动查询部分可能增加复杂性。",
-      "• 策略启示: 对依赖模型置信度校准的量化策略潜力高，揭示了可被利用于风险调整交易或模型选择框架的基本极限，其中过度自信会受到惩罚。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2604.12946v1",
-    "title": "Parcae: Scaling Laws For Stable Looped Language Models",
-    "pdf_url": "https://arxiv.org/pdf/2604.12946v1",
-    "published": "2026-04-14",
-    "crawled_at": "2026-04-15 20:37:49",
-    "ai_score": 8.2,
-    "translated_title": "Parcae：稳定循环语言模型的缩放定律",
-    "summary_en": [
-      "• Model Architecture: Introduces Parcae, a stable looped architecture that treats looping as a nonlinear time-variant dynamical system, addressing instability via spectral norm constraints on injection parameters through discretization of a negative diagonal parameterization.",
-      "• Data used: Not explicitly specified in the abstract, but performance is evaluated on validation perplexity and CORE/Core-Extended benchmarks, implying standard language modeling datasets.",
-      "• Performance metrics: Achieves up to 6.3% lower validation perplexity over prior looped models, improves CORE and Core-Extended quality by 2.99 and 1.18 points vs. Transformer baselines, and reaches 87.5% relative quality of a Transformer twice its size at 1.3B parameters."
-    ],
-    "summary_cn": [
-      "• 核心模型: 提出Parcae稳定循环架构，将循环视为非线性时变动力系统，通过对注入参数进行谱范数约束和负对角参数化离散化来解决不稳定性问题。",
-      "• 数据来源: 摘要未明确说明，但基于验证困惑度和CORE/Core-Extended基准评估，暗示使用标准语言建模数据集。",
-      "• 主要结论: 在1.3B参数规模下，相比Transformer基线，CORE和Core-Extended质量提升2.99和1.18点，相对质量达到两倍大小Transformer的87.5%，并推导出可预测的缩放定律用于训练和测试时计算扩展。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High for NLP/LLM applications due to efficient FLOP scaling with fixed parameters, enabling quality improvements without memory overhead; predictable scaling laws offer systematic optimization paths.",
-      "• Implementation Risk: Moderate; stability mechanisms are novel but require careful tuning of spectral norms and discretization parameters; residual explosion risks in production if approximations fail.",
-      "• Novelty: Significant; recasts looping as dynamical systems with linear approximations for instability analysis, and introduces constrained parameterization for stable training, advancing beyond prior unstable looped models."
-    ],
-    "verdict_cn": [
-      "• 创新点: 将循环架构重构为动力系统，通过线性近似分析不稳定性，并引入谱范数约束的负对角参数化，实现稳定训练，在循环模型领域具有突破性。",
-      "• 实盘坑: 谱范数约束和离散化参数需精细调优，生产环境中若线性近似失效可能导致残差爆炸；缩放定律依赖理想化假设，实际数据分布变化可能影响性能。",
-      "• 复现难度: 中等偏高；需要实现复杂的动力系统分析和参数约束机制，对计算资源和调优经验要求较高，但论文提供了明确的方法论。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2604.12945v1",
-    "title": "Adaptive Data Dropout: Towards Self-Regulated Learning in Deep Neural Networks",
-    "pdf_url": "https://arxiv.org/pdf/2604.12945v1",
-    "published": "2026-04-14",
-    "crawled_at": "2026-04-15 20:38:09",
-    "ai_score": 7.2,
-    "translated_title": "自适应数据丢弃：迈向深度神经网络中的自我调节学习",
-    "summary_en": [
-      "• Model Architecture: Introduces Adaptive Data Dropout, a lightweight stochastic update mechanism that dynamically adjusts training data subsets based on performance feedback, treating data selection as an adaptive process inspired by self-regulated learning.",
-      "• Data used: Experiments conducted on standard image classification benchmarks, though specific datasets (e.g., CIFAR-10, ImageNet) are not explicitly named in the abstract.",
-      "• Performance metrics: Reduces effective training steps while maintaining competitive accuracy compared to static data dropout strategies, as shown in experiments on image classification tasks."
-    ],
-    "summary_cn": [
-      "• 核心模型: 提出自适应数据丢弃框架，采用轻量级随机更新机制，根据训练准确率变化动态调整训练数据子集，受自我调节学习启发。",
-      "• 数据来源: 基于标准图像分类基准进行实验，但摘要中未明确指定具体数据集（如CIFAR-10或ImageNet）。",
-      "• 主要结论: 相比静态数据丢弃策略，该方法在保持竞争性准确率的同时减少了有效训练步数，突显了自适应数据选择在高效稳健训练中的潜力。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate; adaptive data selection could enhance training efficiency in deep learning models, potentially reducing computational costs and improving generalization in financial applications like time-series prediction or NLP tasks.",
-      "• Implementation Risk: High; dynamic data dropout introduces complexity in hyperparameter tuning and may lead to unstable training if feedback mechanisms are poorly calibrated, risking model convergence issues in production environments.",
-      "• Novelty: Moderate; builds on existing data dropout research by adding adaptive scheduling, but lacks groundbreaking theoretical insights or extensive validation across diverse domains beyond image classification."
-    ],
-    "verdict_cn": [
-      "• 创新点: 中等；将自我调节学习概念引入数据丢弃，实现动态调整，但核心思想基于现有研究扩展，缺乏颠覆性突破。",
-      "• 实盘坑: 高；自适应机制增加调参复杂度，反馈循环可能引发训练不稳定，在金融数据（如非平稳时间序列）中泛化能力存疑。",
-      "• 复现难度: 中等；方法描述较简单，代码将开源，但需精细调整超参数以匹配具体任务，实验仅限于图像分类，跨领域迁移需额外验证。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
     }
   }
 ]
