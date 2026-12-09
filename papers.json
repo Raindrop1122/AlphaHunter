@@ -1,5 +1,344 @@
 [
   {
+    "id": "2612.13581v1",
+    "title": "Label noise improves implicit regularization in linear networks for matrix sensing",
+    "pdf_url": "https://arxiv.org/pdf/2612.13581v1",
+    "published": "2026-12-08",
+    "crawled_at": "2026-12-09 04:21:50",
+    "ai_score": 6.5,
+    "translated_title": "标签噪声改善线性网络中矩阵感知的隐式正则化",
+    "summary_en": [
+      "• Model Architecture: Two-layer linear networks for matrix sensing, comparing full-batch gradient descent (GD) with stochastic gradient descent (SGD) with label noise.",
+      "• Data used: Synthetic matrix sensing data with low-rank target matrices, large initialization, and controlled label noise.",
+      "• Performance metrics: Recovery error to the true matrix; theoretical proof that GD fails while SGD with label noise achieves arbitrarily small error.",
+      "• Empirical results: Study how the effect changes with network depth, showing that label noise enhances implicit regularization."
+    ],
+    "summary_cn": [
+      "• 核心模型: 两层线性网络用于矩阵感知，比较全批量梯度下降（GD）与带标签噪声的随机梯度下降（SGD）。",
+      "• 数据来源: 合成矩阵感知数据，低秩目标矩阵，大初始化，并控制标签噪声。",
+      "• 主要结论: 理论证明确定性GD无法恢复真实矩阵，而带标签噪声的SGD可达到任意小误差；实验表明深度增加时效果变化。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Limited direct alpha; theoretical insight may inspire noise injection in training for better generalization, but not immediately actionable for trading.",
+      "• Implementation Risk: High risk in translating to real-world quant models; assumptions (linear networks, synthetic data) are far from financial markets.",
+      "• Novelty: Moderate; contributes to understanding implicit regularization via label noise, but similar ideas exist in deep learning theory."
+    ],
+    "verdict_cn": [
+      "• 创新点: 理论证明标签噪声在过参数化线性网络中促进隐式正则化，为噪声注入提供新视角。",
+      "• 实盘坑: 线性网络和合成数据假设与金融数据差距大，直接应用风险高；噪声注入可能引入偏差。",
+      "• 复现难度: 理论部分需较强数学背景，实验部分简单但需调整深度和噪声参数，复现中等难度。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.13575v1",
+    "title": "Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings",
+    "pdf_url": "https://arxiv.org/pdf/2612.13575v1",
+    "published": "2026-12-08",
+    "crawled_at": "2026-12-09 04:21:57",
+    "ai_score": 7.5,
+    "translated_title": "多站点、丰富门控：基于逐层N-gram嵌入的LLM扩展",
+    "summary_en": [
+      "• Model Architecture: Introduces N-gram PLE, a per-layer embedding module that indexes tables by local n-grams and reads them through per-layer, context-dependent gates, enabling parameter offloading from accelerator memory.",
+      "• Data used: Evaluated on 11 downstream tasks, comparing against dense 1B-parameter base models and Engram modules; also tested on a 1B MoE model with 4B of tables.",
+      "• Performance metrics: N-gram PLE raises the 11-task average by 5.4 points over a dense 1B base model (vs. 0.7 for Engram) and by 3.5 points on a 1B MoE model with 4B tables (vs. 1.3 for Engram).",
+      "• Ablations: Controlled experiments show that reading tables at many layers, gating channel-by-channel with hidden state, and keying by n-grams are critical for performance.",
+      "• Serving prototype: Suggests tables can live on SSD, with lookups overlapping with early forward pass layers and using only a small fraction of SSD bandwidth."
+    ],
+    "summary_cn": [
+      "• 核心模型: 提出N-gram PLE，一种逐层嵌入模块，通过局部n-gram索引表，并使用逐层、上下文相关的门控进行读取，支持参数从加速器内存卸载。",
+      "• 数据来源: 在11个下游任务上评估，与密集1B参数基础模型和Engram模块对比；同时在1B MoE模型（4B表）上测试。",
+      "• 主要结论: N-gram PLE在11任务平均分上比密集1B基础模型提升5.4分（Engram仅0.7分），在1B MoE模型上提升3.5分（Engram为1.3分）。",
+      "• 消融实验: 多层读取表、逐通道隐藏状态门控和n-gram键控是性能关键。",
+      "• 服务原型: 表可存储在SSD上，查找与前向传播早期层重叠，仅使用小部分SSD带宽。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: High for efficient LLM scaling; the method significantly improves downstream performance with offloaded parameters, potentially reducing memory costs and enabling larger models on limited hardware.",
+      "• Implementation Risk: Moderate; reliance on SSD for table storage introduces latency and bandwidth challenges, though prototype shows promise. Gating and n-gram indexing add complexity.",
+      "• Novelty: Combines per-layer embeddings, n-gram indexing, and context-dependent gating in a novel way, showing clear gains over prior Engram modules. Ablations confirm design choices.",
+      "• Practicality: The serving prototype suggests feasibility, but real-world deployment requires further engineering to handle SSD I/O and integration with existing LLM pipelines.",
+      "• Overall: A solid contribution to parameter-efficient LLM scaling, with empirical evidence and potential for production, though not groundbreaking in core ideas."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将逐层嵌入、n-gram索引和上下文门控结合，显著提升下游性能，优于Engram模块。",
+      "• 实盘坑: SSD存储表可能引入I/O延迟和带宽瓶颈，门控和索引增加计算开销，实际部署需优化。",
+      "• 复现难度: 中等，需要实现n-gram索引和门控机制，以及SSD集成，但论文提供了消融和原型细节。",
+      "• 应用前景: 对内存受限的LLM扩展有吸引力，可降低硬件成本，但需验证大规模下的稳定性和效率。",
+      "• 总体评价: 扎实的工作，实验充分，但核心思想并非全新，工程落地是关键挑战。"
+    ],
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.13552v1",
+    "title": "Training Language Models to Orchestrate Their Own Exploration",
+    "pdf_url": "https://arxiv.org/pdf/2612.13552v1",
+    "published": "2026-12-08",
+    "crawled_at": "2026-12-09 04:22:03",
+    "ai_score": 7.5,
+    "translated_title": "训练语言模型以协调其自身的探索",
+    "summary_en": [
+      "• Model Architecture: The paper introduces LOrE (Learning to Orchestrate Exploration), a two-stage training procedure for an orchestrator LLM that coordinates multi-agent exploration. The orchestrator is midtrained on synthetic rollouts to instill effective orchestration behaviors, then optimized via multi-turn reinforcement learning with downstream task rewards and an exploration bonus.",
+      "• Data used: The training uses synthetic rollouts designed to teach orchestration, and evaluation is conducted on research-level benchmarks in computer science, mathematics, and the natural sciences.",
+      "• Performance metrics: The 9B and 27B orchestrators trained with LOrE sustain broader exploration and continue improving performance as test-time compute scales beyond 1M tokens, outperforming simple chain-of-thought and existing multi-agent orchestration approaches.",
+      "• Key finding: The paper identifies 'exploration contraction' in long chain-of-thought reasoning, where increasing computation is spent refining already-pursued approaches rather than exploring new directions. Multi-agent orchestration with existing LLMs fails to address this effectively, but LOrE overcomes these limitations."
+    ],
+    "summary_cn": [
+      "• 核心模型: 论文提出LOrE（学习协调探索），一种两阶段训练程序，用于训练协调器LLM以协调多智能体探索。首先在合成轨迹上对模型进行中期训练以灌输有效的协调行为，然后通过多轮强化学习优化协调器，结合下游任务奖励和探索奖励。",
+      "• 数据来源: 训练使用合成的轨迹数据，评估在计算机科学、数学和自然科学的研究级基准上进行。",
+      "• 主要结论: 使用LOrE训练的9B和27B协调器能够维持更广泛的探索，并在测试时计算量超过100万token时持续提升性能，优于简单的思维链和现有多智能体协调方法。",
+      "• 关键发现: 论文发现长思维链推理中存在“探索收缩”现象，即越来越多的计算用于改进已探索的方法而非探索新方向。现有多智能体协调无法有效解决此问题，而LOrE克服了这些限制。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: High potential for improving LLM reasoning on complex tasks by sustaining exploration, which could lead to better performance on research-level benchmarks and potentially real-world problem-solving. The method addresses a fundamental limitation in long CoT reasoning.",
+      "• Implementation Risk: The two-stage training (midtrain + multi-turn RL) is complex and may require significant computational resources and careful tuning. The synthetic rollouts for midtraining may not fully capture the diversity of real-world exploration, and the exploration bonus needs careful design to avoid reward hacking.",
+      "• Novelty: The identification of exploration contraction and the LOrE approach are novel contributions. The combination of midtraining on synthetic orchestration behaviors and multi-turn RL with an exploration bonus is innovative, though building on existing RL and multi-agent frameworks.",
+      "• Scalability: The method shows scaling benefits with test-time compute beyond 1M tokens, but training larger orchestrators (e.g., >27B) may be challenging. The approach may not generalize to all domains, as it is evaluated on specific research-level benchmarks."
+    ],
+    "verdict_cn": [
+      "• 创新点: 识别了长思维链中的“探索收缩”现象，并提出LOrE方法通过两阶段训练（中期训练+多轮强化学习）来训练协调器LLM，有效维持多智能体探索，属于新颖的贡献。",
+      "• 实盘坑: 训练过程复杂，需要大量计算资源和精细调参；合成轨迹可能无法完全覆盖真实探索的多样性；探索奖励设计不当可能导致奖励黑客行为；方法在特定基准上有效，但泛化性未知。",
+      "• 复现难度: 较高。需要实现多智能体协调框架、合成轨迹生成、多轮RL训练等，且论文未提供代码或详细超参数，复现成本高。",
+      "• 应用前景: 在需要复杂推理的研究领域有潜力，但实际部署需考虑计算成本和稳定性，目前更适用于学术研究而非直接工业应用。"
+    ],
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.13544v1",
+    "title": "Recovery, Transfer and Forgetting with On-Policy Distillation",
+    "pdf_url": "https://arxiv.org/pdf/2612.13544v1",
+    "published": "2026-12-08",
+    "crawled_at": "2026-12-09 04:22:09",
+    "ai_score": 7.5,
+    "translated_title": "基于策略蒸馏的恢复、迁移与遗忘",
+    "summary_en": "• Model Architecture: The study investigates on-policy distillation (OPD) for large language models, using student-teacher setups across two model families (e.g., Llama and Mistral) and varying model sizes.\n• Data used: Experiments span three domains (e.g., math, code, and general knowledge) with both RL and SFT teachers, in single and multi-teacher configurations. Distillation data consists of prompts from the distilled domain, while transfer is evaluated on unseen domains.\n• Performance metrics: Students recover over 95% of teacher expertise in the distilled domain, show significant but partial transfer to unseen domains, and exhibit no systematic forgetting. Recovery is achieved early and maintained, transfer improves with additional steps, and longer training does not cause forgetting.",
+    "summary_cn": "• 核心模型: 研究采用基于策略蒸馏（OPD）方法，在两种模型家族（如Llama和Mistral）及不同模型规模上进行学生-教师蒸馏实验。\n• 数据来源: 实验覆盖三个领域（如数学、代码和通用知识），使用RL和SFT教师，包括单教师和多教师设置。蒸馏数据仅包含蒸馏领域的提示，迁移评估在未见领域进行。\n• 主要结论: 学生在蒸馏领域恢复超过95%的教师专长，在未见领域表现出显著但部分迁移，且无系统性遗忘。恢复早期达到并保持，迁移随训练步数增加而提升，更长训练不会导致遗忘。",
+    "verdict_en": "• Alpha Potential: The findings suggest OPD is sample-efficient and robust, enabling safe scaling of distillation without sacrificing other capabilities, which could improve cost-efficiency in LLM deployment.\n• Implementation Risk: The study uses specific model families and domains; generalization to other architectures and tasks (e.g., finance-specific) is uncertain. Multi-teacher setups may introduce complexity.\n• Novelty: Provides a rigorous empirical analysis of recovery, transfer, and forgetting in OPD, filling a gap in understanding student inheritance. However, theoretical foundations are lacking.",
+    "verdict_cn": "• 创新点: 系统性地量化了OPD中的恢复、迁移和遗忘现象，填补了学生对教师能力继承的理解空白，实验设计全面（多模型、多领域、多教师）。\n• 实盘坑: 实验局限于特定模型家族和领域，在金融等专业领域的泛化性未知；多教师蒸馏可能增加实现复杂度；未提供理论保证。\n• 复现难度: 中等。需要复现RL和SFT教师的训练流程及多领域评估，但论文未提及代码开源，可能需大量计算资源。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.13531v1",
+    "title": "The Block Boundary Curse: How Block Diffusion Language Models Bring Back the Reversal Curse",
+    "pdf_url": "https://arxiv.org/pdf/2612.13531v1",
+    "published": "2026-12-08",
+    "crawled_at": "2026-12-09 04:22:15",
+    "ai_score": 7.8,
+    "translated_title": "块边界诅咒：块扩散语言模型如何带回反转诅咒",
+    "summary_en": [
+      "• Model Architecture: Block diffusion language models use fixed-size blocks with bidirectional attention within blocks and autoregressive attention across blocks, enabling KV caching and variable-length generation.",
+      "• Data used: Fine-tuning experiments on three block diffusion models across six benchmarks, evaluating reverse recall on facts spanning block boundaries.",
+      "• Performance metrics: Reverse accuracy drops from 68-82% within a block to at most 0.8% across blocks; FoldBlock raises overall reverse recall from 0.8-5.3% to 55.7-63.1% while preserving forward recall.",
+      "• Proposed method: FoldBlock, a fine-tuning approach that mixes unchanged documents with single-stream reverse views (subsampled, shuffled later sentences before a heavily masked target block), adding no inference parameters and keeping native block-causal mask, decoder, and prefix KV cache."
+    ],
+    "summary_cn": [
+      "• 核心模型: 块扩散语言模型采用块内双向注意力、块间自回归注意力，以支持KV缓存和变长生成。",
+      "• 数据来源: 在三个块扩散模型上进行微调实验，使用六个基准测试评估跨块事实的反向召回。",
+      "• 主要结论: 跨块反向准确率从块内的68-82%骤降至最高0.8%；FoldBlock将整体反向召回从0.8-5.3%提升至55.7-63.1%，同时保持前向召回。",
+      "• 方法细节: FoldBlock混合原始文档与单流反向视图（子采样并打乱后续句子，置于强掩码目标块之前），推理时无额外参数，保留原生块因果掩码、解码器和前缀KV缓存。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: High for NLP/LLM applications requiring robust bidirectional reasoning; the block boundary curse is a critical flaw in block diffusion models, and FoldBlock offers a practical fix with no inference overhead.",
+      "• Implementation Risk: Moderate; FoldBlock requires fine-tuning with carefully constructed reverse views, which may need task-specific tuning of subsampling and shuffling rates; performance on out-of-distribution facts remains to be tested.",
+      "• Novelty: Strong; identifies and formalizes the block boundary curse, provides a thorough analysis of why existing fixes fail, and proposes a simple yet effective fine-tuning method that outperforms native-mask baselines."
+    ],
+    "verdict_cn": [
+      "• 创新点: 首次系统性地揭示并定义了块扩散模型中的“块边界诅咒”，并提出了无需推理开销的FoldBlock微调方法，在多个基准上显著提升反向召回。",
+      "• 实盘坑: FoldBlock依赖微调时的反向视图构造，子采样和打乱策略可能对领域外事实泛化不足；且未在超大模型上验证，实际部署时需考虑计算成本。",
+      "• 复现难度: 中等；方法描述清晰，但需要复现块扩散模型的训练细节和反向视图生成流程，对工程实现有一定要求。"
+    ],
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.13518v1",
+    "title": "OverDrive: Fast and Fresh Serving of Vision-Language Driving Programs on Camera Streams",
+    "pdf_url": "https://arxiv.org/pdf/2612.13518v1",
+    "published": "2026-12-08",
+    "crawled_at": "2026-12-09 04:22:21",
+    "ai_score": 7.2,
+    "translated_title": "OverDrive：在摄像头流上快速且新鲜地服务视觉语言驾驶程序",
+    "summary_en": [
+      "• Model Architecture: OverDrive is a system that serves vision-language model (VLM) based driving programs on continuous camera streams. It uses a common language to describe driving programs and derives per-frame work, then offline searches for faster implementations while preserving faithfulness, and online schedules to maintain trajectory freshness.",
+      "• Data used: The evaluation uses four driving programs (likely from existing VLM-based driving benchmarks) and camera streams. Specific datasets are not mentioned in the abstract, but the system is tested on real-time frame processing scenarios.",
+      "• Performance metrics: Achieves single-frame speedups of 1.5-1.9x on four driving programs, 1.20x over expert optimization on another, and 1.41x faster than a standard autotuner. Raises the fraction of time the vehicle holds a fresh enough trajectory from at most 3% to 49-63%."
+    ],
+    "summary_cn": [
+      "• 核心模型: OverDrive 是一个系统，用于在连续摄像头流上高效服务基于视觉语言模型（VLM）的驾驶程序。它通过通用语言描述驾驶程序并推导每帧工作，离线搜索更快的实现同时保持忠实性，在线调度以保持轨迹新鲜度。",
+      "• 数据来源: 评估使用了四个驾驶程序（可能来自现有基于VLM的驾驶基准）和摄像头流。摘要未提及具体数据集，但系统在实时帧处理场景下测试。",
+      "• 主要结论: 在四个驾驶程序上实现单帧1.5-1.9倍加速，在另一个上比专家优化快1.20倍，比标准自动调优器快1.41倍。将车辆保持足够新鲜轨迹的时间比例从最多3%提高到49-63%。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Moderate. The system improves real-time performance of VLM-based driving programs, which is crucial for autonomous driving safety and responsiveness. However, the direct trading alpha is limited as it focuses on system optimization rather than financial prediction.",
+      "• Implementation Risk: Medium. The approach requires integration with existing driving programs and careful offline search; online scheduling must handle dynamic conditions. The faithfulness guarantee is important but may be challenged in edge cases.",
+      "• Novelty: The idea of using a common language to describe driving programs and automatically searching for optimizations is novel and addresses heterogeneity. The online scheduling for freshness is also innovative. However, it builds on existing work in program optimization and VLM serving."
+    ],
+    "verdict_cn": [
+      "• 创新点: 使用通用语言描述驾驶程序并自动搜索优化，解决了异构性问题；在线调度保持轨迹新鲜度具有创新性。",
+      "• 实盘坑: 系统优化虽提升实时性，但直接交易alpha有限；实际部署中可能面临边缘情况下的忠实性挑战和动态环境适应性问题。",
+      "• 复现难度: 中等。需要集成现有驾驶程序并进行离线搜索和在线调度，但论文未提供具体实现细节，复现需一定工程努力。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.13513v1",
+    "title": "Adaptive Behavioral Foundation Models: Continual Training from Reward-Free Experience",
+    "pdf_url": "https://arxiv.org/pdf/2612.13513v1",
+    "published": "2026-12-08",
+    "crawled_at": "2026-12-09 04:22:26",
+    "ai_score": 7.5,
+    "translated_title": "自适应行为基础模型：基于无奖励经验的持续训练",
+    "summary_en": [
+      "• Model Architecture: AdaBFM learns an adaptive prior over test-time dynamics, combining causal memory and a belief over successor ensemble members for zero-shot policy conditioning, with entropy-guided continual fine-tuning.",
+      "• Data used: Reward-free offline pretraining data and a limited online interaction budget for continual training; evaluated on 38 navigation, locomotion, and manipulation configurations with unseen dynamics.",
+      "• Performance metrics: Achieves highest mean performance in 28/38 zero-shot configurations and 30/38 after reward-free continual training, including humanoid motion tracking and continually changing PointMaze dynamics."
+    ],
+    "summary_cn": [
+      "• 核心模型: AdaBFM将预训练视为学习测试时动力学的自适应先验，结合因果记忆和后继特征集成信念进行零样本策略条件化，并通过熵引导的持续微调适应新动力学。",
+      "• 数据来源: 使用无奖励离线预训练数据和有限在线交互预算进行持续训练；在38个导航、运动和控制配置上评估，包括人形运动跟踪和持续变化的PointMaze动力学。",
+      "• 主要结论: 在零样本设置下28/38配置取得最高平均性能，无奖励持续训练后30/38配置最优，表明方法在未见动力学下具有强适应能力。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: High for real-world deployment where dynamics shift (e.g., robotics, trading with regime changes), as it reduces need for reward engineering and online adaptation costs.",
+      "• Implementation Risk: Requires careful design of successor ensemble and entropy-guided sampling; performance may degrade if online budget is extremely limited or dynamics changes are abrupt.",
+      "• Novelty: Integrates adaptive prior, causal memory, and belief entropy for continual training in reward-free BFMs, advancing the frontier of foundation models for control."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将自适应先验与因果记忆、后继信念熵结合，实现无奖励持续训练，在多个控制任务上显著提升零样本和适应后性能。",
+      "• 实盘坑: 在线交互预算有限时，熵引导采样可能效率不足；动力学突变时先验适应可能滞后，需调参平衡探索与利用。",
+      "• 复现难度: 中等偏高，需实现后继特征集成和因果记忆机制，且依赖大量离线数据预训练，计算资源要求较高。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.13503v1",
+    "title": "CISMix: Channel-Independent Encoding and Support-Aware Channel Mixing for Irregular Time Series Forecasting",
+    "pdf_url": "https://arxiv.org/pdf/2612.13503v1",
+    "published": "2026-12-08",
+    "crawled_at": "2026-12-09 04:22:32",
+    "ai_score": 7.2,
+    "translated_title": "CISMix：面向不规则时间序列预测的通道独立编码与支持感知通道混合",
+    "summary_en": [
+      "• Model Architecture: CISMix employs a channel-independent encoding scheme with a trend branch that fits local linear trends at multiple time scales and a detail branch that summarizes local fluctuations around learned time points. A support-aware channel mixing mechanism uses observation times to determine cross-variable sharing, refining level and slope estimates.",
+      "• Data used: The model is evaluated on four benchmark datasets for irregularly sampled multivariate time series forecasting, though the abstract does not specify the exact datasets.",
+      "• Performance metrics: CISMix achieves the lowest mean squared error (MSE) and mean absolute error (MAE) among 14 compared methods on all four benchmarks, demonstrating state-of-the-art performance."
+    ],
+    "summary_cn": [
+      "• 核心模型: CISMix采用通道独立编码，包含趋势分支（多时间尺度局部线性趋势拟合）和细节分支（围绕学习时间点的局部波动汇总），并通过支持感知的通道混合机制利用观测时间决定跨变量信息共享，以精炼水平和斜率估计。",
+      "• 数据来源: 在四个不规则采样多元时间序列预测基准数据集上进行评估，但摘要未具体说明数据集名称。",
+      "• 主要结论: CISMix在四个基准上均取得了最低的均方误差（MSE）和平均绝对误差（MAE），优于14种对比方法，达到最先进水平。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: The method addresses irregularly sampled time series, common in high-frequency finance, and could improve forecasting accuracy for assets with missing data, potentially yielding alpha in trading strategies.",
+      "• Implementation Risk: The channel mixing mechanism may introduce overfitting risk if not properly regularized, and the model's complexity could hinder real-time deployment in low-latency trading environments.",
+      "• Novelty: The support-aware channel mixing based on observation times is a novel approach, but the overall architecture combines existing ideas (channel independence, multi-scale trends) in an incremental way."
+    ],
+    "verdict_cn": [
+      "• 创新点: 利用观测时间信息动态决定跨变量信息共享的支持感知通道混合机制具有一定新意，但整体架构仍是通道独立、多尺度趋势等现有技术的组合。",
+      "• 实盘坑: 模型复杂度较高，可能难以满足高频交易的低延迟要求；通道混合机制若正则化不足容易过拟合，且在不规则采样金融数据上的泛化能力有待验证。",
+      "• 复现难度: 中等。论文未提供代码链接，但方法描述较为清晰，复现主要难点在于多时间尺度趋势拟合和通道混合权重的学习细节。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.13495v1",
+    "title": "Effective Lead Time and Decomposition Leakage in Data-Driven Forecasts of Solar Activity Indices",
+    "pdf_url": "https://arxiv.org/pdf/2612.13495v1",
+    "published": "2026-12-08",
+    "crawled_at": "2026-12-09 04:22:38",
+    "ai_score": 7.5,
+    "translated_title": "数据驱动的太阳活动指数预报中的有效提前期与分解泄漏",
+    "summary_en": [
+      "• Model Architecture: The paper evaluates data-driven forecasting models (ridge regression, VMD, wavelet, CEEMDAN) and compares them to a re-implemented McNish-Lincoln forecast.",
+      "• Data used: Solar activity indices (13-month smoothed sunspot number, 81-day mean F10.7) over 13 solar cycles, with a rolling origin evaluation and a pre-specified protocol.",
+      "• Performance metrics: The study reveals that nominal horizons on smoothed targets correspond to shorter effective lead times (e.g., h-6 months for sunspot number, h-40 days for F10.7). Decomposition methods like VMD show apparent gains that are actually due to leakage; causal VMD gives no gain. At equal information dates, no data-driven model beats the McNish-Lincoln forecast."
+    ],
+    "summary_cn": [
+      "• 核心模型: 论文评估了岭回归、变分模态分解(VMD)、小波变换和CEEMDAN等数据驱动预报模型，并与重新实现的McNish-Lincoln预报进行对比。",
+      "• 数据来源: 使用13个太阳周期的太阳活动指数（13个月平滑黑子数、81天平均F10.7），采用滚动原点评估和预先设定的协议。",
+      "• 主要结论: 平滑目标上的名义预测期对应更短的有效提前期（黑子数h-6个月，F10.7 h-40天）。VMD等分解方法因泄漏产生表面增益，因果VMD无增益。在相同信息日期下，数据驱动模型均未超过McNish-Lincoln预报。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Low for financial markets; the paper addresses solar activity forecasting, not financial alpha. However, the methodological insights on data leakage and effective lead time are transferable to financial time series forecasting.",
+      "• Implementation Risk: High if ignored; the paper demonstrates how common practices like centered smoothing and non-causal decomposition can lead to overoptimistic error estimates, which could misguide trading strategies.",
+      "• Novelty: Moderate; the concepts of leakage and effective lead time are known in statistics, but the systematic demonstration in solar forecasting with a pre-specified protocol and surrogate tests adds credibility."
+    ],
+    "verdict_cn": [
+      "• 创新点: 系统揭示了太阳活动预报中平滑目标和分解方法导致的泄漏问题，提出了有效提前期的概念，并设计了预注册协议和替代数据检验，增强了结论的可靠性。",
+      "• 实盘坑: 在金融时间序列中，类似的数据泄漏（如使用未来信息的分解、中心平滑）可能导致回测过拟合，实盘表现大幅低于预期。需警惕非因果特征工程。",
+      "• 复现难度: 中等；论文提供了预注册协议和滚动评估框架，但需要太阳活动数据及多种分解方法的实现，复现成本适中。"
+    ],
+    "ai_strategy": "Risk-Mgmt",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.13490v1",
+    "title": "Approximate Bayesian inversion of geophysical data using flow maps",
+    "pdf_url": "https://arxiv.org/pdf/2612.13490v1",
+    "published": "2026-12-08",
+    "crawled_at": "2026-12-09 04:22:43",
+    "ai_score": 4.5,
+    "translated_title": "使用流映射的地球物理数据近似贝叶斯反演",
+    "summary_en": [
+      "• Model Architecture: Adapts Corrected Diffusion Posterior Sampling (CDPS) to flow maps, which learn transport between arbitrary generative times, enabling both successive sampling updates and one-step predictions from any time t to final sample at t=1.",
+      "• Data used: Synthetic multi-Gaussian target distributions with analytical solutions for unconditional and conditional flow velocities, and geostatistical acoustic impedance fields conditioned on sparse well-log or full-stack seismic observations.",
+      "• Performance metrics: For linear conditioning on well data, sampled posterior mean field agrees closely with analytical mean, but posterior standard deviations are slightly inflated; for nonlinear seismic inversion, synthetic seismic responses match observations to noise level, though instabilities occur at early generative times."
+    ],
+    "summary_cn": [
+      "• 核心模型: 将修正扩散后验采样（CDPS）适配到流映射框架，利用流映射学习任意生成时间之间的传输，支持逐步采样更新和从任意时间t到最终样本t=1的一步预测。",
+      "• 数据来源: 使用合成多高斯目标分布（具有解析解的无条件和条件流速度）以及地质统计声阻抗场，条件于稀疏井日志或全栈地震观测。",
+      "• 主要结论: 对于井数据的线性条件，采样的后验均值场与解析均值紧密一致，但后验标准差略有膨胀；对于非线性地震反演，合成地震响应匹配观测至噪声水平，尽管在早期生成时间存在不稳定性。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Limited for financial alpha generation; geophysical inversion is domain-specific and unlikely to transfer directly to market prediction or trading strategies.",
+      "• Implementation Risk: High due to instabilities at early generative times and inflated posterior standard deviations, which could lead to unreliable uncertainty quantification in critical applications.",
+      "• Novelty: Moderate; adapts existing CDPS to flow maps and provides analytical benchmarks, but incremental improvement over prior work with limited methodological innovation."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将CDPS方法扩展到流映射，利用流映射的灵活传输特性改进后验采样，并提供解析基准评估准确性。",
+      "• 实盘坑: 早期生成时间的不稳定性可能导致采样失败，后验标准差膨胀影响不确定性量化的可靠性，且方法针对地球物理数据，迁移到金融领域需大幅调整。",
+      "• 复现难度: 中等偏高，需要流映射和扩散模型的专业知识，以及地球物理正演模拟器，计算成本较高。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
     "id": "2612.10972v1",
     "title": "CoSR: Memory-Efficient FP8 Training for Multitask Reinforcement Learning",
     "pdf_url": "https://arxiv.org/pdf/2612.10972v1",
@@ -43425,354 +43764,6 @@
     "journal_info": {
       "name": "ArXiv Preprint",
       "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.18584v1",
-    "title": "MathNet: a Global Multimodal Benchmark for Mathematical Reasoning and Retrieval",
-    "pdf_url": "https://arxiv.org/pdf/2604.18584v1",
-    "published": "2026-04-20",
-    "crawled_at": "2026-04-21 20:37:36",
-    "ai_score": 8.7,
-    "translated_title": "MathNet：一个用于数学推理与检索的全球多模态基准",
-    "summary_en": [
-      "• Model Architecture: The paper introduces MathNet, a benchmark dataset designed for evaluating mathematical reasoning in generative models (like Gemini-3.1-Pro and GPT-5) and mathematical retrieval in embedding-based systems, with tasks including Problem Solving, Math-Aware Retrieval, and Retrieval-Augmented Problem Solving.",
-      "• Data used: The dataset comprises 30,676 expert-authored Olympiad-level math problems from 47 countries, 17 languages, and two decades of competitions, including mathematically equivalent and structurally similar problem pairs curated by human experts for retrieval evaluation.",
-      "• Performance metrics: State-of-the-art reasoning models achieve 78.4% for Gemini-3.1-Pro and 69.3% for GPT-5, while embedding models struggle with retrieval; retrieval-augmented generation shows gains up to 12% (e.g., DeepSeek-V3.2-Speciale), highlighting sensitivity to retrieval quality."
-    ],
-    "summary_cn": [
-      "• 核心模型: 论文提出MathNet基准，用于评估生成模型（如Gemini-3.1-Pro和GPT-5）的数学推理能力和基于嵌入系统的数学检索性能，支持问题解决、数学感知检索和检索增强问题解决三大任务。",
-      "• 数据来源: 数据集包含30,676个专家编写的奥林匹克级数学问题，覆盖47个国家、17种语言和20年竞赛历史，并包含人工专家策划的数学等价和结构相似问题对用于检索评估。",
-      "• 主要结论: 最先进的推理模型在基准上表现有限（Gemini-3.1-Pro为78.4%，GPT-5为69.3%），嵌入模型在检索等效问题上困难；检索增强生成性能对检索质量高度敏感，DeepSeek-V3.2-Speciale最高提升12%。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High potential for developing quantitative trading strategies by enhancing mathematical reasoning in AI models, particularly for complex financial modeling, risk assessment, and algorithmic optimization where precise problem-solving is critical.",
-      "• Implementation Risk: Moderate risk due to reliance on high-quality retrieval systems; poor retrieval could degrade performance in real-world applications, and dataset scale may require significant computational resources for training and evaluation.",
-      "• Novelty: High novelty as MathNet is the largest high-quality Olympiad dataset and first benchmark for mathematical problem retrieval, addressing gaps in size, language coverage, and task diversity compared to existing benchmarks."
-    ],
-    "verdict_cn": [
-      "• 创新点: 创新性高，MathNet是最大规模的奥林匹克级高质量数据集，并首次提供数学问题检索基准，弥补了现有基准在规模、语言覆盖和任务多样性上的不足。",
-      "• 实盘坑: 中等风险，依赖高质量检索系统，检索不佳可能导致性能下降；数据集规模大，训练和评估需大量计算资源，可能增加实施成本。",
-      "• 复现难度: 中等难度，数据集和基准已公开（https://mathnet.mit.edu），但需要专业数学知识和多语言处理能力来复现实验，且检索任务的专家策划问题对可能难以完全复制。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Accepted"
-    }
-  },
-  {
-    "id": "2604.18580v1",
-    "title": "Sessa: Selective State Space Attention",
-    "pdf_url": "https://arxiv.org/pdf/2604.18580v1",
-    "published": "2026-04-20",
-    "crawled_at": "2026-04-21 20:37:58",
-    "ai_score": 8.2,
-    "translated_title": "Sessa：选择性状态空间注意力",
-    "summary_en": [
-      "• Model Architecture: Sessa is a decoder that integrates attention within a feedback path, enabling recurrent many-path aggregation within a single layer, combining elements of Transformers and structured state-space models like Mamba.",
-      "• Data used: The paper mentions long-context benchmarks and short-context language modeling tasks, but does not specify exact datasets; it likely uses standard NLP datasets for evaluation under matched architectures and training budgets.",
-      "• Performance metrics: Sessa achieves the strongest performance on long-context benchmarks while remaining competitive with Transformer and Mamba baselines on short-context language modeling, with theoretical regimes showing power-law memory tails of order O(ℓ⁻ᵝ) for 0<β<1."
-    ],
-    "summary_cn": [
-      "• 核心模型: Sessa是一种解码器，将注意力机制嵌入反馈路径中，实现层内循环多路径聚合，融合了Transformer和结构化状态空间模型（如Mamba）的特点。",
-      "• 数据来源: 论文提及长上下文基准测试和短上下文语言建模任务，但未明确具体数据集；可能使用标准NLP数据集在匹配架构和训练预算下进行评估。",
-      "• 主要结论: Sessa在长上下文基准测试中表现最佳，同时在短上下文语言建模上与Transformer和Mamba基线竞争，理论分析显示其具有幂律记忆尾特性，阶数为O(ℓ⁻ᵝ)，其中0<β<1。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High potential for alpha in long-context NLP applications, such as document summarization or financial report analysis, due to improved memory retention and selective retrieval capabilities, but requires validation on real-world data.",
-      "• Implementation Risk: Moderate risk due to complexity of integrating attention with feedback paths; potential issues include training instability, high computational costs, and challenges in scaling to very large models or datasets.",
-      "• Novelty: Novel architecture that addresses limitations of existing models by enabling recurrent many-path aggregation, offering a unique approach to long-range dependencies with theoretical guarantees on power-law memory decay."
-    ],
-    "verdict_cn": [
-      "• 创新点: 创新性地将注意力机制置于反馈路径中，实现循环多路径聚合，解决了现有模型在长程依赖中的稀释或指数衰减问题，提供理论上的幂律记忆尾保证。",
-      "• 实盘坑: 实现风险中等，因架构复杂可能导致训练不稳定、计算成本高，且在大规模模型或数据集上扩展困难；需警惕过拟合和泛化能力不足。",
-      "• 复现难度: 复现难度较高，需要深入理解状态空间模型和注意力机制，代码实现和超参数调优可能具挑战性，依赖特定硬件和优化技巧。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.18578v1",
-    "title": "Bounded Ratio Reinforcement Learning",
-    "pdf_url": "https://arxiv.org/pdf/2604.18578v1",
-    "published": "2026-04-20",
-    "crawled_at": "2026-04-21 20:38:23",
-    "ai_score": 8.2,
-    "translated_title": "有界比率强化学习",
-    "summary_en": [
-      "• Model Architecture: Introduces Bounded Ratio Reinforcement Learning (BRRL) framework with a novel regularized and constrained policy optimization problem, deriving an analytical optimal solution that ensures monotonic performance improvement. Develops Bounded Policy Optimization (BPO) algorithm that minimizes advantage-weighted divergence between policy and analytic solution, and extends to Group-relative BPO (GBPO) for LLM fine-tuning.",
-      "• Data used: Evaluated on MuJoCo environments (e.g., Humanoid locomotion), Atari games, and complex IsaacLab environments for BPO; LLM fine-tuning tasks for GBPO.",
-      "• Performance metrics: BPO and GBPO generally match or outperform PPO and GRPO in stability and final performance across tested domains, with theoretical guarantees including monotonic improvement and lower bound on expected performance."
-    ],
-    "summary_cn": [
-      "• 核心模型: 提出有界比率强化学习（BRRL）框架，构建正则化约束策略优化问题，推导出确保单调性能改进的解析最优解。开发有界策略优化（BPO）算法，最小化策略与解析解间的优势加权散度，并扩展为用于LLM微调的组相对BPO（GBPO）。",
-      "• 数据来源: BPO在MuJoCo环境（如人形机器人运动）、Atari游戏和复杂IsaacLab环境中评估；GBPO在LLM微调任务中测试。",
-      "• 主要结论: BPO和GBPO在稳定性和最终性能上普遍匹配或超越PPO和GRPO，理论保证包括单调改进和期望性能下界，为PPO损失提供新理论解释，连接信任区域策略优化与交叉熵方法。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High potential for improving RL algorithm stability and performance in complex environments like robotics and gaming, with theoretical foundations bridging trust region methods and practical heuristics; GBPO extension shows promise for LLM fine-tuning applications.",
-      "• Implementation Risk: Moderate risk due to reliance on analytical solutions that may not scale perfectly to high-dimensional parameter spaces; empirical validation across diverse environments reduces but doesn't eliminate deployment uncertainties.",
-      "• Novelty: Significant novelty in formalizing BRRL framework with provable guarantees, offering fresh theoretical insight into PPO's success and connecting disparate RL methods; practical algorithm BPO demonstrates competitive empirical results."
-    ],
-    "verdict_cn": [
-      "• 创新点: 显著创新在于形式化BRRL框架并提供可证明保证，为PPO成功提供新理论视角，连接信任区域策略优化与交叉熵方法；BPO算法在复杂环境中展示竞争力。",
-      "• 实盘坑: 中等风险，解析解可能在高维参数空间扩展不佳；尽管多环境验证，部署仍存不确定性，如计算开销和超参数敏感性。",
-      "• 复现难度: 中等偏高，需实现BRRL理论框架和BPO算法，涉及优势加权散度优化和LLM微调扩展；理论推导复杂，但代码和实验细节若公开可降低难度。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2604.18574v1",
-    "title": "When Can LLMs Learn to Reason with Weak Supervision?",
-    "pdf_url": "https://arxiv.org/pdf/2604.18574v1",
-    "published": "2026-04-20",
-    "crawled_at": "2026-04-21 20:38:50",
-    "ai_score": 7.8,
-    "translated_title": "大语言模型何时能在弱监督下学会推理？",
-    "summary_en": [
-      "• Model Architecture: The study systematically evaluates diverse model families (including Llama3.2-3B-Base) under weak supervision settings, focusing on reinforcement learning with verifiable rewards (RLVR) frameworks.",
-      "• Data used: Experiments span multiple reasoning domains under three weak supervision conditions: scarce data, noisy rewards, and self-supervised proxy rewards, with explicit reasoning traces used for supervised fine-tuning.",
-      "• Performance metrics: Generalization is measured through training reward saturation dynamics, downstream performance correlation, and reasoning faithfulness as a predictive pre-RL property, with output diversity analyzed but found uninformative.",
-      "• Key findings: Models that generalize exhibit prolonged pre-saturation phases where training reward and performance climb together, while rapid saturation leads to memorization; SFT on reasoning traces is necessary for generalization under weak supervision, amplified by continual pre-training on domain data."
-    ],
-    "summary_cn": [
-      "• 核心模型: 研究系统评估了多种模型家族（包括Llama3.2-3B-Base）在弱监督设置下的表现，重点关注基于可验证奖励的强化学习（RLVR）框架。",
-      "• 数据来源: 实验在三种弱监督条件下（稀缺数据、噪声奖励、自监督代理奖励）跨多个推理领域进行，使用显式推理轨迹进行监督微调。",
-      "• 主要结论: 泛化能力由训练奖励饱和动态决定：泛化模型表现出延长的预饱和阶段，训练奖励与下游性能同步提升；快速饱和的模型则倾向于记忆而非学习；推理忠实性是预测模型泛化能力的关键预RL属性。",
-      "• 干预效果: 在Llama3.2-3B-Base上，结合推理轨迹的SFT和领域数据的持续预训练，使模型在所有三种弱监督设置下实现泛化，而基础模型此前均失败。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate—identifies reasoning faithfulness as a predictive metric for RLVR generalization under weak supervision, offering a diagnostic framework for model selection and training optimization in reasoning tasks.",
-      "• Implementation Risk: High—weak supervision settings (scarce/noisy data, proxy rewards) are inherently unstable; success depends heavily on model-specific saturation dynamics and the quality of reasoning traces for SFT.",
-      "• Novelty: Significant—systematically disentangles the roles of continual pre-training vs. SFT under weak supervision, challenging the assumption that output diversity alone drives generalization in reasoning tasks.",
-      "• Practical limitations: Findings are model- and domain-dependent; scaling to larger models or more complex reasoning domains may require substantial adaptation, and the 'reasoning faithfulness' metric itself may be difficult to quantify consistently."
-    ],
-    "verdict_cn": [
-      "• 创新点: 显著—系统解耦了弱监督下持续预训练与监督微调的作用，挑战了仅输出多样性驱动推理泛化的假设，并提出推理忠实性作为关键预测指标。",
-      "• 实盘坑: 高—弱监督设置（稀缺/噪声数据、代理奖励）本质不稳定；成功高度依赖模型特定的饱和动态和SFT所用推理轨迹的质量，实操中易出现泛化失败。",
-      "• 复现难度: 中等—实验设计清晰，但需要跨模型家族和推理领域的系统评估，且推理忠实性的量化可能因任务而异，增加复现复杂性。",
-      "• 策略价值: 为基于LLM的推理系统提供模型选择和训练优化的诊断框架，但在高频或风险敏感场景中需谨慎验证其稳定性。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2604.18572v1",
-    "title": "Back into Plato's Cave: Examining Cross-modal Representational Convergence at Scale",
-    "pdf_url": "https://arxiv.org/pdf/2604.18572v1",
-    "published": "2026-04-20",
-    "crawled_at": "2026-04-21 20:39:11",
-    "ai_score": 7.5,
-    "translated_title": "重返柏拉图洞穴：大规模跨模态表征收敛性研究",
-    "summary_en": [
-      "• Model Architecture: The study critiques the Platonic Representation Hypothesis by analyzing cross-modal alignment between neural networks trained on text and images, focusing on evaluation methods rather than proposing new architectures.",
-      "• Data used: Experiments involve small datasets (≈1K samples) and scaled datasets (millions of samples), with evaluations in one-to-one image-caption settings and realistic many-to-many settings.",
-      "• Performance metrics: Alignment is measured using mutual nearest neighbors, showing degradation at scale and reflecting coarse semantic overlap rather than fine-grained structure; newer models do not show the reported trend of stronger language models aligning with vision."
-    ],
-    "summary_cn": [
-      "• 核心模型: 研究批判柏拉图表征假说，分析文本和图像训练的神经网络之间的跨模态对齐，侧重于评估方法而非新架构。",
-      "• 数据来源: 实验使用小数据集（约1K样本）和扩展数据集（数百万样本），在一对一图像-标题设置和现实多对多设置中进行评估。",
-      "• 主要结论: 跨模态表征收敛的证据较弱，对齐在扩展时显著下降，反映粗粒度语义重叠而非细粒度结构；新模型未显示语言模型与视觉对齐增强的趋势。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate; challenges existing assumptions about cross-modal convergence, potentially informing strategies for multi-modal data integration in financial models, but direct alpha generation is limited.",
-      "• Implementation Risk: High; findings suggest fragility in cross-modal alignment, increasing risk in applications relying on consistent representations across modalities, such as sentiment analysis from text and images.",
-      "• Novelty: Moderate; provides critical re-evaluation of prior work (Huh et al.), highlighting methodological flaws, but does not introduce groundbreaking new techniques or theories."
-    ],
-    "verdict_cn": [
-      "• 创新点: 中等；对先前研究进行批判性重评估，揭示方法缺陷，但未引入突破性新技术或理论。",
-      "• 实盘坑: 高；跨模态对齐脆弱，增加依赖一致表征的应用风险，如从文本和图像进行情感分析。",
-      "• 复现难度: 中等；基于公开数据集和标准评估方法，但需处理大规模数据和复杂跨模态设置。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2604.18570v1",
-    "title": "A multimodal and temporal foundation model for virtual patient representations at healthcare system scale",
-    "pdf_url": "https://arxiv.org/pdf/2604.18570v1",
-    "published": "2026-04-20",
-    "crawled_at": "2026-04-21 20:39:34",
-    "ai_score": 8.5,
-    "translated_title": "面向医疗系统规模虚拟患者表征的多模态时序基础模型",
-    "summary_en": [
-      "• Model Architecture: Apollo is a multimodal temporal foundation model that integrates structured and unstructured medical events, images, and clinical text into a unified representation space, compressing patient care journeys into virtual patient embeddings.",
-      "• Data used: Trained on over three decades of longitudinal hospital records from a major US hospital system, comprising 25 billion records from 7.2 million patients, covering 28 medical modalities and 12 specialties.",
-      "• Performance metrics: Evaluated on 322 prognosis and retrieval tasks from a held-out test set of 1.4 million patients, demonstrating predictive capabilities for disease onset (95 tasks), progression (78 tasks), treatment response (59 tasks), adverse events (17 tasks), and hospital operations (12 tasks), with feature attribution aligning with clinical biomarkers."
-    ],
-    "summary_cn": [
-      "• 核心模型: Apollo是一个多模态时序基础模型，整合结构化与非结构化医疗事件、图像和临床文本，形成统一表征空间，将患者诊疗历程压缩为虚拟患者嵌入。",
-      "• 数据来源: 基于美国主要医院系统超过30年的纵向病历数据，包含25亿条记录、720万患者，覆盖28种医疗模态和12个专科领域。",
-      "• 主要结论: 在140万患者的测试集上完成322项预后和检索任务验证，模型在疾病预测（95项）、进展评估（78项）、治疗反应（59项）等方面表现优异，特征归因与临床生物标志物一致。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High potential for generating predictive healthcare factors that could inform investment decisions in biotech, pharmaceuticals, and healthcare services, especially for long-term disease risk modeling and treatment outcome forecasting.",
-      "• Implementation Risk: Significant risks include data privacy concerns, regulatory hurdles in healthcare applications, and the challenge of generalizing across diverse healthcare systems with varying data quality and formats.",
-      "• Novelty: Novel in integrating multimodal and temporal data at an unprecedented scale, creating a unified 'atlas of medical concepts' that enables whole-patient representation and computational reasoning across decades of clinical history."
-    ],
-    "verdict_cn": [
-      "• 创新点: 首次在多模态和时序维度上实现大规模医疗数据整合，构建'医学概念图谱'，支持全患者表征和跨数十年临床历史的计算推理，突破传统医疗AI的局限。",
-      "• 实盘坑: 数据隐私和合规风险极高，医疗系统异构性导致模型泛化困难，实际部署需克服临床工作流集成和实时预测延迟等挑战。",
-      "• 复现难度: 极高，需获取数十年级医院系统数据（25亿记录），处理28种模态的复杂对齐，且计算资源需求巨大，非顶级机构难以复现。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "Nature Medicine",
-      "status": "Accepted"
-    }
-  },
-  {
-    "id": "2604.18569v1",
-    "title": "Revisiting Active Sequential Prediction-Powered Mean Estimation",
-    "pdf_url": "https://arxiv.org/pdf/2604.18569v1",
-    "published": "2026-04-20",
-    "crawled_at": "2026-04-21 20:39:50",
-    "ai_score": 7.2,
-    "translated_title": "重新审视主动序列预测驱动的均值估计",
-    "summary_en": [
-      "• Model Architecture: Active sequential framework combining uncertainty-based query suggestions with constant probability constraints for label acquisition decisions",
-      "• Data used: Simulated datasets with covariates and ground-truth labels, leveraging machine learning model predictions when labels are not queried",
-      "• Performance metrics: Confidence interval width as primary metric, with analysis of query probability convergence behavior under no-regret learning approaches"
-    ],
-    "summary_cn": [
-      "• 核心模型: 主动序列框架，结合基于不确定性的查询建议与恒定概率约束，用于标签获取决策",
-      "• 数据来源: 模拟数据集，包含协变量和真实标签，在未查询标签时使用机器学习模型预测",
-      "• 主要结论: 当恒定概率权重接近1时，置信区间宽度最小；查询概率在无悔学习下收敛于最大查询概率约束"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate - theoretical insights into query optimization could inform active learning strategies in data-scarce financial contexts",
-      "• Implementation Risk: High - requires accurate uncertainty quantification and real-time decision-making, challenging in noisy market environments",
-      "• Novelty: Limited - revisits existing framework with refined analysis rather than introducing fundamentally new methodology"
-    ],
-    "verdict_cn": [
-      "• 创新点: 有限 - 对现有框架进行非渐近分析和数据依赖边界推导，而非提出全新方法",
-      "• 实盘坑: 高 - 需要精确的不确定性量化和实时决策，在嘈杂市场环境中实现困难",
-      "• 复现难度: 中等 - 理论分析清晰，但模拟实验细节可能不足，需要自定义实现"
-    ],
-    "ai_strategy": "Alpha-Factor",
-    "journal_info": {
-      "name": "ICML",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2604.18567v1",
-    "title": "Latent Phase-Shift Rollback: Inference-Time Error Correction via Residual Stream Monitoring and KV-Cache Steering",
-    "pdf_url": "https://arxiv.org/pdf/2604.18567v1",
-    "published": "2026-04-20",
-    "crawled_at": "2026-04-21 20:40:21",
-    "ai_score": 8.5,
-    "translated_title": "潜在相移回滚：通过残差流监控和KV缓存引导实现推理时错误纠正",
-    "summary_en": [
-      "• Model Architecture: Latent Phase-Shift Rollback (LPSR) monitors residual stream at a critical layer (lcrit) to detect abrupt directional reversals (phase shifts) using a cosine-similarity + entropy dual gate, then rolls back KV-cache and injects a pre-computed steering vector without fine-tuning or additional forward passes.",
-      "• Data used: Evaluated on MATH-500 benchmark, a dataset of 500 mathematical reasoning problems, with an 8B parameter model compared against standard autoregressive (AR) generation, prompted self-correction, Best-of-16 sampling, and a 70B model baseline.",
-      "• Performance metrics: LPSR achieves 44.0% accuracy on MATH-500 vs. 28.8% for standard AR (+15.2 percentage points), outperforming prompted self-correction (19.8%) by +24.2 pp and Best-of-16 by +7.8 pp at 5.4× lower token cost, and surpasses a 70B model (35.2%) with 8.75× fewer parameters at ~3× token budget.",
-      "• Key finding: A 32-layer sweep reveals a detection-correction dissociation where error-detection AUC peaks at layer 14 (0.718) but task accuracy peaks at layer 16 (44.0% vs. 29.2%), indicating optimal monitoring depth differs for detection and correction."
-    ],
-    "summary_cn": [
-      "• 核心模型: 潜在相移回滚（LPSR）在关键层（lcrit）监控残差流，通过余弦相似度+熵双重门检测方向突变（相移），然后回滚KV缓存并注入预计算的引导向量，无需微调或额外前向传播。",
-      "• 数据来源: 使用MATH-500基准测试（500个数学推理问题）进行评估，以8B参数模型对比标准自回归生成、提示自纠正、Best-of-16采样和70B模型基线。",
-      "• 主要结论: LPSR在MATH-500上达到44.0%准确率，比标准AR（28.8%）高15.2个百分点，优于提示自纠正（19.8%）24.2个百分点，并以5.4倍更低token成本超越Best-of-16 7.8个百分点，同时以8.75倍更少参数和约3倍token预算超越70B模型（35.2%）。",
-      "• 关键发现: 32层扫描揭示检测-纠正分离现象：错误检测AUC在14层达到峰值（0.718），但任务准确率在16层达到峰值（44.0% vs. 29.2%），表明最优监控深度因检测和纠正而异。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High potential for improving reasoning accuracy in LLMs without costly fine-tuning or scaling, with demonstrated gains on mathematical tasks that could translate to financial modeling, risk assessment, or quantitative analysis where error propagation is critical.",
-      "• Implementation Risk: Moderate risk due to reliance on layer-specific monitoring and steering vectors that may not generalize across tasks or models; detection-correction dissociation adds complexity, and real-time KV-cache manipulation could introduce latency or instability in production systems.",
-      "• Novelty: Novel approach combining residual stream monitoring with KV-cache steering for inference-time error correction, introducing the concept of phase-shift detection and a dual-gate mechanism, with empirical evidence of a detection-correction dissociation that challenges conventional layer-depth assumptions."
-    ],
-    "verdict_cn": [
-      "• 创新点: 创新性地结合残差流监控和KV缓存引导进行推理时错误纠正，引入相移检测概念和双重门机制，并通过检测-纠正分离现象实证挑战传统层深度假设。",
-      "• 实盘坑: 中等风险，依赖特定层监控和引导向量可能无法跨任务或模型泛化；检测-纠正分离增加复杂性，实时KV缓存操作可能在生产系统中引入延迟或不稳定性。",
-      "• 复现难度: 中等难度，需要访问模型内部残差流和KV缓存，实现相移检测和回滚机制，但无需微调或梯度计算，主要挑战在于精确调整监控层和引导向量以优化性能。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2604.18566v1",
-    "title": "Benchmarking System Dynamics AI Assistants: Cloud Versus Local LLMs on CLD Extraction and Discussion",
-    "pdf_url": "https://arxiv.org/pdf/2604.18566v1",
-    "published": "2026-04-20",
-    "crawled_at": "2026-04-21 20:40:48",
-    "ai_score": 7.5,
-    "translated_title": "系统动力学AI助手基准测试：云端与本地大语言模型在因果循环图提取与讨论中的表现",
-    "summary_en": [
-      "• Model Architecture: Evaluates proprietary cloud APIs (e.g., GPT-4, Claude) and open-source local models (e.g., Kimi K2.5) using reasoning vs. instruction-tuned architectures, with backends like GGUF (llama.cpp) and MLX (mlx_lm) and quantization levels (Q3 to MLX-6bit).",
-      "• Data used: Two purpose-built benchmarks: CLD Leaderboard (53 tests for structured causal loop diagram extraction) and Discussion Leaderboard (interactive model discussion, feedback explanation, and model building coaching).",
-      "• Performance metrics: Cloud models achieve 77–89% pass rates on CLD extraction; best local model matches mid-tier cloud at 77%. On Discussion, local models score 50–100% on model building, 47–75% on feedback explanation, but only 0–50% on error fixing due to memory limits.",
-      "• Key findings: Backend choice (e.g., mlx_lm vs. llama.cpp) has larger impact than quantization, with issues like JSON schema handling and indefinite generation in long-context prompts."
-    ],
-    "summary_cn": [
-      "• 核心模型: 评估了云端专有API（如GPT-4、Claude）和开源本地模型（如Kimi K2.5），涵盖推理与指令调优架构，使用GGUF（llama.cpp）和MLX（mlx_lm）后端及量化级别（Q3至MLX-6bit）。",
-      "• 数据来源: 两个定制基准：CLD排行榜（53个测试用于结构化因果循环图提取）和讨论排行榜（交互式模型讨论、反馈解释和模型构建指导）。",
-      "• 主要结论: 云端模型在CLD提取上达到77–89%通过率；最佳本地模型匹配中端云端性能（77%）。在讨论任务中，本地模型在模型构建上得分50–100%，反馈解释47–75%，但错误修复仅0–50%，暴露内存限制问题。",
-      "• 技术洞察: 后端选择（如mlx_lm与llama.cpp）比量化级别影响更大，涉及JSON模式处理和长上下文提示中的无限生成问题。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate; provides actionable insights for optimizing local LLM deployments in system dynamics tasks, but limited direct financial alpha due to niche application focus.",
-      "• Implementation Risk: High; local models show significant performance gaps in error fixing (0–50%) and memory limitations, requiring careful tuning of parameters and backends, increasing operational complexity.",
-      "• Novelty: High; introduces systematic benchmarks for system dynamics AI, with detailed analysis of model types, backends, and quantization, offering a practitioner guide for large models on Apple Silicon."
-    ],
-    "verdict_cn": [
-      "• 创新点: 高；首次为系统动力学AI建立系统化基准测试，深入分析模型类型、后端和量化影响，并提供Apple Silicon上运行大模型的实践指南。",
-      "• 实盘坑: 高；本地模型在错误修复上表现差（0–50%），内存限制明显，需精细调参和后端选择，增加实施风险。",
-      "• 复现难度: 中等；论文提供完整参数扫描和清理数据，但依赖特定硬件（Apple Silicon）和复杂模型部署，可能限制广泛复现。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.18559v1",
-    "title": "ConforNets: Latents-Based Conformational Control in OpenFold3",
-    "pdf_url": "https://arxiv.org/pdf/2604.18559v1",
-    "published": "2026-04-20",
-    "crawled_at": "2026-04-21 20:41:06",
-    "ai_score": 8.5,
-    "translated_title": "ConforNets：基于OpenFold3中潜变量的构象控制",
-    "summary_en": [
-      "• Model Architecture: ConforNets introduce channel-wise affine transformations applied to the pre-Pairformer pair latents in the AlphaFold3 (AF3) architecture, enabling global modulation of representations for conformational control.",
-      "• Data used: The method is evaluated on existing multi-state benchmarks for unsupervised generation of alternate protein conformations and a novel supervised task of conformational transfer across protein families.",
-      "• Performance metrics: ConforNets achieve state-of-the-art success rates on all existing multi-state benchmarks and demonstrate the ability to induce conserved conformational changes across protein families when trained on a source protein."
-    ],
-    "summary_cn": [
-      "• 核心模型: ConforNets 在 AlphaFold3 (AF3) 架构中，通过对 pre-Pairformer 配对潜变量应用通道仿射变换，实现全局表示调制以控制构象。",
-      "• 数据来源: 使用现有的多状态基准测试进行无监督交替构象生成评估，并引入跨蛋白质家族的构象转移监督任务进行验证。",
-      "• 主要结论: ConforNets 在所有现有多状态基准测试中达到最先进的成功率，并能通过源蛋白训练在蛋白质家族中诱导保守的构象变化。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High potential for generating novel protein conformations that could inform drug discovery and structural biology, offering a systematic approach beyond ad hoc perturbations.",
-      "• Implementation Risk: Moderate risk due to reliance on the AF3 architecture and latent space manipulations, which may require careful tuning and validation for specific applications.",
-      "• Novelty: Significant novelty in introducing reusable, globally modulable latent transformations for conformational control, advancing beyond inefficient inference-time perturbations."
-    ],
-    "verdict_cn": [
-      "• 创新点: 引入可重用、全局可调的潜变量变换机制，系统化控制构象，超越低效的推理时扰动方法。",
-      "• 实盘坑: 依赖 AF3 架构和潜空间操作，需针对具体应用精细调参和验证，可能存在泛化风险。",
-      "• 复现难度: 中等难度，需要 AF3 模型基础和潜变量处理能力，但方法描述清晰，可基于开源代码实现。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
     }
   }
 ]
