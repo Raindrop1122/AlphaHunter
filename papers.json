@@ -1,5 +1,241 @@
 [
   {
+    "id": "2612.22962v1",
+    "title": "SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning",
+    "pdf_url": "https://arxiv.org/pdf/2612.22962v1",
+    "published": "2026-12-14",
+    "crawled_at": "2026-12-15 14:49:40",
+    "ai_score": 7.5,
+    "translated_title": "SuperSafe：基于约束强化学习的安全人形机器人全身控制",
+    "summary_en": "• Model Architecture: SuperSafe formulates humanoid motion tracking as a safety-constrained optimal control problem, solved via bilevel optimization. The inner loop learns a budget-conditioned tracking policy using a differentiable world model, while the outer loop searches for the optimal safety budget.\n• Data used: The method is evaluated on a physical humanoid robot tracking highly agile human motions in dynamic environments. Specific datasets or simulation environments are not detailed in the abstract.\n• Performance metrics: Experiments demonstrate that a single policy can track agile human motions while maintaining safety in dynamic environments, with demos provided. Quantitative metrics such as tracking error or safety violation rates are not mentioned in the abstract.",
+    "summary_cn": "• 核心模型: SuperSafe将人形机器人运动跟踪建模为安全约束最优控制问题，通过双层优化求解。内层利用可微分世界模型学习预算条件跟踪策略，外层搜索最优安全预算。\n• 数据来源: 在物理人形机器人上评估，跟踪高动态人体运动，具体数据集或仿真环境未在摘要中详述。\n• 主要结论: 实验表明单一策略能在动态环境中跟踪敏捷人体运动并保持安全，提供了演示视频。摘要未提及跟踪误差或安全违反率等量化指标。",
+    "verdict_en": "• Alpha Potential: Low for direct financial alpha; the method is robotics-specific and unlikely to translate to trading strategies. However, the bilevel constrained RL framework could inspire risk-aware portfolio optimization.\n• Implementation Risk: High; deploying on a physical humanoid robot involves significant hardware and safety risks. The bilevel optimization may be computationally intensive and sensitive to hyperparameters.\n• Novelty: Moderate; the combination of budget-conditioned policy and forward invariant set certification is innovative, but constrained RL and bilevel optimization are not new. The application to humanoid whole-body control is novel.",
+    "verdict_cn": "• 创新点: 将安全约束最优控制与双层优化结合，内层学习预算条件策略，外层搜索最优预算，并引入前向不变集作为安全证书，具有一定新意。\n• 实盘坑: 在物理人形机器人上部署风险高，双层优化计算复杂且对超参数敏感，安全证书的实时性可能受限。\n• 复现难度: 较高，需要可微分世界模型和约束强化学习技术，且依赖物理机器人平台，复现代价大。",
+    "ai_strategy": "Risk-Mgmt",
+    "journal_info": {
+      "name": "CoRL",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.22960v1",
+    "title": "Jacobian-Based versus Unscented Nonlinear Recursive Input-Rejection Estimation: Joint Identification of Stiffness, Damping, and Bouc-Wen Hysteresis",
+    "pdf_url": "https://arxiv.org/pdf/2612.22960v1",
+    "published": "2026-12-14",
+    "crawled_at": "2026-12-15 14:49:46",
+    "ai_score": 5.5,
+    "translated_title": "基于雅可比与无迹变换的非线性递归输入拒绝估计：刚度、阻尼与Bouc-Wen滞回的联合识别",
+    "summary_en": [
+      "• Model Architecture: Develops an unscented version of the nonlinear recursive input-rejection estimator (NRIRE), replacing first-order Jacobian moment propagation with two unscented transformations while preserving algebraic input rejection; neither method requires an input evolution model or explicit input estimate.",
+      "• Data used: Numerical verification on two three-story shear-building benchmarks: a linear mechanical system with unknown stiffness and damping, and a system with first-story Bouc-Wen hysteresis (internal state and three shape parameters also estimated); evaluated on four held-out realizations per damage and noise condition (64 total runs).",
+      "• Performance metrics: All 64 held-out runs complete successfully; stiffness identification is comparable, while the unscented method reduces mean final joint parameter error from 13.025% to 10.696% in the damaged hysteretic benchmark under elevated noise; Jacobian method performs better in the healthy hysteretic benchmark under baseline noise.",
+      "• Key distinction: The derivation distinguishes exact input cancellation from approximate nonlinear statistical moments, highlighting scenario-dependent trade-offs rather than universal superiority."
+    ],
+    "summary_cn": [
+      "• 核心模型: 提出非线性递归输入拒绝估计器（NRIRE）的无迹实现，用两次无迹变换替代一阶雅可比矩传播，同时保持代数输入拒绝；两种方法均无需输入演化模型或显式输入估计。",
+      "• 数据来源: 基于两个三层剪切建筑基准进行数值验证：一个为未知刚度与阻尼的线性机械系统，另一个为第一层含Bouc-Wen滞回的系统（同时估计内部状态和三个形状参数）；每个损伤与噪声条件使用四个保留实现（共64次运行）。",
+      "• 主要结论: 所有64次保留运行均成功完成；刚度识别效果相当，但在高噪声下损伤滞回基准中，无迹方法将平均最终联合参数误差从13.025%降至10.696%；在基线噪声下健康滞回基准中雅可比方法表现更好。",
+      "• 关键区分: 推导区分了精确输入抵消与近似非线性统计矩，强调场景依赖的权衡而非普遍优越性。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Low for direct trading; the method addresses structural health monitoring and parameter identification, not financial alpha generation. Potential indirect use in risk management or sensor-based asset monitoring is speculative.",
+      "• Implementation Risk: High; requires careful tuning of unscented transform parameters (sigma points, weights) and handling of nonlinear hysteresis; performance is scenario-dependent and not universally superior, increasing model risk.",
+      "• Novelty: Moderate; extends input-rejection estimation to unscented transformation, but the core idea of algebraic input rejection is not new; the contribution is incremental with thorough numerical verification.",
+      "• Practicality: Limited to mechanical/structural systems; adaptation to financial time series would require significant reformulation and validation, with unclear benefit over existing nonlinear filtering methods."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将无迹变换引入输入拒绝估计框架，替代一阶雅可比矩传播，并严格区分精确输入抵消与近似统计矩，有一定理论贡献但增量有限。",
+      "• 实盘坑: 与金融交易无关，直接用于实盘alpha的可能性极低；若强行迁移至金融时序，需重新建模且效果未知；参数调优敏感，场景依赖性强，容易过拟合。",
+      "• 复现难度: 中等偏高；需要实现无迹变换和Bouc-Wen滞回模型，数值验证细节多，但论文提供了足够推导和基准，复现可行性尚可。",
+      "• 总体评价: 一篇扎实的工程控制论文，但对冲基金场景下缺乏直接应用价值，评分5.5/10。"
+    ],
+    "ai_strategy": "Risk-Mgmt",
+    "journal_info": {
+      "name": "Mechanical Systems and Signal Processing",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.22953v1",
+    "title": "Provenance Tracing for World Models: Was This Agent Trained in My World Model?",
+    "pdf_url": "https://arxiv.org/pdf/2612.22953v1",
+    "published": "2026-12-14",
+    "crawled_at": "2026-12-15 14:49:51",
+    "ai_score": 5.5,
+    "translated_title": "世界模型的溯源追踪：该智能体是否在我的世界模型中训练？",
+    "summary_en": [
+      "• Model Architecture: DreamPrint watermarks world models by biasing the model's dynamics near key-selected anchor latents when the agent takes an anchor action, causing agents trained via standard RL to inherit a detectable preference for those actions.",
+      "• Data used: Evaluated across five state-of-the-art world models (unspecified in abstract) with agents trained inside them; no real-world datasets are used, only simulated interactions within the world models.",
+      "• Performance metrics: High detection rates at low false-positive rates while preserving task performance of marked agents; specific numbers are not provided in the abstract."
+    ],
+    "summary_cn": [
+      "• 核心模型: DreamPrint通过在世界模型中植入密钥相关的锚点潜状态和锚点动作，轻微偏置模型动态，使在该世界模型中训练的智能体通过普通强化学习吸收对锚点动作的偏好，从而可被查询检测。",
+      "• 数据来源: 在五个先进世界模型中进行评估，智能体完全在模拟环境中训练，未使用真实世界数据。",
+      "• 主要结论: 该方法在低假阳性率下实现高检测率，同时保持被标记智能体的任务性能；具体数值未在摘要中给出。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Low for direct trading alpha; the method is a provenance/watermarking tool for AI supply chain security, not a return-generating strategy. Potential indirect value in model IP protection and compliance.",
+      "• Implementation Risk: Moderate; requires access to the world model owner's secret key and the ability to query the agent. Robustness against adversarial removal (e.g., fine-tuning, distillation) is not addressed in the abstract.",
+      "• Novelty: Decent; first method to trace agents to their training world model via watermarking, but the underlying idea of embedding watermarks in RL policies is not entirely new. Evaluation across five world models is a plus."
+    ],
+    "verdict_cn": [
+      "• 创新点: 首次提出针对世界模型的智能体溯源水印方法，通过锚点潜状态和动作偏置实现可检测性，思路有一定新意。",
+      "• 实盘坑: 与交易阿尔法无关，属于AI治理工具；实际部署中需世界模型所有者配合，且未讨论抗微调、抗蒸馏等对抗性去除水印的鲁棒性。",
+      "• 复现难度: 中等；需要复现五个世界模型的训练环境，且密钥管理和查询协议细节未在摘要中说明，复现成本较高。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.22929v1",
+    "title": "The minimax regret of convex bandits on an interval",
+    "pdf_url": "https://arxiv.org/pdf/2612.22929v1",
+    "published": "2026-12-14",
+    "crawled_at": "2026-12-15 14:49:57",
+    "ai_score": 6.5,
+    "translated_title": "区间上凸赌博机的最小最大遗憾",
+    "summary_en": "• Model Architecture: The paper studies a one-dimensional bandit problem with convex losses from [0,1] to [0,1], where losses can change each round. The minimax expected regret against the best fixed point in hindsight is analyzed.\n• Data used: Theoretical analysis; no empirical data. Losses are chosen as functions of past actions and observations, with conditionally centered noise of bounded variance.\n• Performance metrics: The minimax expected regret is of order √(T log(2T)) when losses can change, and √T for a fixed unknown loss with noise. Lower bound uses nested intervals for successive minimizers; upper bound tracks conditional probabilities over dyadic intervals.",
+    "summary_cn": "• 核心模型: 研究一维凸赌博机问题，损失函数为[0,1]到[0,1]的凸函数，且每轮可变化。分析相对于最佳固定点的最小最大期望遗憾。\n• 数据来源: 理论分析，无实证数据。损失函数可依赖于过去动作和观测，噪声条件中心且有界方差。\n• 主要结论: 当损失可变化时，最小最大期望遗憾为√(T log(2T))阶；固定未知损失加噪声时为√T阶。下界通过嵌套区间构造，上界通过跟踪二进区间条件概率。",
+    "verdict_en": "• Alpha Potential: Limited direct alpha; theoretical result may inform online learning algorithms but not immediately actionable for trading.\n• Implementation Risk: High risk in translating bandit theory to financial markets due to non-stationarity and noise assumptions.\n• Novelty: Moderate; extends known results to changing convex losses with a tight minimax rate, but incremental over existing literature.",
+    "verdict_cn": "• 创新点: 将凸赌博机遗憾界扩展到损失函数每轮变化的情形，给出匹配的上下界，理论贡献适中。\n• 实盘坑: 金融数据非平稳且噪声复杂，理论假设（有界方差、条件中心）难以满足，直接应用风险高。\n• 复现难度: 理论推导复杂，需深入理解凸优化和在线学习，复现难度中等偏高。",
+    "ai_strategy": "Risk-Mgmt",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.22921v1",
+    "title": "Where Does Forgetting Live in Actor-Critic? Component-Wise Diagnosis and Targeted Protection in Continual Reinforcement Learning",
+    "pdf_url": "https://arxiv.org/pdf/2612.22921v1",
+    "published": "2026-12-14",
+    "crawled_at": "2026-12-15 14:50:02",
+    "ai_score": 7.2,
+    "translated_title": "Actor-Critic中的遗忘发生在哪里？持续强化学习中的组件级诊断与针对性保护",
+    "summary_en": [
+      "• Model Architecture: Probes actor, critic, and shared encoder in actor-critic agents to diagnose forgetting patterns during continual reinforcement learning.",
+      "• Data used: Task sequences with reward, dynamics, and observation shifts, likely from standard continual RL benchmarks (e.g., MuJoCo, Atari).",
+      "• Performance metrics: COMPASS matches best hand-picked protection in preserving past-task performance while maintaining learning speed comparable to unprotected agents; outperforms actor-only protection under limited training steps and goal conflicts.",
+      "• Key finding: Forgetting is non-uniform—critic's value error rises first, policy divergence follows, and shared representation retains past-task information even after performance collapse."
+    ],
+    "summary_cn": [
+      "• 核心模型: 针对Actor-Critic架构，分别探测actor、critic和共享编码器在持续训练中的遗忘模式，提出组件级保护分配方法COMPASS。",
+      "• 数据来源: 包含奖励偏移、动力学偏移和观测偏移的连续任务序列，可能基于标准持续强化学习基准（如MuJoCo、Atari）。",
+      "• 主要结论: COMPASS在保持旧任务性能上媲美最佳手工保护策略，同时新任务学习速度与无保护代理相当；在训练步数有限且目标冲突时优于仅保护actor的方法。",
+      "• 关键发现: 遗忘非均匀——critic价值误差最先上升，策略分歧随后出现，共享表示在性能崩溃后仍编码旧任务信息。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Moderate—component-wise protection could improve continual learning in trading agents adapting to regime shifts, but direct alpha generation is limited.",
+      "• Implementation Risk: Medium—requires careful tuning of function-space protection budget and component-wise distance metrics; sensitive to task sequence design.",
+      "• Novelty: Solid—diagnostic analysis of forgetting across components is insightful; COMPASS offers a principled adaptive protection scheme, though building on existing continual RL ideas.",
+      "• Practical value: Useful for risk management and adaptive trading systems that must retain past market knowledge while learning new patterns."
+    ],
+    "verdict_cn": [
+      "• 创新点: 首次系统诊断Actor-Critic各组件遗忘时序，提出基于函数空间距离的自适应保护预算分配，而非固定保护策略。",
+      "• 实盘坑: 函数空间保护预算的度量与分配在金融高频场景下可能计算开销大；任务序列的偏移类型需与市场状态变化匹配，否则保护可能失效。",
+      "• 复现难度: 中等——需要实现组件级探测和距离计算，但论文未提供代码；依赖持续RL基准环境，复现需调整超参数。",
+      "• 应用前景: 对需要持续适应市场状态且保留历史经验的交易代理有参考价值，但直接用于实盘需进一步验证稳定性和实时性。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.22920v1",
+    "title": "Private Adapters Can Forget Without Changing: Shared Drift and Private Repair in Multi-Task PEFT",
+    "pdf_url": "https://arxiv.org/pdf/2612.22920v1",
+    "published": "2026-12-14",
+    "crawled_at": "2026-12-15 14:50:08",
+    "ai_score": 5.5,
+    "translated_title": "私有适配器可以遗忘而不改变：多任务PEFT中的共享漂移与私有修复",
+    "summary_en": "• Model Architecture: Shared-private parameter-efficient fine-tuning (PEFT) with LoRA adapters; private adapters are frozen while shared LoRA parameters remain trainable, leading to shared drift. Private Functional Maintenance (PFM) retunes only the private adapter via knowledge distillation (PFM-KD) while holding shared state fixed.\n• Data used: TweetEval benchmark (36-run grid) and a controlled mixed-task stream including QNLI.\n• Performance metrics: In 36 runs, 30 meet acquisition criterion; 28 show persistent harm without maintenance. PFM yields positive estimated score gains in all 28 cases. In mixed-task stream, periodic PFM achieves 92.51% QNLI accuracy vs. 79.74% without maintenance. On held-out examples, PFM brings predictions closer to initial target training. Under hard routing, private repair leaves non-target outputs unchanged.",
+    "summary_cn": "• 核心模型: 共享-私有参数高效微调（PEFT）架构，使用LoRA适配器；私有适配器冻结而共享LoRA参数可训练，导致共享漂移。私有功能维护（PFM）通过知识蒸馏（PFM-KD）仅微调私有适配器，同时固定共享状态。\n• 数据来源: TweetEval基准（36次运行网格）和受控混合任务流（包含QNLI）。\n• 主要结论: 36次运行中30次满足获取标准，其中28次在无维护下出现持续损害。PFM在所有28个案例中均带来正估计分数增益。在混合任务流中，周期性PFM达到92.51%的QNLI准确率，而无维护时为79.74%。在留出样本上，PFM使预测更接近初始目标训练后的预测。在硬路由下，私有修复不改变非目标输出。",
+    "verdict_en": "• Alpha Potential: Low for direct trading; addresses a niche issue in multi-task PEFT maintenance, but lacks financial application or clear alpha generation. Could inform model maintenance in NLP pipelines but not a standalone strategy.\n• Implementation Risk: Moderate; requires careful scheduling of repairs and knowledge distillation, potential computational overhead. Hard routing assumption may not hold in all deployment scenarios.\n• Novelty: Moderate; identifies shared drift and proposes PFM, but incremental over existing continual learning and adapter methods. Empirical validation limited to TweetEval and QNLI.",
+    "verdict_cn": "• 创新点: 识别了共享漂移问题并提出PFM修复方法，有一定新意，但整体上是对持续学习和适配器方法的增量改进。\n• 实盘坑: 直接交易应用价值低；硬路由假设在实际部署中可能不成立；修复调度和知识蒸馏带来额外计算开销；实验仅限TweetEval和QNLI，泛化性存疑。\n• 复现难度: 中等；需要实现共享-私有PEFT架构和PFM-KD流程，但论文未提供代码，复现需自行调整超参数。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.22916v1",
+    "title": "A System Identification Approach to Analyzing T-Wave Amplitude Heart Rate Adaptation: A Case Study in Myocardial Infarction Detection",
+    "pdf_url": "https://arxiv.org/pdf/2612.22916v1",
+    "published": "2026-12-14",
+    "crawled_at": "2026-12-15 14:50:13",
+    "ai_score": 6.5,
+    "translated_title": "一种系统辨识方法分析T波振幅心率适应：心肌梗死检测的案例研究",
+    "summary_en": "• Model Architecture: Linear, LSTM, and Mamba sequence-to-sequence models trained to predict per-beat T-wave amplitude from RR-interval history, extracting subject-specific dynamic responses via standardized stress-test heart rate sequences.\n• Data used: Ambulatory Holter ECG from post-MI/control cohorts (282 training, 122 held-out; external test 388 participants).\n• Performance metrics: Dynamic models achieved AUROC 72.8-76.2% vs. baseline 66.8% (DeLong p<0.05) on external cohort, with no significant differences among dynamic models.\n• Key finding: T-wave amplitude adaptation to heart rate serves as a biologically interpretable phenotype for MI detection, outperforming non-dynamical features.",
+    "summary_cn": "• 核心模型: 采用线性、LSTM和Mamba序列到序列模型，从RR间期历史预测逐拍T波振幅，并通过标准化压力测试心率序列提取受试者特异性动态响应。\n• 数据来源: 使用动态Holter心电图，训练集282人（post-MI/对照），保留集122人，外部测试集388人。\n• 主要结论: 动态模型在外部测试集上AUROC达72.8-76.2%，显著优于基线66.8%（DeLong p<0.05），三种动态模型间无显著差异。\n• 临床意义: T波振幅对心率的适应可作为心肌梗死检测的可解释生物标志物。",
+    "verdict_en": "• Alpha Potential: Moderate; the method offers a novel digital biomarker for MI detection, but alpha generation in financial markets is indirect—potential use in healthcare-focused quant strategies or risk assessment for medical insurers.\n• Implementation Risk: High; requires specialized ECG data and clinical validation, with regulatory and privacy hurdles. Model generalization across diverse populations and devices is unproven.\n• Novelty: Solid; applying system identification and deep sequence models to T-wave dynamics is innovative, though the clinical impact is incremental over existing ECG markers.\n• Reproducibility: Moderate; code and data availability unclear, but methodology is standard enough for replication with access to Holter ECG datasets.",
+    "verdict_cn": "• 创新点: 将系统辨识与深度学习结合，提取T波振幅心率适应的动态特征，为心肌梗死检测提供了新视角，方法具有生物可解释性。\n• 实盘坑: 金融领域直接应用有限，需跨界至医疗健康量化；数据获取门槛高，临床验证周期长，且模型在跨设备、跨人群的稳健性存疑。\n• 复现难度: 中等；需动态心电图数据和临床标签，但模型架构和训练流程描述清晰，具备一定复现可行性。\n• 总体评价: 学术价值尚可，但距离实际投资应用较远，更适合作为医疗AI领域的参考研究。",
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.22912v1",
+    "title": "Unified Weakly Modular Function Guarantees",
+    "pdf_url": "https://arxiv.org/pdf/2612.22912v1",
+    "published": "2026-12-14",
+    "crawled_at": "2026-12-15 14:50:19",
+    "ai_score": 7.5,
+    "translated_title": "统一弱模函数保证",
+    "summary_en": "• Model Architecture: The paper analyzes batch greedy algorithms for maximizing monotone set functions under cardinality constraints, incorporating curvature (α) and inverse curvature to derive improved approximation guarantees.\n• Data used: Theoretical analysis is complemented by experiments on batch active learning with label noise variance ≥0.3 across 60 instances.\n• Performance metrics: The new guarantee achieves at least (1/α)(1-e^{-αγη}) of the optimum, recovering optimality for modular functions and improving information gain over random selection in 50/60 instances vs. 33/60 without curvature.\n• Key contribution: A unified recursive argument recovers six known results and bridges the gap between standard guarantees and optimality for modular functions.",
+    "summary_cn": "• 核心模型: 针对基数约束下单调集合函数最大化问题，提出结合曲率α的批量贪心算法改进近似保证，证明达到至少(1/α)(1-e^{-αγη})的最优解比例。\n• 数据来源: 理论分析辅以批量主动学习实验，标签噪声方差≥0.3，涵盖60个实例。\n• 主要结论: 新保证在模函数下恢复最优性，并在50/60实例中证明批量贪心信息增益优于随机选择（无曲率保证时为33/60）。\n• 统一框架: 递归论证统一了六种已知结果，并给出基于逆曲率的互补保证。",
+    "verdict_en": "• Alpha Potential: Moderate; the theoretical improvement could enhance batch selection strategies in active learning and gradient matching, but direct trading applications are not immediate.\n• Implementation Risk: Low; the algorithm is a simple modification of batch greedy, but requires estimating curvature parameters, which may be noisy in practice.\n• Novelty: Solid theoretical contribution; the unified curvature-based guarantee is elegant and recovers multiple known results, though the core idea of curvature is not entirely new.\n• Practical impact: The empirical validation is limited to active learning; broader applicability to finance (e.g., portfolio selection, feature selection) needs exploration.",
+    "verdict_cn": "• 创新点: 引入曲率α改进批量贪心保证，统一了六种已知结果，理论贡献扎实，尤其对模函数恢复最优性。\n• 实盘坑: 曲率参数需从数据估计，噪声下可能失真；实验仅限主动学习，金融场景（如特征选择、投资组合）未验证，直接应用风险高。\n• 复现难度: 算法实现简单，但理论证明复杂；需仔细调参估计γ, η, α，复现实验需注意噪声设置。\n• 总体评价: 理论优雅但应用距离较远，适合作为方法论储备，不建议直接用于实盘。",
+    "ai_strategy": "Alpha-Factor",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.22908v1",
+    "title": "Adaptive Skyrmion Transport Through Disordered Pinning Landscapes Using Reinforcement Learning",
+    "pdf_url": "https://arxiv.org/pdf/2612.22908v1",
+    "published": "2026-12-14",
+    "crawled_at": "2026-12-15 14:50:24",
+    "ai_score": 3.5,
+    "translated_title": "基于强化学习的自适应斯格明子在无序钉扎势场中的输运",
+    "summary_en": "• Model Architecture: A reinforcement learning controller (likely a neural network policy) that uses only recent skyrmion motion and applied currents to adjust drive direction, without prior knowledge of the defect landscape.\n• Data used: Simulated skyrmion dynamics in disordered pinning landscapes, with training on single defects and transfer to multi-defect scenarios; curriculum learning used for complex disorder.\n• Performance metrics: Achieves average travel times close to a fully informed numerical benchmark for successful trajectories, substantially outperforms constant-direction driving, and remains robust to unseen defect strengths and spatial extents.",
+    "summary_cn": "• 核心模型: 基于强化学习的控制器（可能为神经网络策略），仅利用最近的斯格明子运动和应用电流来调整驱动方向，无需先验缺陷景观知识。\n• 数据来源: 在无序钉扎势场中的斯格明子动力学模拟数据，训练集为单缺陷场景，并迁移至多缺陷场景；复杂无序采用课程学习。\n• 主要结论: 成功轨迹的平均旅行时间接近完全信息数值基准，显著优于恒定方向驱动，并对未见的缺陷强度和空间范围保持鲁棒性。",
+    "verdict_en": "• Alpha Potential: Very low for financial markets; the problem is domain-specific to magnetic skyrmions and has no direct trading application.\n• Implementation Risk: High risk of overfitting to simulation parameters; transfer to real physical systems or financial data is unproven and likely infeasible.\n• Novelty: Moderate within condensed matter physics, but the RL approach is standard and the contribution is incremental; not a breakthrough for quant finance.",
+    "verdict_cn": "• 创新点: 在凝聚态物理中利用强化学习实现自适应斯格明子输运，有一定新意，但方法本身是标准RL应用，增量有限。\n• 实盘坑: 与金融市场无关，无法直接用于交易；模拟环境与真实物理系统差距大，迁移风险极高。\n• 复现难度: 需要专业的微磁学模拟和RL训练，复现成本高，且对量化投资无实际价值。",
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "Physical Review Letters",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.22896v1",
+    "title": "Where Zero Coverage Stops Binding: Single-Shot Routing from 0.27B to 4.3B",
+    "pdf_url": "https://arxiv.org/pdf/2612.22896v1",
+    "published": "2026-12-14",
+    "crawled_at": "2026-12-15 14:50:29",
+    "ai_score": 6.5,
+    "translated_title": "零覆盖停止约束之处：从0.27B到4.3B的单次路由",
+    "summary_en": "• Model Architecture: Evaluates 22 instruction-tuned small language models (0.27B–4.3B parameters) under single-shot routing, analyzing oracle gap bounds via coverage and complementarity metrics.\n• Data used: Four benchmarks (GSM8K, MATH-500, and two free-response tasks) with multiple-choice variants; difficulty-aware permutation test introduced to detect near-chance members.\n• Performance metrics: Zero coverage rates (43–63% at 0.3B, 5% on GSM8K and 22% on MATH-500 at 4B); normalized oracle gap grows with scale due to shrinking uncovered set, while rescue share remains flat.\n• Key finding: Binding constraint is zero coverage, not model complementarity; near-chance members can inflate apparent oracle gaps on multiple-choice tasks, mitigated by permutation test.",
+    "summary_cn": "• 核心模型: 评估22个指令微调小语言模型（0.27B–4.3B参数），采用单次路由，通过覆盖率和互补性指标分析oracle gap的边界。\n• 数据来源: 四个基准（GSM8K、MATH-500及两个自由响应任务）及其多项选择变体；引入难度感知的置换检验以检测近随机成员。\n• 主要结论: 零覆盖率是约束瓶颈（0.3B时43–63%，4B时GSM8K降至5%、MATH-500仍22%）；归一化oracle gap随规模增长源于未覆盖集缩小，而非模型互补性提升（救援份额基本持平）。\n• 关键发现: 近随机成员可在多项选择任务中人为放大oracle gap，置换检验可有效检测。",
+    "verdict_en": "• Alpha Potential: Limited direct alpha; provides diagnostic framework for model routing but no trading signal or financial application.\n• Implementation Risk: High risk of overfitting to benchmark-specific coverage patterns; permutation test is a useful safeguard but routing gains may not generalize to real-world queries.\n• Novelty: Moderate; zero coverage as binding constraint is a fresh perspective, but oracle gap analysis is well-trodden. Permutation test adds practical value.\n• Critical flaw: Only single-shot routing evaluated; multi-shot or chain-of-thought could alter coverage substantially, limiting conclusions.",
+    "verdict_cn": "• 创新点: 将零覆盖率识别为路由增益的约束瓶颈，并提出难度感知置换检验检测近随机成员，视角较新。\n• 实盘坑: 仅评估单次路由，未考虑多轮或思维链对覆盖率的提升；基准特定覆盖模式可能过拟合，路由增益难以泛化至真实查询。\n• 复现难度: 中等；22个模型和四个基准需大量计算资源，但方法描述清晰，置换检验易于实现。\n• 犀利点评: 诊断性研究有价值，但缺乏金融应用场景，alpha潜力有限；结论受限于单次路由设定，实际部署需谨慎验证。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
     "id": "2612.19030v1",
     "title": "EigenMark : Robust and Undetectable Image Watermarking",
     "pdf_url": "https://arxiv.org/pdf/2612.19030v1",
@@ -43619,263 +43855,6 @@
     "summary_cn": "• 核心模型: 提出基于噪声的谱嵌入（NBSE），利用西森温度进行特征选择，无需贪婪搜索。 • 数据来源: 使用MobileNetV2和EfficientNet-B4在ImageNet上的嵌入向量。 • 主要结论: 在EfficientNet-B4上仅保留30%特征时，准确率下降不到1%，优于ANOVA F检验和随机选择，最高提升6.8%。",
     "verdict_en": "• Alpha Potential: Moderate; feature selection can improve model efficiency but direct trading alpha is unclear. • Implementation Risk: Low to medium; relies on spectral methods which are computationally stable but require careful tuning of temperature parameter. • Novelty: High; introduces Nishimori temperature from physics to feature selection, providing theoretical robustness guarantees.",
     "verdict_cn": "• 创新点: 将物理学中的西森温度引入特征选择，提供理论鲁棒性保证。 • 实盘坑: 特征选择对交易策略的alpha贡献间接，需结合具体模型验证。 • 复现难度: 中等；需理解谱方法和温度参数调节，但代码实现相对直接。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.22753v1",
-    "title": "Spend Less, Fit Better: Budget-Efficient Scaling Law Fitting via Active Experiment Selection",
-    "pdf_url": "https://arxiv.org/pdf/2604.22753v1",
-    "published": "2026-04-24",
-    "crawled_at": "2026-04-27 20:45:43",
-    "ai_score": 8.5,
-    "translated_title": "少花钱，更合身：通过主动实验选择实现预算高效的规模定律拟合",
-    "summary_en": "• Model Architecture: The paper proposes an uncertainty-aware sequential experimental design method for budget-efficient scaling law fitting, not a traditional neural network architecture.\n• Data used: The method is evaluated on a diverse benchmark of scaling-law tasks, including synthetic and real-world datasets from prior scaling law studies.\n• Performance metrics: Extrapolation accuracy in a high-cost target region, measured by mean squared error or similar metrics; the method achieves performance close to full dataset fitting using only about 10% of the total training budget.\n• Key contribution: Formulates scaling-law fitting as budget-aware sequential experimental design, selecting experiments with heterogeneous costs to maximize extrapolation accuracy.\n• Baselines: Outperforms classical design-based baselines (e.g., random selection, uniform design) consistently across tasks.",
-    "summary_cn": "• 核心模型: 提出一种不确定性感知的序贯实验设计方法，用于预算高效的规模定律拟合，而非传统神经网络架构。\n• 数据来源: 在多种规模定律任务基准上评估，包括来自先前规模定律研究的合成和真实数据集。\n• 主要结论: 仅使用约10%的总训练预算即可达到接近全数据集拟合的外推精度，显著优于经典设计基线。\n• 方法特点: 将规模定律拟合建模为预算感知的序贯实验设计，选择具有异质成本的实验以最大化目标区域外推精度。\n• 性能指标: 以高成本目标区域的外推精度（如均方误差）为指标，方法在多个任务上一致优于基线。",
-    "verdict_en": "• Alpha Potential: High for AI/ML hedge funds investing in large model training; directly reduces cost of scaling law estimation, enabling more efficient resource allocation.\n• Implementation Risk: Medium; requires integration with existing training pipelines and careful tuning of uncertainty estimation, but code is provided.\n• Novelty: High; first to treat scaling law fitting as budget-aware sequential experimental design, with strong empirical results.\n• Practicality: The method is immediately applicable to any organization running large-scale training experiments, offering significant cost savings.\n• Limitations: Assumes a fixed pool of experiments with known costs; may not generalize to dynamic or unknown cost structures.",
-    "verdict_cn": "• 创新点: 首次将规模定律拟合视为预算感知的序贯实验设计问题，方法新颖且实证效果强。\n• 实盘坑: 需要与现有训练流程集成，不确定性估计的调参可能复杂；假设实验成本已知且固定，实际中成本可能动态变化。\n• 复现难度: 中等，代码已开源，但需要一定的实验设计背景。\n• 应用价值: 对大规模模型训练机构极具价值，可大幅降低规模定律估计成本。\n• 局限性: 未考虑实验成本不确定或动态变化的情况，可能限制在更复杂场景下的适用性。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ICML",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2604.22746v1",
-    "title": "Relaxation-Informed Training of Neural Network Surrogate Models",
-    "pdf_url": "https://arxiv.org/pdf/2604.22746v1",
-    "published": "2026-04-24",
-    "crawled_at": "2026-04-27 20:45:53",
-    "ai_score": 7.5,
-    "translated_title": "松弛感知的神经网络代理模型训练",
-    "summary_en": [
-      "• Model Architecture: ReLU neural networks trained as surrogate models, embedded in mixed-integer linear programs (MILPs) for global optimization.",
-      "• Data used: Non-convex benchmark functions and a two-stage stochastic programming problem with quantile neural network surrogates.",
-      "• Performance metrics: MILP solve times reduced by up to four orders of magnitude compared to unregularized baseline, while maintaining competitive surrogate model accuracy.",
-      "• Regularizers proposed: Bound-based regularizers penalizing big-M constants and number of unstable neurons, plus an LP relaxation gap regularizer.",
-      "• Gradient derivation: LP relaxation gap regularizer gradient derived from LP dual variables without custom automatic differentiation."
-    ],
-    "summary_cn": [
-      "• 核心模型: 使用ReLU神经网络作为代理模型，嵌入混合整数线性规划（MILP）进行全局优化。",
-      "• 数据来源: 非凸基准函数和带有分位数神经网络代理的两阶段随机规划问题。",
-      "• 主要结论: 相比未正则化的基线，MILP求解时间最多降低四个数量级，同时保持代理模型精度。",
-      "• 正则化方法: 提出基于边界的正则化项惩罚大M常数和不稳定神经元数量，以及LP松弛间隙正则化项。",
-      "• 梯度计算: LP松弛间隙正则化项的梯度通过LP对偶变量推导，无需自定义自动微分工具。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate; improves optimization tractability for surrogate models, but direct trading alpha is unclear.",
-      "• Implementation Risk: Low; regularizers are simple to add to training, but require LP solver for gradient computation.",
-      "• Novelty: High; first work to directly target MILP tractability via training regularizers, with theoretical gradient derivation.",
-      "• Practicality: Useful for problems where surrogate models are embedded in optimization, e.g., portfolio optimization with neural network constraints."
-    ],
-    "verdict_cn": [
-      "• 创新点: 首次通过训练正则化直接提升MILP可解性，理论推导了LP间隙梯度。",
-      "• 实盘坑: 对交易策略的alpha提升不直接，需结合具体优化问题；LP求解可能成为新瓶颈。",
-      "• 复现难度: 中等；需要LP求解器（如Gurobi）和神经网络框架，但正则化项实现简单。",
-      "• 适用场景: 适用于代理模型嵌入优化的问题，如带神经网络约束的投资组合优化。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.22730v1",
-    "title": "Neural Recovery of Historical Lexical Structure in Bantu Languages from Modern Data",
-    "pdf_url": "https://arxiv.org/pdf/2604.22730v1",
-    "published": "2026-04-24",
-    "crawled_at": "2026-04-27 20:46:02",
-    "ai_score": 6.5,
-    "translated_title": "从现代数据神经恢复班图语历史词汇结构",
-    "summary_en": "• Model Architecture: Transformer-based model (BantuMorph v7) trained on morphological paradigms.\n• Data used: BantuMorph v7 dataset covering 14 Eastern and Southern Bantu languages, with 728 noun and 1,525 verb cognate candidates.\n• Performance metrics: 90.9% of top 11 noun candidates align with Proto-Bantu reconstructions; cross-model validation with NLLB-600M confirms phylogenetic groupings (p<0.01); noun class cosine similarity >0.83 within classes.\n• Key finding: Neural models recover shared lexical structure consistent with Proto-Bantu, but limited to Eastern and Southern Bantu languages.",
-    "summary_cn": "• 核心模型: 基于Transformer的BantuMorph v7模型，训练于形态学范式。\n• 数据来源: BantuMorph v7数据集，涵盖14种东非和南非班图语，识别728个名词和1525个动词同源候选。\n• 主要结论: 前11个名词候选中有90.9%与原始班图语重建一致；跨模型验证确认系统发育分组（p<0.01）；名词类内余弦相似度>0.83。\n• 局限性: 仅覆盖东非和南非班图语，无法区分原始班图语保留与后期区域创新。",
-    "verdict_en": "• Alpha Potential: Low; historical linguistics research, not directly applicable to financial markets.\n• Implementation Risk: High; requires domain expertise in linguistics and specific language datasets.\n• Novelty: Moderate; applies neural models to historical reconstruction, but limited scope and no direct trading signal.\n• Practicality: Unlikely to generate alpha; may be useful for NLP/LLM strategies if extended to other domains.",
-    "verdict_cn": "• 创新点: 将神经网络应用于历史语言重建，方法新颖但领域局限。\n• 实盘坑: 无直接交易信号，难以转化为量化策略；数据依赖性强，复现成本高。\n• 复现难度: 高；需要语言学专业知识和特定数据集，模型训练复杂。\n• 策略价值: 低；适合学术研究，不适合实盘交易。",
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.22723v1",
-    "title": "Zero-Shot Morphological Discovery in Low-Resource Bantu Languages via Cross-Lingual Transfer and Unsupervised Clustering",
-    "pdf_url": "https://arxiv.org/pdf/2604.22723v1",
-    "published": "2026-04-24",
-    "crawled_at": "2026-04-27 20:46:14",
-    "ai_score": 6.5,
-    "translated_title": "低资源班图语言的零样本形态发现：基于跨语言迁移和无监督聚类",
-    "summary_en": "• Model Architecture: Combines cross-lingual transfer learning from Swahili with unsupervised clustering via weighted voting ensemble.\n• Data used: 91 labeled paradigms for Giriama, 2,455 words for noun class discovery, 444 known verb paradigms for validation, and a v3 corpus of 19,624 words.\n• Performance metrics: 78.2% lemmatization accuracy on verb paradigms, 97.3% segmentation and 86.7% lemmatization rates on v3 corpus, 95.1% consistency for a- prefix variant, 98.5% for k'- prefix.\n• Key findings: Discovered two undocumented morphological patterns (a- prefix variant for Class 2 and contracted k'- prefix).\n• Transfer learning leverages ~60% vocabulary overlap with Swahili for cognate detection.",
-    "summary_cn": "• 核心模型: 结合斯瓦希里语的跨语言迁移学习和无监督聚类，通过加权投票集成。\n• 数据来源: 91个标注的Giriama词形变化范例，2,455个名词类别发现词汇，444个已知动词词形验证，以及19,624词的v3语料库。\n• 主要结论: 动词词形还原准确率78.2%，v3语料库分词率97.3%、词形还原率86.7%，发现两个未记录的形态模式（a-前缀变体一致性95.1%，k'-前缀98.5%）。\n• 迁移学习利用与斯瓦希里语约60%的词汇重叠进行同源词检测。\n• 无监督聚类发现了语言特有的创新，迁移学习无法捕捉。",
-    "verdict_en": "• Alpha Potential: Low for financial markets; paper focuses on NLP for low-resource languages, not trading.\n• Implementation Risk: High; requires domain-specific linguistic knowledge and low-resource language data, not directly applicable to finance.\n• Novelty: Moderate; combines existing techniques (transfer learning, clustering) in a novel ensemble for morphological discovery.\n• Relevance: Minimal for quantitative finance; could inspire cross-lingual NLP strategies but not directly actionable.\n• Scalability: Limited to languages with related high-resource languages; not generalizable to finance.",
-    "verdict_cn": "• 创新点: 将迁移学习与聚类集成用于低资源语言形态发现，方法新颖但非金融领域。\n• 实盘坑: 与量化金融无关，无法直接用于交易策略，需大量语言学专业知识。\n• 复现难度: 中等，依赖特定语言数据（斯瓦希里语和Giriama），通用性差。\n• 金融应用: 几乎为零，除非用于处理非英语金融文本，但效果未知。\n• 潜在启发: 跨语言迁移技术可能用于多语言情感分析或新闻分类，但需大幅调整。",
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.22722v1",
-    "title": "Aligning Dense Retrievers with LLM Utility via DistillationAligning Dense Retrievers with LLM Utility via Distillation",
-    "pdf_url": "https://arxiv.org/pdf/2604.22722v1",
-    "published": "2026-04-24",
-    "crawled_at": "2026-04-27 20:46:23",
-    "ai_score": 7.5,
-    "translated_title": "通过蒸馏使密集检索器与LLM效用对齐",
-    "summary_en": "• Model Architecture: Uses a bi-encoder trained with Utility-Modulated InfoNCE loss to align embeddings with LLM utility distribution.\n• Data: Evaluated on QASPER benchmark; training likely uses LLM-generated utility signals from perplexity reduction.\n• Performance: Improves Recall@1 by 30.59%, MAP by 30.16%, Token F1 by 17.3% over BGE-Base; 180x faster than LLM re-ranking.",
-    "summary_cn": "• 核心模型: 采用双编码器架构，通过效用调制InfoNCE损失训练，使嵌入空间对齐LLM效用分布。\n• 数据来源: 在QASPER基准上评估，训练使用基于困惑度降低的LLM效用信号。\n• 主要结论: 相比BGE-Base，Recall@1提升30.59%，MAP提升30.16%，Token F1提升17.3%；速度比LLM重排快180倍。",
-    "verdict_en": "• Alpha Potential: High for RAG systems needing fast, accurate retrieval; direct utility alignment improves downstream generation.\n• Implementation Risk: Low; bi-encoder is efficient, no test-time LLM needed; but utility signal quality depends on LLM used for distillation.\n• Novelty: Moderate; combines InfoNCE with utility weighting, but similar ideas exist in distillation literature.",
-    "verdict_cn": "• 创新点: 将效用调制InfoNCE引入检索训练，实现无推理时LLM的高效对齐。\n• 实盘坑: 蒸馏依赖LLM质量，若LLM有偏则效用信号可能误导；基准测试仅限QASPER，泛化性待验证。\n• 复现难度: 中等；需要生成效用分布，但模型结构简单。",
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.22695v1",
-    "title": "Time-Localized Parametric Decomposition of Respiratory Airflow for Sub-Breath Analysis",
-    "pdf_url": "https://arxiv.org/pdf/2604.22695v1",
-    "published": "2026-04-24",
-    "crawled_at": "2026-04-27 20:46:31",
-    "ai_score": 6.5,
-    "translated_title": "呼吸气流的时间局部参数化分解用于亚呼吸分析",
-    "summary_en": "• Model: Decomposes inspiratory airflow into time-localized components using Half-Sine, Gaussian, and Beta basis functions via constrained nonlinear optimization.\n• Data: 8,276 breaths from human subjects under cognitive-respiratory dual-task conditions.\n• Performance: High reconstruction accuracy (MSE < 0.001 for 4-component models); robust parameter precision under moderate noise; improved classification of cognitive fatigue by up to 30.7% in MCC vs. classical metrics.",
-    "summary_cn": "• 核心模型: 使用半正弦、高斯和Beta基函数通过约束非线性优化将吸气气流分解为时间局部化分量。\n• 数据来源: 来自认知-呼吸双任务条件下人类受试者的8,276次呼吸。\n• 主要结论: 四分量模型重建精度高（MSE<0.001）；中等噪声下参数精度稳健；与经典指标相比，认知疲劳分类的MCC提升高达30.7%。",
-    "verdict_en": "• Alpha Potential: Low for direct trading; may inform health-related risk factors or alternative data signals.\n• Implementation Risk: High; requires specialized physiological data and optimization, not typical financial data.\n• Novelty: Moderate; novel application of parametric decomposition to respiratory signals, but methods are standard.",
-    "verdict_cn": "• 创新点: 将参数化分解应用于呼吸信号，提供亚呼吸层面的可解释特征。\n• 实盘坑: 需要生理数据，非传统金融数据，难以直接用于量化交易。\n• 复现难度: 高；需要专业生理数据采集和优化算法。",
-    "ai_strategy": "Risk-Mgmt",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.22676v1",
-    "title": "Operational Feature Fingerprints of Graph Datasets via a White-Box Signal-Subspace Probe",
-    "pdf_url": "https://arxiv.org/pdf/2604.22676v1",
-    "published": "2026-04-24",
-    "crawled_at": "2026-04-27 20:46:41",
-    "ai_score": 7.5,
-    "translated_title": "图数据集的操作特征指纹：基于白盒信号子空间探针的方法",
-    "summary_en": [
-      "• Model Architecture: Proposes WG-SRC, a white-box signal-subspace probe replacing learned message passing with a fixed graph-signal dictionary including raw features, low-pass and high-pass propagation, combined with Fisher coordinate selection, class-wise PCA, and closed-form multi-alpha ridge classification.",
-      "• Data used: Evaluated on six node-classification datasets including Amazon, Chameleon, and WebKB graphs.",
-      "• Performance metrics: Achieves competitive performance with reproduced graph baselines and positive average gain under aligned splits; produces operational feature fingerprints for dataset diagnosis.",
-      "• Key findings: Distinguishes low-pass-dominated, mixed high-pass, and raw- or boundary-sensitive datasets, providing post-evaluation guidance for model modification."
-    ],
-    "summary_cn": [
-      "• 核心模型: 提出WG-SRC白盒信号子空间探针，用固定图信号字典（原始特征、低通/高通传播）替代学习型消息传递，结合Fisher坐标选择、类别PCA和闭式多alpha岭分类。",
-      "• 数据来源: 在六个节点分类数据集上评估，包括Amazon、Chameleon和WebKB图。",
-      "• 主要结论: 与复现的图基线性能相当，在统一划分下获得正平均增益；生成操作特征指纹用于数据集诊断。",
-      "• 关键发现: 区分低通主导、混合高通和原始/边界敏感数据集，为后续模型修改提供指导。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate; provides interpretable diagnostics that could inform feature engineering for graph-based alpha signals, but direct trading application is limited.",
-      "• Implementation Risk: Low to moderate; white-box nature reduces black-box risk, but requires careful dataset-specific calibration and may not generalize across market regimes.",
-      "• Novelty: High; introduces a novel white-box approach to graph dataset diagnosis with explicit signal decomposition, offering a new tool for understanding graph learning mechanisms."
-    ],
-    "verdict_cn": [
-      "• 创新点: 提出白盒图数据集诊断方法，通过显式信号分解揭示学习机制，具有较高新颖性。",
-      "• 实盘坑: 直接交易应用有限，需针对特定数据集校准，市场环境变化可能导致失效。",
-      "• 复现难度: 中等；模型结构清晰，但需要处理图数据和调参，复现成本可控。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.22672v1",
-    "title": "Iterative Model-Learning Scheme via Gaussian Processes for Nonlinear Model Predictive Control of (Semi-)Batch Processes",
-    "pdf_url": "https://arxiv.org/pdf/2604.22672v1",
-    "published": "2026-04-24",
-    "crawled_at": "2026-04-27 20:46:50",
-    "ai_score": 7.2,
-    "translated_title": "基于高斯过程的迭代模型学习方案用于非线性模型预测控制（半）批处理过程",
-    "summary_en": [
-      "• Model Architecture: Gaussian Processes (GP) embedded in a nonlinear model predictive control (NMPC) scheme, iteratively updated with batch data.",
-      "• Data used: Single initial trajectory from a PI controller; subsequent observations from each batch iteration.",
-      "• Performance metrics: 83% reduction in tracking error after 4 iterations; 17-fold increase in product mass under economic objective by iteration 8.",
-      "• The GP-MLMPC achieves performance comparable to full-model NMPC, demonstrating sample efficiency and quick convergence."
-    ],
-    "summary_cn": [
-      "• 核心模型: 将高斯过程嵌入非线性模型预测控制框架，通过批次数据迭代更新模型。",
-      "• 数据来源: 初始单条轨迹（来自PI控制器），后续每批次新观测数据。",
-      "• 主要结论: 跟踪误差在4次迭代后降低83%；经济目标下产品产量在8次迭代后提升17倍。",
-      "• 性能与全模型NMPC相当，样本效率高，收敛快。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate; applicable to batch process optimization in chemical/pharma industries, but not directly to financial markets.",
-      "• Implementation Risk: Low for process control; high for financial trading due to different dynamics and constraints.",
-      "• Novelty: Combines GP uncertainty quantification with chance constraints for safe learning, but similar ideas exist in reinforcement learning.",
-      "• The paper is well-executed but domain-specific; unlikely to generate alpha in finance without significant adaptation."
-    ],
-    "verdict_cn": [
-      "• 创新点: 利用GP不确定性量化实现安全约束，迭代学习控制策略，但类似思想在强化学习中已有。",
-      "• 实盘坑: 金融市场价格动态与批次过程差异巨大，直接应用风险高。",
-      "• 复现难度: 中等，GP和NMPC工具成熟，但需领域知识调整。",
-      "• 金融应用潜力有限，更适合化工过程控制。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.22662v1",
-    "title": "Rethinking XAI Evaluation: A Human-Centered Audit of Shapley Benchmarks in High-Stakes Settings",
-    "pdf_url": "https://arxiv.org/pdf/2604.22662v1",
-    "published": "2026-04-24",
-    "crawled_at": "2026-04-27 20:46:58",
-    "ai_score": 7.5,
-    "translated_title": "重新思考XAI评估：高风险场景下Shapley基准的人本审计",
-    "summary_en": "• Model Architecture: Unified amortized framework to isolate semantic differences between eight Shapley variants under low-latency constraints.\n• Data used: Four risk datasets and a realistic fraud-detection environment with 3,735 case reviews by professional analysts.\n• Performance metrics: Standard metrics (sparsity, faithfulness) vs. human-perceived clarity and decision utility; objective analyst performance and decision confidence.",
-    "summary_cn": "• 核心模型: 统一摊销框架，在低延迟约束下隔离八种Shapley变体的语义差异。\n• 数据来源: 四个风险数据集及真实欺诈检测环境，包含专业分析师对3,735个案例的评审。\n• 主要结论: 标准量化指标（稀疏性、忠实度）与人类感知清晰度和决策效用脱节；解释未提升分析师客观表现，但增加了决策信心，存在自动化偏差风险。",
-    "verdict_en": "• Alpha Potential: Low direct alpha; insights on explanation bias can inform risk management and model governance.\n• Implementation Risk: High; requires careful selection of Shapley variant and metric alignment with human utility.\n• Novelty: High; first large-scale human audit of Shapley variants in high-stakes settings, revealing critical misalignment.",
-    "verdict_cn": "• 创新点: 首次在高风险场景下对Shapley变体进行大规模人本审计，揭示量化指标与人类效用的脱节。\n• 实盘坑: 解释增加决策信心但未提升客观表现，可能导致自动化偏差，需谨慎部署。\n• 复现难度: 中等；需要专业分析师参与和特定风险数据集，但框架可迁移。",
-    "ai_strategy": "Risk-Mgmt",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.22655v1",
-    "title": "Associativity-Peakiness Metric for Contingency Tables",
-    "pdf_url": "https://arxiv.org/pdf/2604.22655v1",
-    "published": "2026-04-24",
-    "crawled_at": "2026-04-27 20:47:06",
-    "ai_score": 4.5,
-    "translated_title": "列联表的关联性-峰值度量",
-    "summary_en": [
-      "• Proposes a new metric, Associativity Peakiness (AP), for evaluating clustering algorithm performance via contingency tables.",
-      "• No specific dataset mentioned; uses 500 simulated contingency tables across multiple test scenarios.",
-      "• Claims AP has higher dynamic range and computational efficiency compared to existing metrics.",
-      "• Focuses on characterizing clustering algorithm performance features not captured by vector-pair metrics."
-    ],
-    "summary_cn": [
-      "• 核心模型: 提出关联性峰值(AP)度量，用于评估聚类算法输出的列联表。",
-      "• 数据来源: 未使用真实数据，而是生成500个模拟列联表进行测试。",
-      "• 主要结论: AP度量在动态范围和计算效率上优于现有公开度量。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Low; metric is for clustering evaluation, not directly applicable to trading alpha generation.",
-      "• Implementation Risk: High; requires adaptation to financial clustering tasks and validation on real data.",
-      "• Novelty: Moderate; combines associativity and peakiness but lacks theoretical grounding for financial applications."
-    ],
-    "verdict_cn": [
-      "• 创新点: 将关联性和峰值结合，但缺乏金融场景的理论支撑。",
-      "• 实盘坑: 仅模拟数据验证，未在真实金融数据上测试，实用性存疑。",
-      "• 复现难度: 低，但需自行适配金融聚类任务。"
-    ],
     "ai_strategy": "Deep-Learning",
     "journal_info": {
       "name": "ArXiv Preprint",
