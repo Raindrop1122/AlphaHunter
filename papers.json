@@ -1,5 +1,237 @@
 [
   {
+    "id": "2612.29447v1",
+    "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
+    "pdf_url": "https://arxiv.org/pdf/2612.29447v1",
+    "published": "2026-12-17",
+    "crawled_at": "2026-12-18 23:11:22",
+    "ai_score": 7.5,
+    "translated_title": "联合嵌入预测架构中的自稀疏表示",
+    "summary_en": "• Model Architecture: Introduces S²-JEPA, a self-sparsifying extension of Rectified LpJEPA that dynamically paces sparsification via loss curvature and adjusts optimization strength based on code density, eliminating the need for labels or reference runs.\n• Data used: Evaluated on CIFAR-100, STL-10, ImageNet-100, and ImageNet-1K, with transfer learning across five datasets; consistent across ResNet and ViT backbones and four optimizers.\n• Performance metrics: At ~96% sparsity, improves frozen encoder and sparse projector accuracy by up to 14.4 and 14.5 points over fixed-sparse training; exceeds dense counterpart on CIFAR-100 and STL-10; retains 97.2% of dense accuracy on ImageNet-100; on ImageNet-1K, +10.0 points encoder accuracy at 95% sparsity; transfer accuracy +8.7 points over fixed-sparse, matches dense; 12× less storage; 11.4× faster exact search on CPU, 3.1× on GPU, 10× smaller index.",
+    "summary_cn": "• 核心模型: 提出S²-JEPA，一种自稀疏的JEPA架构，通过损失曲率控制稀疏化节奏，并根据码密度调整优化强度，无需标签或参考运行即可自适应学习。\n• 数据来源: 在CIFAR-100、STL-10、ImageNet-100和ImageNet-1K上评估，并在五个数据集上进行迁移学习；在ResNet和ViT骨干网络及四种优化器上表现一致。\n• 主要结论: 在约96%稀疏度下，冻结编码器和稀疏投影器准确率比固定稀疏训练提升高达14.4和14.5个百分点；在CIFAR-100和STL-10上超过稠密 counterpart；ImageNet-100上保留97.2%稠密准确率；ImageNet-1K上95%稀疏度下编码器准确率提升10.0点；迁移准确率提升8.7点，匹配稠密；存储减少12倍；CPU精确搜索快11.4倍，GPU快3.1倍，索引小10倍。",
+    "verdict_en": "• Alpha Potential: High for efficient representation learning and retrieval systems; sparsity control could reduce storage/compute costs in large-scale embedding pipelines, but direct alpha generation is indirect.\n• Implementation Risk: Moderate; self-sparsifying mechanism may introduce hyperparameter sensitivity (e.g., curvature pacing) and training instability at extreme sparsity; gains are empirical and may not generalize to all domains.\n• Novelty: Solid; addresses optimization bottleneck in sparse JEPA with a principled adaptive scheme, but builds incrementally on Rectified LpJEPA; novelty is in the self-sparsifying control rather than fundamental architecture.",
+    "verdict_cn": "• 创新点: 针对稀疏JEPA的优化瓶颈，提出基于损失曲率和码密度的自适应稀疏化控制，无需标签或参考运行，方法有原则性。\n• 实盘坑: 自稀疏机制可能对超参数（如曲率节奏）敏感，极端稀疏下训练稳定性存疑；增益主要在视觉基准，迁移到金融时序或文本需验证；计算节省虽大，但训练开销未充分讨论。\n• 复现难度: 中等；需复现Rectified LpJEPA基线并实现自适应控制，代码未公开，但方法描述较清晰；在标准视觉数据集上可复现，但大规模ImageNet-1K训练资源要求高。",
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.29437v1",
+    "title": "Joint Discrete Diffusion",
+    "pdf_url": "https://arxiv.org/pdf/2612.29437v1",
+    "published": "2026-12-17",
+    "crawled_at": "2026-12-18 23:11:27",
+    "ai_score": 7.8,
+    "translated_title": "联合离散扩散",
+    "summary_en": "• Model Architecture: JoDD adds a low-rank linear-chain CRF head (~100k params) to a frozen discrete diffusion backbone, enabling exact joint distribution over missing tokens with full-vocabulary normalization, marginalization, and sampling. • Training: Introduces a reveal-all objective that scores all missing tokens at once, providing stronger supervision for token dependencies than standard small-reveal ELBO. • Data & Evaluation: Tested on four frozen backbones (iLLaDA, Dream, MDLM, Duo) across language, math, and code tasks; human text-arena evaluations on iLLaDA. • Performance: Outperforms native decoding at half the steps (1.9x throughput) with matched token entropy; human reviewers strongly prefer JoDD over a 1.7x slower finetuned model and other joint approaches; shared head extends gains to math/code, matching finetuned accuracy ~1.2x faster.",
+    "summary_cn": "• 核心模型: JoDD在冻结的离散扩散骨干网络上添加低秩线性链CRF头（约10万参数），实现缺失token的精确联合分布建模，支持全词表归一化、边缘化和采样。 • 训练方法: 提出reveal-all目标，一次性评分所有缺失token，相比标准小reveal ELBO能更强地监督token依赖关系。 • 数据来源: 在四个冻结骨干（iLLaDA、Dream、MDLM、Duo）上测试，涵盖语言、数学和代码任务；在iLLaDA上进行人类文本竞技场评估。 • 主要结论: 在步数减半时超越原生解码（1.9倍吞吐量）且token熵匹配；人类评审强烈偏好JoDD而非慢1.7倍的微调模型及其他联合方法；共享头将增益扩展到数学和代码，以约1.2倍速度匹配微调精度。",
+    "verdict_en": "• Alpha Potential: Moderate. The method offers a practical efficiency boost for discrete diffusion LLMs, but gains are incremental and may not translate to proprietary trading advantages without further integration. • Implementation Risk: Low to moderate. The CRF head is lightweight and can be added to frozen backbones, but exact full-vocabulary normalization may incur memory overhead for large vocabularies; reveal-all training requires careful batching. • Novelty: Solid. Combining a linear-chain CRF with discrete diffusion and the reveal-all objective is a novel contribution, though the core ideas (CRF, low-rank, joint modeling) are not entirely new. • Reproducibility: High. The method is clearly described and uses standard backbones; code availability would further ease replication. • Overall: A well-executed paper with practical impact for LLM inference efficiency, but limited direct alpha for hedge fund strategies unless applied to domain-specific generative tasks.",
+    "verdict_cn": "• 创新点: 将线性链CRF与离散扩散结合，并提出reveal-all训练目标，有效建模token间依赖，提升并行生成质量，思路清晰且实用。 • 实盘坑: 全词表精确归一化可能带来内存瓶颈，尤其在大词表场景；reveal-all训练对batch构造要求高，实际部署需优化；增益主要体现在推理加速，对交易alpha的直接贡献有限。 • 复现难度: 中等偏低。方法描述详细，基于标准骨干网络，若代码开源则复现容易；但需注意CRF头的低秩参数化和训练细节。 • 总体评价: 一篇扎实的系统性工作，对LLM推理效率有实际提升，但作为对冲基金alpha来源，需结合具体生成任务评估其价值。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.29435v1",
+    "title": "Inside a Visual Token: Modeling Bit Dependencies with Walsh Amplitudes",
+    "pdf_url": "https://arxiv.org/pdf/2612.29435v1",
+    "published": "2026-12-17",
+    "crawled_at": "2026-12-18 23:11:32",
+    "ai_score": 6.5,
+    "translated_title": "视觉Token内部：用Walsh振幅建模比特依赖关系",
+    "summary_en": "• Model Architecture: WalshDeg2 reweights a learned product distribution of bits using squared degree-two Walsh amplitudes and a positive tail, enabling exact likelihoods and O(Mk^2) sampling for M channels and k bits with one network pass per context branch.\n• Data used: Evaluated on two frozen Imagenette contexts and on frozen BitDance-B and H models for image generation.\n• Performance metrics: Four channels recover about 74% of the validation NLL gain from independent bits to bit autoregression, versus 28% for a parameter-matched Bernoulli mixture; on BitDance, the gated eight-channel head generates images about four times faster than official 20-step diffusion on an RTX 4090 at a cost of about one ImageNet-1k FID point.",
+    "summary_cn": "• 核心模型: WalshDeg2通过平方的二阶Walsh振幅和正尾部对学习到的乘积分布进行重加权，实现比特的联合建模，支持精确似然和O(Mk^2)采样，每个上下文分支一次网络前向。\n• 数据来源: 在两个冻结的Imagenette上下文以及冻结的BitDance-B和H模型上进行评估。\n• 主要结论: 四个通道恢复了从独立比特到比特自回归的验证NLL增益的约74%，而参数匹配的伯努利混合仅恢复28%；在BitDance上，门控八通道头在RTX 4090上生成单张图像比官方20步扩散快约4倍，代价是ImageNet-1k FID约增加1点。",
+    "verdict_en": "• Alpha Potential: Limited direct alpha; the method is a generic generative modeling improvement, not a trading signal, but could enhance synthetic data generation for financial ML.\n• Implementation Risk: Moderate; requires careful implementation of Walsh transforms and positive tail, but sampling is efficient and exact likelihoods are available.\n• Novelty: Moderate; Walsh-based reweighting of product distributions is a fresh approach to bit dependencies, though related to autoregressive and mixture models.",
+    "verdict_cn": "• 创新点: 使用Walsh振幅对乘积分布进行重加权来建模比特依赖，提供了一种新的联合建模思路，兼顾精确似然和高效采样。\n• 实盘坑: 与金融交易无直接关联，但若用于生成合成金融数据，需验证生成质量对下游任务的影响；正尾部设计可能引入偏差。\n• 复现难度: 中等，需要实现Walsh变换和正尾部约束，但论文提供了清晰的算法和复杂度分析，代码复现相对可行。",
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.29429v1",
+    "title": "Hybrid Analytic Differentiability for Physics Simulation",
+    "pdf_url": "https://arxiv.org/pdf/2612.29429v1",
+    "published": "2026-12-17",
+    "crawled_at": "2026-12-18 23:11:38",
+    "ai_score": 7.5,
+    "translated_title": "物理模拟的混合解析可微性",
+    "summary_en": [
+      "• Model Architecture: Introduces hybrid analytic differentiability combining implicit differentiation of converged solutions, auto-differentiation for loop-free kernels, and custom analytic derivatives for kinematic/inertial tree recursions, implemented as an opt-in backward pass for MuJoCo Warp (GPU-batched physics simulator in NVIDIA Warp).",
+      "• Data used: No specific datasets; experiments use standard physics simulation tasks including initial value problems, trajectory optimization, and system identification, likely with synthetic or benchmark environments (e.g., MuJoCo tasks).",
+      "• Performance metrics: Claims constant memory cost for implicit differentiation (one linear solve with forward solver's Hessian), avoids ad hoc smoothing/modifications of forward dynamics, and enables stable gradients; empirical results show effective use in trajectory optimization and system identification, but no quantitative metrics (e.g., speedup, gradient accuracy) are provided in abstract."
+    ],
+    "summary_cn": [
+      "• 核心模型: 提出混合解析可微性框架，结合隐式微分（对收敛解做一次线性求解）、自动微分（覆盖无循环内核和接触几何重放）以及自定义解析导数（处理运动学和惯性树递归），为MuJoCo Warp（基于NVIDIA Warp的GPU批处理物理模拟器）实现可选的反向传播。",
+      "• 数据来源: 未使用特定数据集；实验基于标准物理模拟任务，包括初值问题、轨迹优化和系统辨识，可能采用合成或基准环境（如MuJoCo任务）。",
+      "• 主要结论: 隐式微分以恒定内存成本（一次线性求解）获得稳定梯度，无需修改前向动力学或求解器；实验证明在轨迹优化和系统辨识中有效，但摘要未提供定量性能指标（如加速比、梯度精度）。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Low direct alpha for finance; differentiable physics simulation is tangential to trading, but could indirectly aid risk management (e.g., scenario simulation) or robotics-driven strategies. Not a core quant finance paper.",
+      "• Implementation Risk: High complexity; requires deep understanding of MuJoCo internals, JAX/Warp, and implicit differentiation. Integration with existing quant stacks is non-trivial and error-prone.",
+      "• Novelty: Moderate; hybrid differentiation is not entirely new, but the specific composition for MuJoCo Warp with custom analytic derivatives for tree recursions is a solid engineering contribution. Lacks theoretical breakthroughs."
+    ],
+    "verdict_cn": [
+      "• 创新点: 混合微分策略（隐式微分+自动微分+自定义解析导数）在MuJoCo Warp上的工程实现，解决了反向模式展开求解器迭代导致的路径依赖和内存增长问题，具有一定新颖性。",
+      "• 实盘坑: 与金融交易直接关联弱，难以转化为alpha因子；若用于风险管理中的物理模拟（如机器人策略），需额外集成且计算开销大；梯度稳定性虽提升，但未量化对比，实际效果存疑。",
+      "• 复现难度: 高；依赖MuJoCo Warp、JAX、NVIDIA Warp等特定框架，需要熟悉物理模拟和自动微分底层，代码实现复杂，且论文未提供详细超参数或开源代码（推测）。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.29416v1",
+    "title": "Executable annotations of SAE features",
+    "pdf_url": "https://arxiv.org/pdf/2612.29416v1",
+    "published": "2026-12-17",
+    "crawled_at": "2026-12-18 23:11:44",
+    "ai_score": 7.5,
+    "translated_title": "SAE特征的可执行注释",
+    "summary_en": "• Model Architecture: The paper introduces a method to annotate sparse autoencoder (SAE) features by learning a monotone linear threshold function (LTF) over (offset, token) literals, which is equivalent to learning a Boolean function over the one-hot encoding of a token and its context. This replaces LLM-based descriptions with an executable per-token detector.\n• Data used: The method is applied to all features in three GemmaScope dictionaries (Gemma language models) and also tested on a protein language model. Evaluation is performed on held-out text, with annotations and code released.\n• Performance metrics: The LTF-based annotations outperform LLM descriptions on the field's own benchmarks and achieve 5-24× higher F1 scores at natural prevalence (where features fire at ~10^-4). The method annotates 147k features in 7 hours on a single quad-GH200 node without using an LLM.\n• Key findings: At natural prevalence, the dictionary resolves into strata that balanced evaluation cannot distinguish; LTF weights expose multilingual concepts, boilerplate templates, and superposition. On a protein language model, the method recovers structural motifs like zinc-finger spacing, Kelch repeats, and P-loop motifs.",
+    "summary_cn": "• 核心模型: 论文提出通过单调线性阈值函数（LTF）在（偏移，词元）文字上学习布尔函数，以可执行方式注释稀疏自编码器（SAE）特征，替代LLM生成的描述，实现逐词元检测器。\n• 数据来源: 方法应用于三个GemmaScope字典（Gemma语言模型）的所有特征，并在蛋白质语言模型上测试；评估在留出文本上进行，代码和注释已公开。\n• 主要结论: LTF注释在领域基准上优于LLM描述，在自然 prevalence（特征激活率约10^-4）下F1分数提高5-24倍；147k特征在单台四卡GH200节点上7小时完成注释，无需LLM。\n• 关键发现: 在自然 prevalence 下，字典呈现出平衡评估无法区分的分层结构；LTF权重直接揭示多语言概念、样板模板和叠加现象；在蛋白质语言模型上，方法恢复了锌指间距、Kelch重复和P-loop基序等结构模体。",
+    "verdict_en": "• Alpha Potential: Moderate. The method provides a more accurate and scalable way to interpret SAE features, which could improve feature-based trading signals if SAEs are used for financial text. However, direct alpha generation from this technique is not immediate; it is an enabling tool for better feature understanding.\n• Implementation Risk: Low to moderate. The approach is computationally efficient (7 hours on a quad-GH200) and does not rely on LLMs, reducing cost and latency. However, it requires access to SAE dictionaries and expertise in LTF learning; integration with existing pipelines may need adaptation.\n• Novelty: High. Framing feature annotation as learning a Boolean function over token-context literals is a novel perspective, and the demonstration of executable annotations that outperform LLM descriptions is a significant contribution. The cross-domain application to protein language models further highlights generality.\n• Limitations: The method assumes monotone LTF, which may not capture all feature semantics; evaluation is on GemmaScope dictionaries, so generalizability to other SAEs is untested. The paper is a preprint and lacks peer review.",
+    "verdict_cn": "• 创新点: 将SAE特征注释转化为学习词元-上下文文字上的布尔函数，用单调LTF实现可执行注释，显著优于LLM描述，且无需LLM，方法新颖且实用。\n• 实盘坑: 直接用于交易信号生成尚需转化；LTF的单调性假设可能限制对复杂特征语义的捕捉；依赖特定SAE字典（GemmaScope），迁移到其他模型需重新验证。\n• 复现难度: 中等。计算资源要求不高（单节点7小时），但需要SAE字典和LTF学习代码；论文提供代码和注释，复现相对可行，但需注意数据预处理和评估细节。\n• 总体评价: 这是一项扎实的方法论工作，对可解释AI和特征工程有推动意义，但作为量化交易中的alpha工具，其直接价值有限，更多是基础设施性质的改进。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.29415v1",
+    "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
+    "pdf_url": "https://arxiv.org/pdf/2612.29415v1",
+    "published": "2026-12-17",
+    "crawled_at": "2026-12-18 23:11:49",
+    "ai_score": 7.2,
+    "translated_title": "DuplexKV：理解并学习全双工语音模型中的KV缓存淘汰",
+    "summary_en": "• Model Architecture: DuplexKV introduces a lightweight L0-Gate trained jointly with the backbone under a fixed cache budget, combined with attention and recency at inference; Judged Eviction Tuning (JET) fine-tunes the gate using an LLM judge's verdicts on generated replies.\n• Data used: Evaluated on two full-duplex speech models (MiniCPM-o 4.5 and Raon-SpeechChat) using the user interruption task from Full-Duplex-Bench.\n• Performance metrics: DuplexKV with JET achieves the highest judge score among prior eviction policies on both backbones, even at small budgets, responds to almost every interruption, and its advantage grows with longer conversations.\n• Key insight: The cost of losing a token depends on content and speaker role (user vs. agent), not just recency and accumulated attention; next-token loss poorly tracks the failure of losing reply content under eviction.",
+    "summary_cn": "• 核心模型: DuplexKV提出轻量级L0-Gate，与骨干模型在固定缓存预算下联合训练，采用L0正则化目标，并在推理时结合注意力与最近性；JET（Judged Eviction Tuning）利用LLM裁判对生成回复的评判来微调门控。\n• 数据来源: 在两个全双工语音模型（MiniCPM-o 4.5和Raon-SpeechChat）上评估，使用Full-Duplex-Bench的用户打断任务。\n• 主要结论: DuplexKV+JET在两个骨干模型上均取得最高裁判分数，即使在小预算下也能响应几乎每次打断，且优势随对话变长而增大。\n• 关键洞察: 丢失token的代价不仅取决于最近性和累积注意力，还取决于内容和说话者角色（用户 vs. 代理）；下一词损失难以追踪淘汰下回复内容丢失的失败。",
+    "verdict_en": "• Alpha Potential: Moderate; KV cache eviction for full-duplex speech models is a niche but growing area with potential for real-time dialogue systems, though direct financial alpha is limited.\n• Implementation Risk: Low to moderate; the method requires training an L0-Gate jointly with the backbone and tuning with an LLM judge, which adds complexity but is feasible with standard frameworks.\n• Novelty: Solid; the analysis of token loss cost considering content and speaker role, and the JET tuning with LLM judge verdicts, are novel contributions to cache eviction in full-duplex settings.\n• Reproducibility: Likely high given clear methodology and use of public benchmark, but depends on access to the backbones and LLM judge.",
+    "verdict_cn": "• 创新点: 首次系统分析全双工语音模型中KV缓存淘汰的代价因素（内容、说话者角色），并提出L0-Gate与JET的联合优化，利用LLM裁判信号进行淘汰策略调优，具有新意。\n• 实盘坑: 方法依赖LLM裁判进行微调，裁判的偏差和成本可能影响实际部署；全双工语音模型本身资源消耗大，缓存淘汰的收益需与训练开销权衡。\n• 复现难度: 中等；需要复现两个骨干模型（MiniCPM-o 4.5和Raon-SpeechChat）及Full-Duplex-Bench评估，但论文提供了清晰的训练目标和推理结合方式，代码若开源则复现较易。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.29405v1",
+    "title": "Minimal Front-Door Adjustment Sets: Fast Algorithms for a Generalized Complete Criterion",
+    "pdf_url": "https://arxiv.org/pdf/2612.29405v1",
+    "published": "2026-12-17",
+    "crawled_at": "2026-12-18 23:11:53",
+    "ai_score": 7.5,
+    "translated_title": "最小前门调整集：广义完全准则的快速算法",
+    "summary_en": [
+      "• Model Architecture: The paper reduces the generalized front-door criterion to d-separation statements, enabling linear-time algorithms for testing, finding, and minimizing adjustment sets under constraints.",
+      "• Data used: No empirical data; the work is purely theoretical and algorithmic, focusing on graphical causal models (DAGs, CPDAGs, MAGs, PAGs).",
+      "• Performance metrics: Provides linear-time algorithms for testing and finding adjustment sets, O(n(n+m)) for minimum size, and enumeration with delay O(n(n+m)), improving on previous bounds for sparse graphs."
+    ],
+    "summary_cn": [
+      "• 核心模型: 将广义前门准则归约为d-分离语句，从而设计出线性时间算法来测试、寻找和最小化调整集。",
+      "• 数据来源: 纯理论与算法研究，不涉及实证数据，主要处理图形因果模型（DAG、CPDAG、MAG、PAG）。",
+      "• 主要结论: 提供了测试和寻找调整集的线性时间算法，最小尺寸调整集的O(n(n+m))算法，以及延迟O(n(n+m))的枚举算法，在稀疏图上优于先前界限。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Low direct alpha; causal inference algorithms are foundational for strategy research but not immediately tradable.",
+      "• Implementation Risk: Moderate; algorithms are theoretically sound but require careful implementation and integration with existing causal discovery pipelines.",
+      "• Novelty: High; extends front-door criterion to more graph classes and provides faster algorithms, with theoretical improvements over prior work."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将广义前门准则算法化，并扩展到CPDAG、MAG、PAG，算法复杂度优于先前工作。",
+      "• 实盘坑: 直接产生阿尔法收益的可能性低，更多是方法论工具；实际应用中需结合具体因果图，且对未观测混杂的假设敏感。",
+      "• 复现难度: 中等；算法描述清晰，但实现需要图论和因果推断背景，且需验证在不同图类下的正确性。"
+    ],
+    "ai_strategy": "Alpha-Factor",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.29403v1",
+    "title": "Curse of Corpus: Do Models Reason Beyond Counting and Composition?",
+    "pdf_url": "https://arxiv.org/pdf/2612.29403v1",
+    "published": "2026-12-17",
+    "crawled_at": "2026-12-18 23:11:58",
+    "ai_score": 7.5,
+    "translated_title": "语料库的诅咒：模型能否超越计数与组合进行推理？",
+    "summary_en": "• Model Architecture: Evaluates process reward models (PRMs) including a fine-tuned 31B verifier, and proposes A[hazard], a family of first-error metrics that control for corpus, position, and length.\n• Data used: Multiple corpora of step-level reasoning solutions with absorbing labels (first incorrect step and all subsequent steps marked incorrect), split into training and held-out sets.\n• Performance metrics: Under absorbing labels, a corpus-only scorer (no text) achieves pooled AUROC 0.9228 vs. 0.9151 for the 31B verifier; position-only AUROC increases by up to 0.3124. A[hazard] yields 0.5 for shortcut scorers and 0.7723/0.7304 for trained verifiers. In best-of-8 tests, A[hazard] agrees with 18/19 scorer pairs, pooled AUROC with at most 13, and corpus-averaged AUROC with 11 under absorbing labels.\n• Key finding: Standard AUROC metrics are confounded by corpus and position shortcuts, especially under absorbing labels; A[hazard] provides a robust alternative.",
+    "summary_cn": "• 核心模型: 评估过程奖励模型（PRM），包括一个微调的31B验证器，并提出A[hazard]系列首次错误度量，控制语料库、位置和长度。\n• 数据来源: 多个语料库的步骤级推理解决方案，采用吸收标签（首个错误步骤及之后所有步骤标记为错误），分为训练集和保留集。\n• 主要结论: 在吸收标签下，仅使用语料库信息的评分器（不读文本）达到 pooled AUROC 0.9228，优于31B验证器的0.9151；仅位置评分器的AUROC提升高达0.3124。A[hazard]使捷径评分器恰好为0.5，而训练验证器保持0.7723和0.7304。在best-of-8测试中，A[hazard]与18/19对评分器一致，pooled AUROC最多13对，语料库平均AUROC在吸收标签下仅11对。",
+    "verdict_en": "• Alpha Potential: High for LLM evaluation and reward modeling; exposes critical flaws in standard metrics that could mislead model selection and investment in AI systems.\n• Implementation Risk: Moderate; requires careful implementation of A[hazard] and access to multi-corpus step-level data; results are robust but may not generalize to all domains.\n• Novelty: Strong; provides exact measurement of shortcuts and a principled metric that neutralizes corpus, position, and length confounds, with empirical validation against best-of-8 tests.",
+    "verdict_cn": "• 创新点: 揭示了AUROC在吸收标签下的语料库和位置捷径，提出A[hazard]度量，严格消除这些混杂因素，并通过best-of-8测试验证其优越性。\n• 实盘坑: 依赖多语料库步骤级数据，实际部署中可能难以获取；A[hazard]计算复杂度较高，且需确保语料库、位置、长度的严格匹配。\n• 复现难度: 中等；需要复现31B验证器微调及多语料库实验，但论文提供了清晰的方法和指标定义，代码若开源则易于复现。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.29399v1",
+    "title": "CRISP: Validity Criteria for Intervention-Based Chain-of-Thought Faithfulness",
+    "pdf_url": "https://arxiv.org/pdf/2612.29399v1",
+    "published": "2026-12-17",
+    "crawled_at": "2026-12-18 23:12:04",
+    "ai_score": 6.5,
+    "translated_title": "CRISP：基于干预的思维链忠实性有效性标准",
+    "summary_en": "• Model Architecture: The paper introduces CRISP, a framework for validating intervention-based chain-of-thought (CoT) faithfulness measures. It uses a generator to create semantics-preserving controls and targeted semantic perturbations matched in length and style, and defines two validity criteria: replay validity (teacher-forced replay reproduces free-generation answer) and intervention validity (perturbation lowers evaluator's answer recovery).\n• Data used: Experiments span 15 models and 9 benchmarks, with answer budgets of 128 and 4,096 tokens. A subset of 22 failing pairs is re-decoded at the larger budget. Additional tests on 16 pairs from 4 models involve removing answer statements from chains.\n• Performance metrics: At 128-token budget, 30/135 pairs fail replay validity and 26 more fail intervention validity. At 4,096 tokens, all 22 re-decoded pairs pass replay validity, indicating small budget caused failures. Truncation baseline is negative on 6 failing pairs. On intervention-invalid pairs, perturbation changes recoverable answer on 28% of items (effect 0.605), vs. 55% (effect 0.746) on valid pairs. Removing answer statements reduces clinical estimates by 45%.",
+    "summary_cn": "• 核心模型: 论文提出CRISP框架，用于验证基于干预的思维链（CoT）忠实性度量。它使用生成器创建语义保持的控制和长度风格匹配的针对性语义扰动，并定义两个有效性标准：重放有效性（教师强制重放复现自由生成答案）和干预有效性（扰动降低评估器的答案恢复率）。\n• 数据来源: 实验覆盖15个模型和9个基准，答案预算为128和4,096个token。对22个失败对在更大预算下重新解码。另外对4个模型的16对进行测试，涉及从链中移除答案陈述。\n• 主要结论: 在128-token预算下，30/135对未通过重放有效性，另有26对未通过干预有效性。在4,096-token下，所有22个重新解码的对都通过重放有效性，表明小预算导致了失败。截断基线在6个失败对上为负。在干预无效对上，扰动在28%的检查项上改变可恢复答案（效应0.605），而在有效对上为55%（效应0.746）。移除答案陈述使临床估计降低45%。",
+    "verdict_en": "• Alpha Potential: Limited direct alpha; the paper provides a validation framework for CoT faithfulness, which is crucial for reliable LLM-based trading signals but does not itself generate alpha. It helps avoid false conclusions in LLM interpretability, indirectly improving model risk management.\n• Implementation Risk: The method requires one teacher-forced condition and 3 evaluator calls per checked item, adding computational overhead. The generator-based perturbation may introduce style artifacts, and the criteria are tested on a limited set of models and benchmarks. The 45% reduction from removing answer statements suggests some chains are not fully faithful, posing risk if used naively.\n• Novelty: The two validity criteria (replay and intervention) are novel and address a gap in CoT faithfulness literature. The style-matched perturbation and ratio metric are incremental but useful. The empirical finding that small answer budgets cause replay failures is a valuable practical insight.",
+    "verdict_cn": "• 创新点: 提出了重放有效性和干预有效性两个标准，填补了CoT忠实性评估中的空白。风格匹配的扰动和比率指标有一定新意，且实证发现小答案预算会导致重放失败，具有实践指导意义。\n• 实盘坑: 方法需要额外的教师强制条件和每个检查项3次评估器调用，计算开销较大。生成器扰动可能引入风格伪影，且标准仅在有限模型和基准上测试。移除答案陈述导致45%的下降，说明部分链并不完全忠实，直接使用可能带来风险。\n• 复现难度: 复现需要实现生成器、评估器和教师强制重放，涉及多个组件，但论文提供了详细步骤。计算资源要求中等，但需注意答案预算设置，避免因预算不足导致误判。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.29398v1",
+    "title": "Teaming Without Capitulation: Measuring How Human-AI Teams Co-Adapt",
+    "pdf_url": "https://arxiv.org/pdf/2612.29398v1",
+    "published": "2026-12-17",
+    "crawled_at": "2026-12-18 23:12:10",
+    "ai_score": 5.5,
+    "translated_title": "不投降的团队合作：衡量人机团队如何共同适应",
+    "summary_en": [
+      "• Model Architecture: A mathematical framework for human-AI teaming based on a decomposition of game dynamics into a pull toward equilibrium and a curl (rotation) arising from misaligned mental models, even with shared goals.",
+      "• Data used: A meta-analysis of 106 experiments on human-AI teams, showing teams outperform humans alone (Hedges' g = 0.64) but underperform the better of human and AI (g = -0.23).",
+      "• Performance metrics: The framework predicts conditions for settling, model repair, and continued responsiveness; derives a robot-only correction to enlarge step sizes for settling; constructs two teams with same final position but different adaptation patterns.",
+      "• Key insight: Co-adaptation itself can make teaming hard; large disagreement causes curl that can lead to outward spirals; proposes a model-dependent teaming index and calls for experiments."
+    ],
+    "summary_cn": [
+      "• 核心模型: 基于多智能体学习中的博弈动力学分解，将团队联合更新分解为向均衡的拉力和由心智模型不一致产生的旋度（curl），即使目标一致也会出现旋度。",
+      "• 数据来源: 对106项实验的元分析，显示人机团队平均优于人类单独（Hedges' g = 0.64），但劣于人类与AI中较优者（g = -0.23）。",
+      "• 主要结论: 共同适应本身可能导致团队合作困难；当分歧足够大时，旋度使团队绕均衡旋转，步长足够大时向外螺旋；提出机器人单独应用的修正项以在更大步长下稳定；构建了两个最终位置相同但适应模式不同的团队。",
+      "• 评估建议: 提出依赖模型的团队合作指数，并呼吁实验检验模型是否描述人与智能体的适应过程；与过度依赖、谄媚、算法厌恶的联系仍为假设。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Low for direct trading; the framework is abstract and lacks empirical validation, but could inspire risk-management models for human-AI collaboration in trading desks.",
+      "• Implementation Risk: High; requires mapping psychological constructs (mental models) to quantitative parameters, and the proposed correction is only theoretical with stated conditions.",
+      "• Novelty: Moderate; applies known game-dynamics decomposition to human-AI teaming, but the core insight (curl from misaligned models) is a novel application.",
+      "• Critical: The paper is largely theoretical with no experiments testing the model; connections to over-reliance and sycophancy are speculative; practical impact uncertain."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将多智能体学习中的旋度概念引入人机团队，解释共同适应导致的失败模式，具有一定理论新意。",
+      "• 实盘坑: 模型高度抽象，缺乏实证检验；心智模型难以量化，修正项仅理论推导，实际部署风险高。",
+      "• 复现难度: 高；需要设计实验验证模型，且参数映射不明确；对交易策略的直接指导有限。",
+      "• 犀利点评: 论文更像一篇理论探讨，而非可落地的量化模型；元分析结果虽有趣，但未与框架直接结合；对算法厌恶等联系仅为假设，缺乏证据。"
+    ],
+    "ai_strategy": "Risk-Mgmt",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
     "id": "2612.27220v1",
     "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
     "pdf_url": "https://arxiv.org/pdf/2612.27220v1",
@@ -43609,294 +43841,6 @@
       "• 量化价值: 极低；不适合作为交易策略或因子，仅可能用于自动化交易系统的机器人操作环节。"
     ],
     "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.26951v1",
-    "title": "Turning the TIDE: Cross-Architecture Distillation for Diffusion Large Language Models",
-    "pdf_url": "https://arxiv.org/pdf/2604.26951v1",
-    "published": "2026-04-29",
-    "crawled_at": "2026-04-30 20:45:34",
-    "ai_score": 7.5,
-    "translated_title": "扭转潮流：扩散大语言模型的跨架构蒸馏",
-    "summary_en": "• Model Architecture: Proposes TIDE framework for cross-architecture distillation of diffusion LLMs, with teacher (8B dense/16B MoE) and student (0.6B) differing in architecture, attention, and tokenizer. Components include TIDAL (adaptive distillation strength), CompDemo (complementary mask splitting), and Reverse CALM (cross-tokenizer objective).\n• Data used: Not explicitly specified; likely standard benchmarks (e.g., HumanEval, eight benchmarks).\n• Performance metrics: Outperforms baseline by 1.53 points average across eight benchmarks; HumanEval code generation score 48.78 vs 32.3 for AR baseline.",
-    "summary_cn": "• 核心模型: 提出TIDE框架，实现扩散大语言模型的跨架构蒸馏，教师模型（8B密集/16B MoE）与学生模型（0.6B）在架构、注意力和分词器上不同。组件包括TIDAL（自适应蒸馏强度）、CompDemo（互补掩码分割）和Reverse CALM（跨分词器目标）。\n• 数据来源: 未明确说明，可能使用标准基准（如HumanEval等八个基准）。\n• 主要结论: 在八个基准上平均超越基线1.53分；HumanEval代码生成得分48.78，对比AR基线的32.3。",
-    "verdict_en": "• Alpha Potential: Moderate. Distillation enables smaller models with competitive performance, potentially reducing inference costs for LLM-based trading signals. Code generation improvement may aid automated strategy development.\n• Implementation Risk: High. Cross-architecture distillation is complex; requires careful tuning of three components. Tokenizer mismatch and architecture differences add integration challenges.\n• Novelty: High. First framework for cross-architecture distillation in diffusion LLMs; modular design is innovative.",
-    "verdict_cn": "• 创新点: 首个跨架构扩散LLM蒸馏框架，模块化设计新颖，解决分词器不匹配等实际问题。\n• 实盘坑: 蒸馏过程复杂，三个组件需精细调参；跨架构集成风险高，可能引入不稳定因素。\n• 复现难度: 高，需要大量计算资源和领域知识，代码未开源。",
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.26942v1",
-    "title": "Hyper Input Convex Neural Networks for Shape Constrained Learning and Optimal Transport",
-    "pdf_url": "https://arxiv.org/pdf/2604.26942v1",
-    "published": "2026-04-29",
-    "crawled_at": "2026-04-30 20:45:44",
-    "ai_score": 7.5,
-    "translated_title": "超输入凸神经网络用于形状约束学习与最优传输",
-    "summary_en": [
-      "• Model Architecture: HyCNNs combine Maxout networks with Input Convex Neural Networks (ICNNs) to guarantee convexity in inputs while leveraging depth efficiently.",
-      "• Data used: Synthetic datasets for convex regression and interpolation, plus single-cell RNA sequencing data for optimal transport tasks.",
-      "• Performance metrics: HyCNNs require exponentially fewer parameters than ICNNs to approximate quadratic functions; outperform ICNNs and MLPs in predictive performance on convex regression and interpolation; achieve superior results in high-dimensional optimal transport.",
-      "• Theoretical contribution: Proof that HyCNNs need exponentially fewer parameters than ICNNs for quadratic approximation.",
-      "• Application: Demonstrated on synthetic optimal transport and real single-cell RNA sequencing data, outperforming ICNN-based methods."
-    ],
-    "summary_cn": [
-      "• 核心模型: HyCNN结合Maxout网络与输入凸神经网络(ICNN)，保证输入凸性并高效利用深度。",
-      "• 数据来源: 合成数据（凸回归与插值）及单细胞RNA测序数据（最优传输）。",
-      "• 主要结论: HyCNN在逼近二次函数时参数需求指数级少于ICNN；在凸回归和插值任务中预测性能优于ICNN和MLP；在高维最优传输中表现更优。",
-      "• 理论贡献: 证明HyCNN在二次逼近中参数效率指数级优于ICNN。",
-      "• 应用: 在合成最优传输和单细胞RNA测序数据上超越ICNN基线。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate; convex shape constraints are niche but useful for specific financial models (e.g., option pricing, risk management).",
-      "• Implementation Risk: Low to moderate; architecture is straightforward but requires careful tuning for financial data.",
-      "• Novelty: High; combining Maxout with ICNN for exponential parameter efficiency is a solid theoretical contribution.",
-      "• Practical Relevance: Limited to convex function learning; not directly applicable to typical alpha factors.",
-      "• Scalability: Demonstrated on high-dimensional data, suggesting potential for large-scale financial applications."
-    ],
-    "verdict_cn": [
-      "• 创新点: 将Maxout与ICNN结合，实现参数效率指数级提升，理论扎实。",
-      "• 实盘坑: 凸性约束在金融中应用场景有限（如期权定价），难以直接用于因子挖掘。",
-      "• 复现难度: 中等，架构清晰但需调参，且金融数据可能不满足凸性假设。",
-      "• 实用性: 偏学术，对高频或套利策略直接贡献不大。",
-      "• 潜力: 在风险管理或衍生品定价中可能有应用，但需进一步验证。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2604.26932v1",
-    "title": "Learning Over-Relaxation Policies for ADMM with Convergence Guarantees",
-    "pdf_url": "https://arxiv.org/pdf/2604.26932v1",
-    "published": "2026-04-29",
-    "crawled_at": "2026-04-30 20:45:52",
-    "ai_score": 7.5,
-    "translated_title": "学习具有收敛保证的ADMM过松弛策略",
-    "summary_en": "• Model Architecture: Proposes learning time-varying relaxation parameters for ADMM, building on OSQP-like architectures where relaxation updates avoid costly matrix refactorizations.\n• Data used: Evaluated on benchmark quadratic programs (QPs) from standard optimization libraries; no specific financial data.\n• Performance metrics: Reports improvements in iteration count and wall-clock time over baseline OSQP, with convergence guarantees under mild assumptions.",
-    "summary_cn": "• 核心模型: 在ADMM框架中学习时变松弛参数，利用OSQP类架构避免矩阵重分解。\n• 数据来源: 使用标准优化库中的二次规划基准测试，无金融数据。\n• 主要结论: 相比基线OSQP，迭代次数和运行时间均有改进，且提供收敛保证。",
-    "verdict_en": "• Alpha Potential: Low for direct trading; relevant for optimization in MPC or portfolio construction, but not a standalone alpha strategy.\n• Implementation Risk: Medium; requires integration with ADMM solvers and careful tuning of learning policy; convergence guarantees reduce risk.\n• Novelty: Moderate; combines learning with ADMM relaxation, but similar ideas exist in meta-learning for optimization.",
-    "verdict_cn": "• 创新点: 将学习机制引入ADMM松弛参数选择，在保持收敛性的同时提升效率。\n• 实盘坑: 直接交易信号弱，需嵌入优化流程；学习策略可能过拟合特定问题类。\n• 复现难度: 中等，需ADMM求解器基础，但算法细节公开。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.26926v1",
-    "title": "A Note on How to Remove the $\\ln\\ln T$ Term from the Squint Bound",
-    "pdf_url": "https://arxiv.org/pdf/2604.26926v1",
-    "published": "2026-04-29",
-    "crawled_at": "2026-04-30 20:46:02",
-    "ai_score": 5.5,
-    "translated_title": "关于如何从Squint界中移除ln ln T项的注记",
-    "summary_en": [
-      "• The paper builds on shifted KT potentials introduced in Orabona and Pál [2016] to remove the ln ln T factor from parameter-free learning bounds.",
-      "• It shows equivalence between shifted KT potentials and changing the prior in the Krichevsky–Trofimov algorithm.",
-      "• The main result applies the same idea to remove the ln ln T factor from the data-independent bound for the Squint algorithm.",
-      "• No new empirical data or experiments are presented; the contribution is purely theoretical.",
-      "• The paper is a short technical note, focusing on theoretical refinements rather than practical applications."
-    ],
-    "summary_cn": [
-      "• 核心模型: 基于Orabona和Pál [2016]的移位KT势，将其与Krichevsky–Trofimov算法中的先验改变等价。",
-      "• 数据来源: 无实证数据，纯理论推导。",
-      "• 主要结论: 成功移除Squint算法数据无关界中的ln ln T项。",
-      "• 方法创新: 通过调整先验分布实现理论界的改进。",
-      "• 局限性: 仅涉及理论优化，未提供实际算法或实验验证。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Low. The result is a theoretical improvement in regret bounds, but unlikely to directly translate to trading alpha.",
-      "• Implementation Risk: Low. The paper provides no code or empirical validation; implementation would require significant adaptation.",
-      "• Novelty: Moderate. The equivalence with prior change is insightful, but the core idea is incremental over prior work.",
-      "• Relevance: Limited for quantitative finance; the Squint algorithm is for online learning with expert advice, not directly applicable to market strategies.",
-      "• Practical Impact: Minimal. Removing a log log factor is a minor theoretical improvement with negligible effect in practice."
-    ],
-    "verdict_cn": [
-      "• 创新点: 将移位KT势与先验改变等价，理论上有一定洞察，但增量有限。",
-      "• 实盘坑: 纯理论结果，无实际算法或数据验证，直接应用于量化交易几乎不可能。",
-      "• 复现难度: 低，但需要深入理解在线学习和信息论背景。",
-      "• 交易价值: 极低，移除对数因子对实际策略性能影响微乎其微。",
-      "• 建议: 适合学术研究，不适合作为交易策略开发的基础。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.26922v1",
-    "title": "On the Learning Curves of Revenue Maximization",
-    "pdf_url": "https://arxiv.org/pdf/2604.26922v1",
-    "published": "2026-04-29",
-    "crawled_at": "2026-04-30 20:46:10",
-    "ai_score": 7.5,
-    "translated_title": "收益最大化的学习曲线研究",
-    "summary_en": "• Model Architecture: The paper studies learning curves for revenue maximization in a single-item, single-buyer setting, analyzing Bayes-consistent algorithms without distributional assumptions.\n• Data used: Theoretical analysis; no empirical data used.\n• Performance metrics: Convergence rate of revenue loss (difference between optimal and learned revenue) as a function of sample size n.\n• Key findings: Without restrictions, convergence can be arbitrarily slow; if optimal revenue is achieved by a finite price, rate is roughly 1/√n; for discrete distributions, rate is almost exponential.",
-    "summary_cn": "• 核心模型: 单物品单买家场景下，研究收益最大化的学习曲线，分析无分布假设的贝叶斯一致算法。\n• 数据来源: 纯理论分析，未使用实证数据。\n• 主要结论: 无限制时收敛可任意慢；若最优收益由有限价格实现，收敛速率约为1/√n；离散分布下接近指数级收敛。",
-    "verdict_en": "• Alpha Potential: Low; theoretical insights may guide algorithm design but direct trading application is limited.\n• Implementation Risk: High; results are asymptotic and distribution-dependent, requiring careful calibration.\n• Novelty: High; first characterization of learning curves for revenue maximization, bridging learning theory and mechanism design.",
-    "verdict_cn": "• 创新点: 首次刻画收益最大化的学习曲线，连接学习理论与机制设计。\n• 实盘坑: 理论结果渐近且依赖分布，实际交易中难以直接应用。\n• 复现难度: 中等；理论推导复杂，但无实证数据需求。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.26919v1",
-    "title": "Causal Learning with Neural Assemblies",
-    "pdf_url": "https://arxiv.org/pdf/2604.26919v1",
-    "published": "2026-04-29",
-    "crawled_at": "2026-04-30 20:46:19",
-    "ai_score": 7.5,
-    "translated_title": "神经集群的因果学习",
-    "summary_en": "• Model Architecture: Introduces DIRECT (DIRectional Edge Coupling/Training), a mechanism using neural assemblies with projection, local plasticity control, and sparse winner selection to learn causal directionality without backpropagation.\n• Data used: Synthetic data across multiple domains for structural recovery tasks; no real-world financial or high-dimensional datasets mentioned.\n• Performance metrics: Achieves perfect structural recovery under supervised, known-structure setting; validated via synaptic-strength asymmetry and functional propagation overlap.\n• Key finding: Neural assemblies can internalize causal directionality through local plasticity, offering an auditable framework for causal claims.\n• Limitation: Only tested on small-scale synthetic structures; scalability to complex real-world systems unclear.",
-    "summary_cn": "• 核心模型: 提出DIRECT机制，利用神经集群的投影、局部可塑性控制和稀疏胜者选择来学习因果方向，无需反向传播。\n• 数据来源: 使用多个领域的合成数据，进行结构恢复任务，未涉及真实金融或高维数据集。\n• 主要结论: 神经集群通过局部可塑性即可内化因果方向，在监督已知结构下实现完美恢复，并通过突触不对称性和功能传播重叠验证。\n• 局限性: 仅在小规模合成结构上测试，扩展到复杂真实系统的可扩展性不明。",
-    "verdict_en": "• Alpha Potential: Low for direct trading; causal structure learning may aid factor discovery but not directly marketable.\n• Implementation Risk: High; requires specialized neural assembly hardware or simulation, far from standard ML pipelines.\n• Novelty: Moderate; combines neural assemblies with causal learning, but limited to small synthetic tasks.\n• Practicality: Low for hedge fund use; no financial data tested, and local plasticity may not scale to high-dimensional financial time series.",
-    "verdict_cn": "• 创新点: 将神经集群与因果学习结合，提出可审计的因果方向学习机制，但仅限小规模合成数据。\n• 实盘坑: 无金融数据验证，可扩展性存疑；局部可塑性在金融高维时序中可能失效。\n• 复现难度: 高；需神经集群模拟或专用硬件，非标准深度学习框架。\n• 实用性: 低；当前阶段不适合量化策略，仅作为学术探索。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.26904v1",
-    "title": "ClawGym: A Scalable Framework for Building Effective Claw Agents",
-    "pdf_url": "https://arxiv.org/pdf/2604.26904v1",
-    "published": "2026-04-29",
-    "crawled_at": "2026-04-30 20:46:30",
-    "ai_score": 6.5,
-    "translated_title": "ClawGym：构建高效Claw智能体的可扩展框架",
-    "summary_en": [
-      "• Model Architecture: Proposes ClawGym framework for Claw-style agents, including data synthesis (ClawGym-SynData), agent training via SFT and RL, and evaluation benchmark (ClawGym-Bench).",
-      "• Data used: Synthesized 13.5K filtered tasks from persona-driven intents and skill-grounded operations, with mock workspaces and hybrid verification.",
-      "• Performance metrics: Trained agents via SFT on black-box rollouts and RL with parallelized sandboxes; benchmark of 200 instances with automated and human-LLM review.",
-      "• Key findings: Framework enables scalable development of Claw agents, but no specific performance numbers or comparisons to baselines are provided.",
-      "• Limitations: Lacks quantitative results, making assessment of practical effectiveness difficult."
-    ],
-    "summary_cn": [
-      "• 核心模型: 提出ClawGym框架，涵盖数据合成（ClawGym-SynData）、智能体训练（SFT+RL）和评估基准（ClawGym-Bench）。",
-      "• 数据来源: 基于人物驱动意图和技能导向操作合成13.5K个过滤任务，配合模拟工作空间和混合验证机制。",
-      "• 主要结论: 框架支持Claw智能体的可扩展开发，但未提供具体性能数值或与基线的对比。",
-      "• 局限性: 缺乏定量结果，难以评估实际有效性。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Low; framework is general-purpose for personal agents, not directly applicable to financial alpha generation.",
-      "• Implementation Risk: High; requires significant infrastructure for sandboxed rollouts and data synthesis, with unclear scalability to real-world tasks.",
-      "• Novelty: Moderate; combines existing ideas (persona-driven synthesis, SFT+RL) but lacks empirical validation.",
-      "• Relevance to quant: Minimal; focuses on personal assistant agents, not financial modeling or trading.",
-      "• Verdict: Not suitable for hedge fund application; more relevant to AI agent research."
-    ],
-    "verdict_cn": [
-      "• 创新点: 将人物驱动数据合成与强化学习结合用于Claw智能体，但技术路线较为常规。",
-      "• 实盘坑: 缺乏量化指标，框架复杂度高，实际部署成本大，且与金融场景脱节。",
-      "• 复现难度: 高，需要大量工程实现和定制化环境，且未开源数据或模型。",
-      "• 金融适用性: 低，主要面向个人助手，无法直接用于量化策略。",
-      "• 总体评价: 学术价值有限，不适合对冲基金应用。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.26898v1",
-    "title": "Stochastic Scaling Limits and Synchronization by Noise in Deep Transformer Models",
-    "pdf_url": "https://arxiv.org/pdf/2604.26898v1",
-    "published": "2026-04-29",
-    "crawled_at": "2026-04-30 20:46:37",
-    "ai_score": 7.5,
-    "translated_title": "深度Transformer模型中的随机缩放极限与噪声同步",
-    "summary_en": [
-      "• Model Architecture: Analyzes deep transformer models with MLP blocks, deriving continuous-time stochastic interacting particle system limits.",
-      "• Data used: Theoretical analysis; no empirical data used.",
-      "• Performance metrics: Proves pathwise convergence, propagation of chaos, and exponential dissipation of interaction energy under noise.",
-      "• Key result: Identifies synchronization by noise and conditions on activation functions for coercivity."
-    ],
-    "summary_cn": [
-      "• 核心模型: 研究带MLP块的深度Transformer模型，推导其层间演化到连续时间随机交互粒子系统的极限。",
-      "• 数据来源: 纯理论分析，未使用实证数据。",
-      "• 主要结论: 证明路径收敛、混沌传播及噪声下交互能量指数耗散，并刻画满足条件的激活函数。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Low direct alpha; theoretical insights may inform robust model design for noisy environments.",
-      "• Implementation Risk: High; requires deep understanding of stochastic analysis and PDEs.",
-      "• Novelty: High; first to prove synchronization by noise in transformer limits with quantitative bounds."
-    ],
-    "verdict_cn": [
-      "• 创新点: 首次在Transformer极限中证明噪声同步，并给出定量界。",
-      "• 实盘坑: 纯理论，无直接交易信号，需转化为实际算法。",
-      "• 复现难度: 极高，需随机分析和PDE背景。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.26888v1",
-    "title": "Multiple Additive Neural Networks for Structured and Unstructured Data",
-    "pdf_url": "https://arxiv.org/pdf/2604.26888v1",
-    "published": "2026-04-29",
-    "crawled_at": "2026-04-30 20:46:47",
-    "ai_score": 7.5,
-    "translated_title": "用于结构化与非结构化数据的多重加性神经网络",
-    "summary_en": [
-      "• Model Architecture: Extends Gradient Boosting by using nearly shallow neural networks (e.g., CNNs, Capsule Networks) as base learners instead of decision trees.",
-      "• Data used: Evaluated on both structured datasets (e.g., tabular data) and unstructured data (images, audio).",
-      "• Performance metrics: Reports accuracy improvements over XGBoost on well-known datasets, with emphasis on robustness and reduced overfitting.",
-      "• Key features: Continuous learning capability and advanced heuristics for hyperparameter insensitivity."
-    ],
-    "summary_cn": [
-      "• 核心模型: 用浅层神经网络（如CNN、胶囊网络）替代决策树作为基学习器，扩展梯度提升框架。",
-      "• 数据来源: 在结构化数据（表格数据）和非结构化数据（图像、音频）上测试。",
-      "• 主要结论: 在多个公开数据集上准确率优于XGBoost，且对超参数不敏感、抗过拟合。",
-      "• 额外亮点: 支持持续学习，集成先进启发式方法。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate; accuracy gains over XGBoost may translate to better factor predictions, but unclear for financial time series.",
-      "• Implementation Risk: High; requires careful tuning of neural network architectures and computational resources.",
-      "• Novelty: Moderate; combining neural nets with boosting is not new, but capsule networks as feature extractors add some novelty.",
-      "• Practicality: Low for high-frequency trading due to computational overhead; better suited for mid-frequency or alternative data."
-    ],
-    "verdict_cn": [
-      "• 创新点: 用胶囊网络提取特征并集成到梯度提升中，有一定新意。",
-      "• 实盘坑: 神经网络训练成本高，金融时序数据上未必优于传统树模型。",
-      "• 复现难度: 中等；需要实现胶囊网络和MANN框架，超参数调优复杂。",
-      "• 适用性: 更适合低频或另类数据策略，高频交易不推荐。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2604.26881v1",
-    "title": "FaaSMoE: A Serverless Framework for Multi-Tenant Mixture-of-Experts Serving",
-    "pdf_url": "https://arxiv.org/pdf/2604.26881v1",
-    "published": "2026-04-29",
-    "crawled_at": "2026-04-30 20:46:55",
-    "ai_score": 6.5,
-    "translated_title": "FaaSMoE：面向多租户混合专家模型服务的无服务器框架",
-    "summary_en": "• Model Architecture: FaaSMoE decouples control and execution planes of MoE by deploying experts as stateless FaaS functions, enabling on-demand and scale-to-zero expert invocation across tenants.\n• Data used: The prototype is evaluated using Qwen1.5-moe-2.7B model under multi-tenant workloads.\n• Performance metrics: Compared to a full-model baseline, FaaSMoE uses less than one third of the resources, demonstrating resource-efficient MoE serving.",
-    "summary_cn": "• 核心模型: FaaSMoE将MoE的控制平面和执行平面解耦，将专家部署为无状态FaaS函数，实现跨租户的按需和零缩放专家调用。\n• 数据来源: 使用Qwen1.5-moe-2.7B模型在多租户工作负载下评估原型。\n• 主要结论: 与全模型基线相比，FaaSMoE使用不到三分之一的资源，展示了资源高效的MoE服务。",
-    "verdict_en": "• Alpha Potential: Low; focuses on infrastructure efficiency, not trading alpha.\n• Implementation Risk: High; requires FaaS platform integration and may introduce latency overhead.\n• Novelty: Moderate; applies serverless paradigm to MoE serving, but similar ideas exist in cloud computing.",
-    "verdict_cn": "• 创新点: 将无服务器计算应用于MoE服务，实现资源弹性，但概念并非全新。\n• 实盘坑: 函数调用延迟可能影响实时推理，多租户隔离需额外保障。\n• 复现难度: 中等；依赖特定FaaS平台，但开源原型可参考。",
-    "ai_strategy": "NLP/LLM",
     "journal_info": {
       "name": "ArXiv Preprint",
       "status": "Preprint"
