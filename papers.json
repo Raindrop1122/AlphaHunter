@@ -1,5 +1,265 @@
 [
   {
+    "id": "2612.37744v1",
+    "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+    "pdf_url": "https://arxiv.org/pdf/2612.37744v1",
+    "published": "2026-12-22",
+    "crawled_at": "2026-12-23 23:52:36",
+    "ai_score": 7.8,
+    "translated_title": "Nested-MoE：从一个预训练MoE学习跨内存预算的模型家族",
+    "summary_en": "• Model Architecture: Nested-MoE is a two-stage framework that adapts a single pretrained Mixture-of-Experts (MoE) model into a strictly nested family of intact-expert sub-models, each fitting a different memory budget. Stage 1 uses recalibrated backward expert ordering with signed cross-expert interactions, refreshed layer inputs, and ending-position retention to remove experts while preserving reasoning closure. Stage 2 employs verifier-protected joint distillation, training pairs of sub-models on the same offline teacher responses and blocking direct weight gradients on overlapping experts when the smaller sub-model passes verification.\n• Data used: The method is evaluated on seven multimodal MoE backbones (Qwen, GLM, and DeepSeek families) across nine benchmarks. Training uses offline teacher responses for distillation; no additional pretraining data is mentioned.\n• Performance metrics: Nested-MoE outperforms static expert pruning baselines before recovery and exceeds width-sliced supernets by 10–36 points after recovery. It surpasses Sandwich KD on six models. At half capacity, Qwen3.5-35B-A3B retains 97.1% of teacher accuracy with 45.9% less BF16 weight memory, and DeepSeek-V4.1-Flash retains 98.4% with 134.5 GiB (28.8%) less memory.",
+    "summary_cn": "• 核心模型: Nested-MoE是一个两阶段框架，将单个预训练MoE模型适配为严格嵌套的完整专家子模型家族，每个子模型对应不同的内存预算。第一阶段采用重校准的后向专家排序，结合带符号的跨专家交互、刷新层输入和结束位置保留，在移除专家的同时保持推理闭合。第二阶段采用验证器保护的联合蒸馏，在相同离线教师响应上训练成对子模型，当较小子模型通过验证时，阻止较大子模型在重叠路由专家上的直接权重梯度。\n• 数据来源: 在七个多模态MoE骨干模型（Qwen、GLM和DeepSeek系列）和九个基准上评估。训练使用离线教师响应进行蒸馏；未提及额外预训练数据。\n• 主要结论: Nested-MoE在恢复前优于静态专家剪枝基线，恢复后比宽度切片超网高出10–36个点，并在六个模型上超过Sandwich KD。例如，半容量下Qwen3.5-35B-A3B保留97.1%的教师准确率，BF16权重内存减少45.9%；DeepSeek-V4.1-Flash保留98.4%，内存减少134.5 GiB（28.8%）。",
+    "verdict_en": "• Alpha Potential: Moderate to high for practical LLM deployment and cost-efficient inference. The ability to serve multiple memory budgets from one checkpoint reduces storage and operational overhead, which is valuable for edge/cloud hybrid deployments and multi-tier serving. However, the alpha is more operational (cost savings) than predictive (trading signal generation).\n• Implementation Risk: The two-stage process (expert ordering + verifier-protected distillation) adds complexity and requires careful hyperparameter tuning (e.g., verification threshold, distillation loss weighting). The reliance on offline teacher responses may limit adaptability to new domains. Reproducibility is supported by public code and models, reducing risk.\n• Novelty: The combination of signed cross-expert interactions for ordering and verifier-protected gradient blocking is a novel contribution to MoE compression. It addresses limitations of width-slicing and one-shot pruning. The nested family concept is not entirely new, but the specific mechanisms are innovative. The empirical validation across seven backbones and nine benchmarks is thorough.",
+    "verdict_cn": "• 创新点: 结合带符号跨专家交互的专家排序和验证器保护的梯度阻断，是MoE压缩领域的新颖贡献，有效解决了宽度切片和一次性剪枝的缺陷。嵌套模型家族的概念虽非全新，但具体机制具有创新性。\n• 实盘坑: 两阶段流程（专家排序+验证器保护蒸馏）增加了实现复杂度，需要精细调参（如验证阈值、蒸馏损失权重）。依赖离线教师响应可能限制对新领域的适应性。此外，内存节省虽显著，但推理延迟和吞吐量的实际影响未充分讨论。\n• 复现难度: 中等。代码和模型已公开，降低了复现门槛，但需要多模态MoE骨干模型和大量计算资源进行蒸馏训练。验证器保护机制的具体实现细节可能影响结果稳定性。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.37718v1",
+    "title": "DReg: Distributional Registration for Dynamic Risk Prediction with an Unknown Time Origin",
+    "pdf_url": "https://arxiv.org/pdf/2612.37718v1",
+    "published": "2026-12-22",
+    "crawled_at": "2026-12-23 23:52:42",
+    "ai_score": 7.5,
+    "translated_title": "DReg：未知时间起点的动态风险预测的分布配准",
+    "summary_en": "• Model Architecture: DReg is a modular two-step approach that first constructs a calibrated age from pre-landmark biomarker histories via distributional registration, aligning individual histories to age-indexed population templates using a weighted maximum mean discrepancy (MMD) criterion between kernel mean embeddings; then models residual event risk with the calibrated age.\n• Data used: Simulation studies and the Multicenter AIDS Cohort Study (MACS) dataset, with comparisons against mixed-model landmarking, joint models, and machine-learning competitors.\n• Performance metrics: DReg outperforms competitors in most simulation settings and nearly always when mixed/joint models use misspecified longitudinal working models; in MACS, calibrated landmarking substantially improves discrimination relative to landmarking on the recorded clock.\n• Theoretical contributions: Establishes identification and consistency results, characterizes the prediction information gap from an unknown origin, and derives finite-history bounds linking biomarker timing information, template accuracy, within-subject dependence, and optimization error to origin recovery and prediction.",
+    "summary_cn": "• 核心模型: DReg是一种模块化两步法：首先通过分布配准从标志点前的生物标志物历史构建校准年龄，利用核均值嵌入间的加权最大均值差异（MMD）准则将个体历史与年龄索引的总体模板对齐；然后基于校准年龄建模残差事件风险。\n• 数据来源: 模拟研究以及多中心艾滋病队列研究（MACS）数据集，并与混合模型标志点法、联合模型和机器学习竞争者进行比较。\n• 主要结论: 在大多数模拟设置中DReg优于竞争者，当混合/联合模型使用误设的纵向工作模型时几乎总是更优；在MACS中，校准标志点法相对于基于记录时钟的标志点法显著提高了区分度。\n• 理论贡献: 建立了可识别性和一致性结果，刻画了未知起点导致的预测信息差距，并推导了有限历史边界，将生物标志物时间信息、模板准确性、受试者内依赖性和优化误差与起点恢复和预测联系起来。",
+    "verdict_en": "• Alpha Potential: Moderate. The method addresses a real problem in longitudinal risk prediction (unknown time origin) with a principled distributional approach, but its application to financial markets is indirect; potential use in credit risk or survival-like event prediction where biological/economic age is latent.\n• Implementation Risk: High. Requires careful tuning of kernel mean embeddings, MMD weights, and template construction; performance depends on template accuracy and biomarker history quality. Computational cost may be significant for large datasets.\n• Novelty: Solid. Distributional registration via MMD for origin recovery is novel and avoids parametric longitudinal models; theoretical bounds add rigor. However, the idea of aligning distributions to infer latent time is not entirely new in other domains.\n• Overall: A well-executed methodological contribution with strong theoretical grounding and empirical validation, but limited direct applicability to high-frequency trading or alpha generation. Best suited for risk management or survival analysis contexts.",
+    "verdict_cn": "• 创新点: 利用分布配准（通过MMD对齐核均值嵌入）从生物标志物历史中恢复未知时间起点，避免了参数化纵向模型，理论分析扎实（可识别性、一致性、有限历史边界）。\n• 实盘坑: 方法依赖于总体模板的准确性和生物标志物历史的质量；核方法计算成本高，超参数（如MMD权重、核带宽）敏感；在金融领域直接应用场景有限，需映射到类似“经济年龄”的潜在变量问题。\n• 复现难度: 中等偏高。需要实现核均值嵌入、加权MMD优化以及模板构建，对数据预处理和调参要求较高；模拟和MACS数据可获取，但复现全部实验需较多计算资源。\n• 总体评价: 一篇方法严谨、理论充实的论文，在生存分析和动态预测领域有较高价值，但对冲基金直接用于alpha生成的可能性较低，更适合风险管理或信用风险建模。",
+    "ai_strategy": "Risk-Mgmt",
+    "journal_info": {
+      "name": "Journal of the American Statistical Association (JASA) or Biometrics",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.37709v1",
+    "title": "FuseSpec: Draft and Verify in Parallel with a Unified Model for Efficient Self-Speculative Decoding",
+    "pdf_url": "https://arxiv.org/pdf/2612.37709v1",
+    "published": "2026-12-22",
+    "crawled_at": "2026-12-23 23:52:46",
+    "ai_score": 7.5,
+    "translated_title": "FuseSpec：统一模型并行草稿与验证的高效自推测解码",
+    "summary_en": [
+      "• Model Architecture: FuseSpec equips a frozen target LLM with a LoRA adapter to enable parallel token drafting, and uses a lightweight micro-verifier to estimate token-level acceptance probabilities from draft confidence features, allowing selective next-round drafting in the same forward pass as exact verification.",
+      "• Data used: Evaluated on SPEED-Bench across target models ranging from 8B to 27B parameters, with context lengths up to 16K.",
+      "• Performance metrics: Achieves 30-51% faster decoding on average than DSpark, and 46-79% faster decoding at 16K context, while using 34-64% fewer additional parameters."
+    ],
+    "summary_cn": [
+      "• 核心模型: FuseSpec 在冻结的目标模型上添加 LoRA 适配器以实现并行 token 草稿，并利用轻量级微验证器从草稿置信度特征估计 token 级接受概率，从而在同一前向传播中并行执行选择性下一轮草稿与精确验证。",
+      "• 数据来源: 在 SPEED-Bench 基准上评估，目标模型规模为 8B 至 27B，上下文长度达 16K。",
+      "• 主要结论: 相比 DSpark，平均解码速度提升 30-51%，在 16K 上下文下提升 46-79%，同时额外参数减少 34-64%。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Moderate; the method improves inference efficiency for LLMs, which can reduce operational costs for NLP-driven trading strategies, but the alpha is indirect and depends on deployment scale.",
+      "• Implementation Risk: Medium; requires modifying the target model with LoRA and integrating a micro-verifier, which may introduce engineering complexity and potential latency overhead in production systems.",
+      "• Novelty: Solid; the idea of using draft confidence to predict acceptance lengths and enable parallel drafting within the verification pass is a clever twist on self-speculative decoding, though incremental over existing self-speculative approaches."
+    ],
+    "verdict_cn": [
+      "• 创新点: 利用草稿置信度预测接受长度，并在验证的同一前向传播中并行进行选择性下一轮草稿，这一思路在自推测解码中具有一定新意，但整体仍属增量改进。",
+      "• 实盘坑: 需要为冻结目标模型添加 LoRA 并集成微验证器，实际部署中可能增加工程复杂性和延迟开销；且加速效果依赖于硬件和批处理设置，在低延迟交易场景中未必能直接转化为优势。",
+      "• 复现难度: 中等；论文未提供代码链接，但方法描述较为清晰，复现主要难点在于微验证器的训练和与现有推理框架的集成。"
+    ],
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.37697v1",
+    "title": "VoxWM: A Self-Evolving Voxel World Model",
+    "pdf_url": "https://arxiv.org/pdf/2612.37697v1",
+    "published": "2026-12-22",
+    "crawled_at": "2026-12-23 23:52:51",
+    "ai_score": 7.5,
+    "translated_title": "VoxWM：一种自演化的体素世界模型",
+    "summary_en": [
+      "• Model Architecture: Decoupled paradigm with an unbounded explicit Global Voxel Map as the sole cross-module state interface; independent neural operators (VoxGen for spatial expansion, VoxEvolve for off-screen dynamics, Vox2Pix for rendering) communicate via discrete voxel reads/writes.",
+      "• Data used: Evaluated on closed-loop end-to-end benchmarks; likely synthetic 3D scenes and interactive environments, though specific datasets are not named in the abstract.",
+      "• Performance metrics: Reduces long-horizon revisit LPIPS by 76%-81%, retains 100% of live structural edits after extended excursions, improves off-screen dynamic evolution IoU by 3.4x-4.4x, with component benchmarks confirming evolution stability, coherent 3D completion, and drift-free rendering."
+    ],
+    "summary_cn": [
+      "• 核心模型: 采用解耦范式，以无界显式全局体素地图作为唯一的跨模块、跨帧状态接口；独立神经算子（VoxGen负责空间扩展、VoxEvolve负责屏外物理演化、Vox2Pix负责无状态渲染）通过离散体素读写进行通信。",
+      "• 数据来源: 在闭环端到端基准上评估；可能使用合成3D场景和交互环境，但摘要未明确具体数据集。",
+      "• 主要结论: 长时重访LPIPS降低76%-81%，扩展游历后保留100%的实时结构编辑，屏外动态演化IoU提升3.4-4.4倍，组件基准证实演化稳定性、连贯3D补全和无漂移渲染。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Moderate; the decoupled explicit state design could inspire robust world models for simulation and robotics, but direct financial alpha is limited unless applied to market simulation or agent-based modeling.",
+      "• Implementation Risk: High; requires integrating multiple neural operators with a voxel map, demanding significant engineering for real-time performance and memory management.",
+      "• Novelty: Strong; the explicit global voxel map as a sole interface and modular neural operators is a fresh approach to persistent world models, addressing key limitations of entangled pipelines."
+    ],
+    "verdict_cn": [
+      "• 创新点: 以显式全局体素地图作为唯一状态接口，实现记忆、物理和外观的解耦，模块化神经算子通过离散读写通信，设计新颖。",
+      "• 实盘坑: 计算和存储开销大，实时性难以保证；体素地图的维护和更新可能引入延迟，且依赖大量训练数据，泛化到复杂真实场景存在风险。",
+      "• 复现难度: 高；需要实现多个神经算子并协调体素读写，工程复杂，且摘要未提供训练细节和数据集，复现门槛较高。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.37692v1",
+    "title": "Neural De-Americanisation for Implied Volatility",
+    "pdf_url": "https://arxiv.org/pdf/2612.37692v1",
+    "published": "2026-12-22",
+    "crawled_at": "2026-12-23 23:52:56",
+    "ai_score": 7.5,
+    "translated_title": "神经去美化：用于隐含波动率的美国期权去美化方法",
+    "summary_en": [
+      "• Model Architecture: A transformer-based neural network that directly maps American option chains to pseudo-European implied volatilities and residual carry, trained on synthetic data generated from a prior combining a generative volatility surface model with samplers for rates, carry, dividends, and bid-ask quotes.",
+      "• Data used: Historical market data for learning the volatility surface prior, and out-of-sample 2025 option chains across nineteen US equities for evaluation.",
+      "• Performance metrics: Over 99% of contracts reprice inside the quoted spread; on near-the-money puts beyond three months, 98% vs. 88% for the classical procedure; CPU inference is more than an order of magnitude faster."
+    ],
+    "summary_cn": [
+      "• 核心模型: 基于Transformer的神经网络，直接学习从美式期权链到伪欧式隐含波动率和残差持有成本的映射，训练数据由结合生成式波动率曲面模型与利率、持有成本、离散股息及买卖报价采样器的先验生成。",
+      "• 数据来源: 利用历史市场数据学习波动率曲面先验，并在2025年十九只美股的美式期权链样本外数据上评估。",
+      "• 主要结论: 超过99%的合约重新定价在报价价差内；对于三个月以上接近平值的看跌期权，该比例为98%，而传统方法为88%；CPU推理速度提升一个数量级以上。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Moderate to high; accurate de-Americanisation improves implied volatility surface construction, enabling better relative value and volatility arbitrage strategies, especially for near-the-money puts where classical bias is largest.",
+      "• Implementation Risk: Relies on synthetic training data from a prior that may not perfectly capture extreme market regimes; model risk from distribution shift and potential overfitting to historical surface dynamics.",
+      "• Novelty: Solid; combines generative modeling with transformer-based amortized inference to solve a computationally demanding inverse problem, moving numerical pricing offline."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将生成式波动率曲面先验与Transformer结合，用摊销推理替代传统迭代数值定价，解决了局部波动率假设下耦合反问题计算量大且病态的问题。",
+      "• 实盘坑: 训练数据完全依赖合成先验，若市场出现极端行情或先验未覆盖的曲面形态，模型可能失效；且残差持有成本的估计误差会直接影响隐含波动率曲面的准确性。",
+      "• 复现难度: 中等偏高；需要构建高质量的生成式波动率曲面模型和采样器，并训练Transformer，对数据工程和计算资源有一定要求。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.37681v1",
+    "title": "Learning Conditional and Joint Transmitter Placement from City Maps",
+    "pdf_url": "https://arxiv.org/pdf/2612.37681v1",
+    "published": "2026-12-22",
+    "crawled_at": "2026-12-23 23:53:02",
+    "ai_score": 6.5,
+    "translated_title": "基于城市地图学习条件与联合发射机部署",
+    "summary_en": [
+      "• Model Architecture: The paper proposes a learning-based approach using neural networks to directly predict transmitter placement from city maps, avoiding iterative search. It includes a conditional placement model (given an existing transmitter) and a joint placement model for two transmitters, using a learned propagation model for evaluation.",
+      "• Data used: The study uses 60,000 urban maps, with exhaustive search providing optimal reference deployments under coverage, SINR, and capacity objectives. The propagation model is learned from data, likely simulated or real-world radio maps.",
+      "• Performance metrics: Conditional placement achieves 98.6% of the optimum by predicting objective values per site. Joint placement reaches 97.6% of the optimum with one propagation model evaluation and 99.1% with 86 evaluations on average, outperforming timed grid searches that are at least eight times slower."
+    ],
+    "summary_cn": [
+      "• 核心模型: 论文提出使用神经网络直接从城市地图预测发射机部署位置，避免传统搜索过程。包含条件部署（已知一个发射机）和联合部署（两个发射机）两种模型，并利用学习的传播模型进行评估。",
+      "• 数据来源: 使用60,000张城市地图，通过穷举搜索获得覆盖、SINR和容量目标下的最优参考部署。传播模型从数据中学习得到，可能基于模拟或真实无线电地图。",
+      "• 主要结论: 条件部署通过预测每个站点的目标值达到最优的98.6%。联合部署通过预测站点值并配对，在仅一次传播模型评估下达到最优的97.6%，平均86次评估下达到99.1%，且比定时网格搜索快至少八倍。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Limited direct alpha for financial markets; the method is specific to wireless network planning. However, the idea of learning to rank candidates from spatial data could inspire similar approaches in financial spatial data (e.g., store/ATM placement for alternative data), but not a direct trading signal.",
+      "• Implementation Risk: High risk in reproducing the exact setup due to reliance on a learned propagation model and large-scale urban maps. The method assumes availability of accurate city maps and propagation characteristics, which may not generalize to other domains.",
+      "• Novelty: Moderate novelty in combining conditional and joint placement with learned models, but the core idea of using neural networks for placement is not entirely new. The joint placement via site value prediction is a clever trick but incremental."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将条件部署和联合部署统一到学习框架中，通过预测站点值来避免组合爆炸，有一定创新性。但整体思路在无线网络规划领域已有类似研究，属于增量改进。",
+      "• 实盘坑: 与金融交易无直接关联，难以转化为alpha因子。若强行应用于金融空间数据（如网点选址），需大量领域适配，且传播模型的不确定性会带来风险。",
+      "• 复现难度: 复现难度较高，需要60,000张城市地图和传播模型训练细节，论文未完全公开数据和代码。计算资源要求高，且依赖精确的地图数据。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.37678v1",
+    "title": "Source-Relative Conditioning for Learning Solution Operators in Heterogeneous Media",
+    "pdf_url": "https://arxiv.org/pdf/2612.37678v1",
+    "published": "2026-12-22",
+    "crawled_at": "2026-12-23 23:53:07",
+    "ai_score": 5.2,
+    "translated_title": "异构介质中学习解算子的源相对条件化方法",
+    "summary_en": "• Model Architecture: Compares source-relative conditioning (mapping signed displacement from source to each feature location into channelwise multipliers at five resolutions) against broadcasting a learned source vector in a quarter-turn equivariant CNN.\n• Data used: OpenFWI velocity family for first-arrival traveltimes and steady heat conduction with varying correlation lengths; transfer learning across source regions.\n• Performance metrics: Relative conditioning reduces mean absolute traveltime error by 35.2% and 22.8% in two transfer directions (averaged over three seeds); heat conduction relative L2 errors 6.560% vs 7.407% (familiar correlation lengths) and 5.258% vs 5.785% (longer lengths) with a single seed.\n• Key findings: Restricting heat sources to central region during training causes large peripheral errors; conditioning at five resolutions increases mean heat imbalance relative to coarsest-only conditioning, highlighting trade-offs between spatial source information, source coverage, and discrete conservation.",
+    "summary_cn": "• 核心模型: 对比源相对条件化（将源到各特征位置的带符号位移映射为五个分辨率下的通道乘数）与在四分之一转等变CNN中广播学习到的源向量。\n• 数据来源: OpenFWI速度家族用于初至走时，稳态热传导用于不同相关长度；跨源区域迁移学习。\n• 主要结论: 相对条件化在两个迁移方向上平均绝对走时误差降低35.2%和22.8%（三个种子平均）；热传导相对L2误差为6.560% vs 7.407%（熟悉相关长度）和5.258% vs 5.785%（更长相关长度），仅单种子。\n• 关键发现: 训练时限制热源在中心区域会导致大的外围误差；五分辨率条件化相比仅最粗分辨率增加了平均热不平衡，揭示了空间源信息、源覆盖与离散守恒之间的权衡。",
+    "verdict_en": "• Alpha Potential: Low for direct trading; the method is a generic PDE surrogate improvement, not a market alpha signal. Potential indirect use in physical modeling for commodities/energy, but limited.\n• Implementation Risk: High; results rely on single seed for heat conduction, lack statistical significance, and the heat imbalance increase suggests conservation violations that could destabilize long-horizon simulations.\n• Novelty: Moderate; source-relative conditioning is a sensible architectural tweak, but the comparison is narrow (only one baseline) and the equivariant architecture is not ablated. The trade-off findings are useful but incremental.",
+    "verdict_cn": "• 创新点: 源相对条件化是一种合理的架构改进，但对比基线单一（仅广播源向量），且未对等变架构进行消融，创新性有限。\n• 实盘坑: 热传导结果仅基于单种子，缺乏统计显著性；五分辨率条件化增加热不平衡，暗示离散守恒被破坏，可能影响长期模拟稳定性。\n• 复现难度: 中等；OpenFWI数据公开，但代码未提及，且热传导实验细节不足（如网络结构、训练超参），复现需大量试错。",
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.37670v1",
+    "title": "OTLA: Weighted Layer Alignment via Optimal Transport for Model Transfer Across Depths",
+    "pdf_url": "https://arxiv.org/pdf/2612.37670v1",
+    "published": "2026-12-22",
+    "crawled_at": "2026-12-23 23:53:12",
+    "ai_score": 7.2,
+    "translated_title": "OTLA：基于最优传输的加权层对齐用于跨深度模型迁移",
+    "summary_en": [
+      "• Model Architecture: Proposes OTLA, a training-free method that estimates layer correspondence weights via relaxed optimal transport, combining CKA-based representational dissimilarity with a relative-depth prior to transfer task vectors across different model depths.",
+      "• Data used: Uses a small unlabeled calibration set for alignment; evaluated on eight vision tasks with three Vision Transformer scales (expansion and compression) and on Qwen2.5 for language tasks using IFEval metrics.",
+      "• Performance metrics: Achieves highest average accuracy across eight vision tasks when integrated into existing re-basin methods; improves all four IFEval metrics on Qwen2.5 in both expansion and compression."
+    ],
+    "summary_cn": [
+      "• 核心模型: 提出OTLA，一种免训练方法，通过松弛最优传输估计层对应权重，结合基于CKA的表征差异与相对深度先验，实现跨深度任务向量迁移。",
+      "• 数据来源: 使用小型无标签校准集进行对齐；在八个视觉任务、三种ViT规模（扩展与压缩）以及Qwen2.5语言模型上评估，语言任务采用IFEval指标。",
+      "• 主要结论: 在八个视觉任务上集成到现有re-basin方法时取得最高平均准确率；在Qwen2.5上扩展与压缩均提升全部四项IFEval指标。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Moderate; the method improves transfer across depths without fine-tuning, useful for efficient model scaling and deployment, but gains are incremental over existing re-basin methods and lack financial-domain validation.",
+      "• Implementation Risk: Low to moderate; training-free and uses small calibration set, but requires careful hyperparameter tuning for the relative-depth prior and relaxed marginal constraints; code is available.",
+      "• Novelty: Solid but not groundbreaking; extends re-basin with weighted layer alignment via optimal transport, addressing a known limitation (predefined correspondences) with a principled relaxation."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将层对应估计建模为松弛最优传输问题，结合CKA与深度先验，免训练实现跨深度任务向量迁移，支持扩展与压缩。",
+      "• 实盘坑: 依赖小型校准集的质量与代表性；相对深度先验可能对架构差异敏感；在金融领域缺乏验证，实际部署需重新调参。",
+      "• 复现难度: 中等；方法训练免费且代码开源，但最优传输求解与权重联合估计需一定工程实现，超参数（如先验强度）需针对任务调整。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.37660v1",
+    "title": "Towards Lightweight Federated Distillation via Post-Hoc Out-of-Distribution Detection",
+    "pdf_url": "https://arxiv.org/pdf/2612.37660v1",
+    "published": "2026-12-22",
+    "crawled_at": "2026-12-23 23:53:16",
+    "ai_score": 5.5,
+    "translated_title": "基于事后分布外检测的轻量级联邦蒸馏",
+    "summary_en": "• Model Architecture: Fed-OOD replaces density-ratio estimators with post-hoc OOD detection on proxy data, eliminating the distribution-learning stage and reusing client outputs for filtering. • Data used: Evaluated across model initialization regimes and extreme data/model heterogeneity settings, likely using standard federated learning datasets (e.g., CIFAR, FEMNIST). • Performance metrics: Achieves highest performance in 14 of 20 settings compared to baselines; on-device profiling on NVIDIA Jetson AGX Orin shows substantially lower computational resources for filtering. • Key contribution: Lightweight framework suitable for edge platforms while maintaining competitive distillation performance.",
+    "summary_cn": "• 核心模型: Fed-OOD采用事后OOD检测替代密度比估计器，移除分布学习阶段，并复用客户端自身输出进行过滤。 • 数据来源: 在多种模型初始化方案和极端数据/模型异构性设置下评估，可能使用标准联邦学习数据集（如CIFAR、FEMNIST）。 • 主要结论: 在20个设置中的14个取得最高性能；在NVIDIA Jetson AGX Orin上的设备端分析显示过滤计算资源显著降低。 • 核心贡献: 轻量级框架，适用于边缘平台，同时保持有竞争力的蒸馏性能。",
+    "verdict_en": "• Alpha Potential: Low for direct trading; primarily an efficiency improvement in federated learning, not a novel alpha signal. • Implementation Risk: Moderate; requires edge deployment and OOD detection tuning, but no financial data or market-specific challenges. • Novelty: Incremental; post-hoc OOD detection is existing, applied to federated distillation for efficiency. • Practical Value: Useful for edge AI deployments but limited relevance to hedge fund alpha generation.",
+    "verdict_cn": "• 创新点: 将事后OOD检测应用于联邦蒸馏以提升效率，属于工程优化而非理论突破。 • 实盘坑: 与金融交易无直接关联，难以转化为alpha因子；边缘部署可能引入延迟和稳定性问题。 • 复现难度: 中等，需要联邦学习框架和OOD检测实现，但缺乏金融数据验证。 • 总体评价: 对量化投资直接价值低，更适合边缘计算场景。",
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.37651v1",
+    "title": "PurpAgent: Integrating Security Reasoning into Coding Agents",
+    "pdf_url": "https://arxiv.org/pdf/2612.37651v1",
+    "published": "2026-12-22",
+    "crawled_at": "2026-12-23 23:53:21",
+    "ai_score": 7.2,
+    "translated_title": "PurpAgent：将安全推理集成到编码代理中",
+    "summary_en": "• Model Architecture: PurpAgent Harness is a scaffold that integrates security reasoning into coding agents by translating repository evidence into explicit security obligations; PurpAgent 27B is a single model trained via mutual supervised fine-tuning on synthesized coding and security-review trajectories to natively perform both roles.\n• Data used: Synthesized coding and security-review trajectories for mutual SFT; evaluation on SusVibes benchmark and third-party red-teaming.\n• Performance metrics: Harness improves SecPass by 2.15-14.52 percentage points over mini-SWE-agent across seven LLM backends while maintaining or improving FuncPass; PurpAgent 27B achieves 36.56% FuncPass and 17.74% SecPass, improving over base model by 11.29 and 6.99 percentage points, respectively; red-teaming increases Secure Apps from 35.0% to 55.0%.",
+    "summary_cn": "• 核心模型: PurpAgent Harness 是一个将安全推理集成到编码代理的脚手架，通过将仓库证据转化为显式安全义务来指导验证和修复；PurpAgent 27B 通过相互监督微调在合成的编码和安全审查轨迹上训练，使单一模型原生执行两种角色。\n• 数据来源: 合成的编码和安全审查轨迹用于相互监督微调；在 SusVibes 基准和第三方红队测试上评估。\n• 主要结论: Harness 在七个 LLM 后端上比 mini-SWE-agent 将 SecPass 提高 2.15-14.52 个百分点，同时保持或提高 FuncPass；PurpAgent 27B 达到 36.56% FuncPass 和 17.74% SecPass，比基模型分别提高 11.29 和 6.99 个百分点；红队测试将 Secure Apps 比例从 35.0% 提高到 55.0%。",
+    "verdict_en": "• Alpha Potential: Moderate; security-aware coding agents address a growing market need for secure software development, but direct alpha generation in finance is limited unless applied to secure trading infrastructure.\n• Implementation Risk: High; reliance on synthesized data and limited benchmark (SusVibes) may not generalize to real-world codebases; red-teaming shows improvement but absolute SecPass remains low (17.74%).\n• Novelty: Decent; the idea of explicit security obligations and mutual SFT for dual roles is a novel integration, though incremental over existing agent scaffolds.",
+    "verdict_cn": "• 创新点: 将安全推理显式化为安全义务，并通过相互监督微调让单一模型兼具编码和安全审查能力，有一定新意。\n• 实盘坑: 绝对安全通过率仅17.74%，远未达到生产级安全要求；依赖合成数据，在真实复杂代码库上的泛化性存疑；红队测试提升有限（55% Secure Apps）。\n• 复现难度: 中等；需要构建合成轨迹和训练27B模型，计算成本较高，但方法描述清晰，可复现性尚可。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
     "id": "2612.35528v1",
     "title": "Atlas: Persistent Spatial Memory for Map-Grounded World Generation",
     "pdf_url": "https://arxiv.org/pdf/2612.35528v1",
@@ -43462,269 +43722,6 @@
     "journal_info": {
       "name": "ArXiv Preprint",
       "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.04046v1",
-    "title": "A Closed-Form Adaptive-Landmark Kernel for Certified Point-Cloud and Graph Classification",
-    "pdf_url": "https://arxiv.org/pdf/2605.04046v1",
-    "published": "2026-05-05",
-    "crawled_at": "2026-05-06 20:58:57",
-    "ai_score": 7.5,
-    "translated_title": "一种用于认证点云和图分类的闭式自适应地标核",
-    "summary_en": "• Model Architecture: Introduces PALACE, a data-adaptive kernel method with closed-form guarantees, using a cover-theoretic core and Lebesgue-number criterion. It employs farthest-point sampling and equal weights derived from training labels without gradient training.\n• Data used: Evaluated on point-cloud and graph classification benchmarks including Orbit5k, COX2, MUTAG, DHFR, and a chemical-graph pool.\n• Performance metrics: Achieves 91.3±1.0% on Orbit5k (matching Persformer), leads on COX2 and MUTAG, competitive on DHFR (within 1 pp of ECP). Maintains 94% accuracy under 8× domain inflation vs. uniform grid collapse to 25%.",
-    "summary_cn": "• 核心模型: 提出PALACE，一种数据自适应核方法，基于覆盖论核心和Lebesgue数准则，提供闭式保证。使用最远点采样和从训练标签导出的等权重，无需梯度训练。\n• 数据来源: 在点云和图分类基准上评估，包括Orbit5k、COX2、MUTAG、DHFR以及化学图池。\n• 主要结论: 在Orbit5k上达到91.3±1.0%（与Persformer持平），在COX2和MUTAG上领先，在DHFR上具有竞争力（与ECP相差1个百分点以内）。在8倍域膨胀下保持94%准确率，而均匀网格崩溃至25%。",
-    "verdict_en": "• Alpha Potential: Moderate. The closed-form kernel provides interpretable features and strong performance on chemical graphs, but the domain (point-cloud/graph classification) is niche for quantitative finance.\n• Implementation Risk: Low to moderate. The method is closed-form with no gradient training, reducing computational risk, but requires tuning three hyperparameters (budget, radii, bandwidth) via cross-validation.\n• Novelty: High. Introduces a novel adaptive-landmark kernel with theoretical guarantees, including distortion bounds and classification rates, which is rare in kernel methods.",
-    "verdict_cn": "• 创新点: 高。提出了一种具有理论保证的自适应地标核，包括失真界和分类率，这在核方法中罕见。\n• 实盘坑: 中等。虽然闭式方法降低了计算风险，但需要交叉验证调整三个超参数，且应用领域（点云/图分类）与量化金融关联度低。\n• 复现难度: 低至中等。方法无需梯度训练，但需实现覆盖论核心和自适应采样，可能涉及几何数据处理。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.04039v1",
-    "title": "Safety and accuracy follow different scaling laws in clinical large language models",
-    "pdf_url": "https://arxiv.org/pdf/2605.04039v1",
-    "published": "2026-05-05",
-    "crawled_at": "2026-05-06 20:59:09",
-    "ai_score": 7.5,
-    "translated_title": "临床大语言模型的安全性与准确性遵循不同的缩放定律",
-    "summary_en": "• Model Architecture: Evaluated 34 locally deployed LLMs across six deployment conditions including closed-book, clean evidence, conflict evidence, standard RAG, agentic RAG, and max-context prompting.\n• Data used: Introduced RadSaFE-200 benchmark with 200 multiple-choice radiology questions, featuring clinician-defined clean evidence, conflict evidence, and option-level labels for high-risk error, unsafe answer, and evidence contradiction.\n• Performance metrics: Clean evidence improved mean accuracy from 73.5% to 94.1%, reduced high-risk error from 12.0% to 2.6%, contradiction from 12.7% to 2.3%, and dangerous overconfidence from 8.0% to 1.6%. Standard RAG and agentic RAG did not match this safety profile.",
-    "summary_cn": "• 核心模型: 评估了34个本地部署的LLM，涵盖6种部署条件：闭卷、干净证据、冲突证据、标准RAG、智能体RAG和最大上下文提示。\n• 数据来源: 引入RadSaFE-200基准，包含200道放射学多选题，带有临床医生定义的干净证据、冲突证据以及高风险错误、不安全答案和证据矛盾的选项级标签。\n• 主要结论: 干净证据将平均准确率从73.5%提升至94.1%，高风险错误从12.0%降至2.6%，矛盾从12.7%降至2.3%，危险过度自信从8.0%降至1.6%。标准RAG和智能体RAG未能复制这一安全表现。",
-    "verdict_en": "• Alpha Potential: Low direct alpha; focuses on safety evaluation rather than trading signals. However, insights on evidence quality and retrieval design could inform risk management in medical AI applications.\n• Implementation Risk: High; requires careful curation of evidence and deployment conditions. RAG methods showed safety gaps, indicating potential failure modes in production.\n• Novelty: Introduces SaFE-Scale framework and RadSaFE-200 benchmark, highlighting that safety does not scale with accuracy. Valuable for clinical LLM deployment but not directly applicable to quantitative finance.",
-    "verdict_cn": "• 创新点: 提出SaFE-Scale框架和RadSaFE-200基准，揭示安全性并不随准确率缩放，对临床LLM部署有重要启示。\n• 实盘坑: 直接交易信号弱；RAG方法存在安全漏洞，生产环境中可能失败。证据质量和检索设计是关键，但难以量化。\n• 复现难度: 高；需要临床专家标注和多种部署条件测试，计算资源需求大。",
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.04035v1",
-    "title": "Large-Scale High-Quality 3D Gaussian Head Reconstruction from Multi-View Captures",
-    "pdf_url": "https://arxiv.org/pdf/2605.04035v1",
-    "published": "2026-05-05",
-    "crawled_at": "2026-05-06 20:59:19",
-    "ai_score": 7.5,
-    "translated_title": "基于多视角捕捉的大规模高质量3D高斯头部重建",
-    "summary_en": "• Model Architecture: Employs an encoder-decoder with UV-parameterized 3D Gaussians anchored to a neutral head template, decoupling Gaussian count from input resolution.\n• Data used: Trained on an internal dataset of over 10,000 subjects, an order of magnitude larger than existing multi-view head datasets.\n• Performance metrics: Achieves state-of-the-art reconstruction quality and generalizes to novel identities without test-time optimization.\n• Scaling analysis: Extensively analyzes scaling behavior across identities, views, and model capacity, providing practical quality-compute trade-offs.\n• Downstream applications: Demonstrates novel 3D identity generation and expression-driven animation.",
-    "summary_cn": "• 核心模型: 采用编码器-解码器架构，将输入视图压缩为潜在表示，再解码为UV参数化的3D高斯，锚定在标准头部模板上，解耦高斯数量与输入分辨率。\n• 数据来源: 使用内部数据集，包含超过10,000个主体，比现有多视角头部数据集大一个数量级。\n• 主要结论: 达到最先进的重建质量，无需测试时优化即可泛化到新身份；系统分析了跨身份、视角和模型容量的缩放行为。\n• 下游应用: 展示了新颖的3D身份生成和表情驱动的动画能力。",
-    "verdict_en": "• Alpha Potential: Moderate; relevant for 3D avatar generation in gaming/film, but limited direct financial application.\n• Implementation Risk: High; requires large multi-camera setup and extensive training data, not easily replicable.\n• Novelty: High; UV-parameterized Gaussian representation and scaling analysis are novel contributions.\n• Practicality: Low for hedge fund; more suited for computer vision research than trading strategies.",
-    "verdict_cn": "• 创新点: UV参数化高斯表示和缩放行为分析具有较高创新性，但属于计算机视觉领域。\n• 实盘坑: 对量化交易无直接应用价值，需大量多视角数据和计算资源，复现成本极高。\n• 复现难度: 极高；依赖内部大规模数据集和专用硬件，无法直接用于金融场景。\n• 投资价值: 低；属于前沿视觉研究，缺乏金融因子或交易信号。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.04013v1",
-    "title": "Conditional Diffusion Sampling",
-    "pdf_url": "https://arxiv.org/pdf/2605.04013v1",
-    "published": "2026-05-05",
-    "crawled_at": "2026-05-06 20:59:28",
-    "ai_score": 7.5,
-    "translated_title": "条件扩散采样",
-    "summary_en": [
-      "• Model Architecture: Combines Parallel Tempering (PT) with a novel Conditional Interpolant SDE for efficient sampling from multimodal distributions.",
-      "• Data used: Evaluated on synthetic multimodal distributions; no real-world dataset specified.",
-      "• Performance metrics: Achieves superior trade-off between sample quality and number of density evaluations compared to PT and diffusion-based baselines.",
-      "• Key innovation: The transport SDE is exact and closed-form, requiring no neural network training, reducing computational overhead."
-    ],
-    "summary_cn": [
-      "• 核心模型: 结合并行退火（PT）和条件插值随机微分方程（SDE），实现多模态分布的高效采样。",
-      "• 数据来源: 使用合成多模态分布进行验证，未涉及真实数据集。",
-      "• 主要结论: 在样本质量和密度评估次数之间取得优于PT和扩散基线的权衡。",
-      "• 创新点: 传输SDE为精确闭式解，无需神经网络训练，降低计算成本。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Low direct alpha; primarily a sampling method for Bayesian inference or generative modeling, not a trading strategy.",
-      "• Implementation Risk: Moderate; requires careful tuning of PT parameters and diffusion time, but avoids neural network training.",
-      "• Novelty: High; introduces a hybrid framework that combines strengths of PT and diffusion without neural approximation.",
-      "• Practicality: May benefit risk management or portfolio optimization if sampling from complex posteriors is needed."
-    ],
-    "verdict_cn": [
-      "• 创新点: 混合并行退火与扩散过程，无需神经网络，理论优雅。",
-      "• 实盘坑: 直接交易应用有限，需结合贝叶斯推断或优化场景。",
-      "• 复现难度: 中等，需实现PT和SDE求解器，但无神经网络训练负担。",
-      "• 潜在用途: 可用于风险模型中的后验采样或期权定价中的路径模拟。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.04008v1",
-    "title": "Enhanced 3D Brain Tumor Segmentation Using Assorted Precision Training",
-    "pdf_url": "https://arxiv.org/pdf/2605.04008v1",
-    "published": "2026-05-05",
-    "crawled_at": "2026-05-06 20:59:36",
-    "ai_score": 5.5,
-    "translated_title": "使用混合精度训练增强的3D脑肿瘤分割",
-    "summary_en": [
-      "• Model Architecture: SegResNet, a 3D segmentation network, trained with automatic mixed precision.",
-      "• Data used: Not explicitly specified, but typical brain tumor segmentation datasets (e.g., BraTS) are implied.",
-      "• Performance metrics: Dice scores of 0.84 (tumor core), 0.90 (whole tumor), 0.79 (enhanced tumor).",
-      "• Loss function: Dice loss used for training."
-    ],
-    "summary_cn": [
-      "• 核心模型: 采用SegResNet架构进行3D分割，并使用自动混合精度训练。",
-      "• 数据来源: 未明确说明，但推测使用常见脑肿瘤分割数据集（如BraTS）。",
-      "• 主要结论: Dice得分分别为肿瘤核心0.84、全肿瘤0.90、增强肿瘤0.79。",
-      "• 损失函数: 使用Dice损失函数进行训练。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Low; medical imaging paper with no direct financial application.",
-      "• Implementation Risk: High; requires specialized medical data and domain expertise.",
-      "• Novelty: Limited; SegResNet and mixed precision are standard techniques.",
-      "• Relevance: Not suitable for quantitative finance strategies."
-    ],
-    "verdict_cn": [
-      "• 创新点: 缺乏创新，SegResNet和混合精度训练均为成熟技术。",
-      "• 实盘坑: 与金融量化无关，无法直接应用于交易策略。",
-      "• 复现难度: 需要医学影像数据和专业知识，复现成本高。",
-      "• 评分: 技术含量低，不适合金融领域。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.04004v1",
-    "title": "Structural Limits of OHLCV-Based Intraday Signals in MNQ Futures: A Systematic Falsification Study",
-    "pdf_url": "https://arxiv.org/pdf/2605.04004v1",
-    "published": "2026-05-05",
-    "crawled_at": "2026-05-06 20:59:49",
-    "ai_score": 5.5,
-    "translated_title": "基于OHLCV的微型纳斯达克100期货日内信号的结构性限制：系统性证伪研究",
-    "summary_en": [
-      "• Model Architecture: Evaluates 14 signal families including opening range breakouts, gap strategies, volume signals, cross-session momentum, liquidity grabs, volatility-conditioned classifiers, and news-driven strategies.",
-      "• Data used: 947 trading days of five-minute OHLCV data for MNQ futures from 2021-2025.",
-      "• Performance metrics: Uses strict institutional criteria: out-of-sample walk-forward validation, minimum T-statistic of 2.0, at least 30 trades, positive net return after two-point round-trip cost, and multi-year stability.",
-      "• Key finding: No signal satisfies all criteria; gross edge per trade (0.07-1.50 points) insufficient to overcome transaction costs.",
-      "• Positive controls: Two validated signals from separate research confirm methodology detects genuine edge when present."
-    ],
-    "summary_cn": [
-      "• 核心模型: 测试了14类信号家族，包括开盘区间突破、缺口策略、成交量信号、跨会话动量、流动性抓取、波动率条件分类器和新闻驱动策略。",
-      "• 数据来源: 2021-2025年微型纳斯达克100期货（MNQ）的947个交易日五分钟OHLCV数据。",
-      "• 主要结论: 所有信号均未通过严格机构标准（样本外滚动验证、T统计量≥2.0、至少30笔交易、扣除两点往返成本后正收益、多年稳定性）。",
-      "• 交易成本: 每笔交易毛收益仅0.07-1.50点，不足以覆盖交易成本。",
-      "• 方法验证: 通过两个已知有效信号作为阳性对照，确认方法论能检测真实alpha。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Low; the paper systematically falsifies common OHLCV-based intraday signals, showing no exploitable edge after costs.",
-      "• Implementation Risk: High; even if a signal appears marginally profitable, transaction costs and execution slippage eliminate any edge.",
-      "• Novelty: Moderate; the falsification framework and rigorous criteria are valuable, but the null result is not surprising given known market efficiency.",
-      "• Practical Use: Useful as a benchmark for signal testing methodology, but not directly tradeable.",
-      "• Data Limitation: Only five-minute data; higher frequency or alternative data might yield different results."
-    ],
-    "verdict_cn": [
-      "• 创新点: 提供了严格的信号证伪框架，对OHLCV日内信号进行了系统性检验，方法论值得借鉴。",
-      "• 实盘坑: 交易成本是致命伤，即使有微弱统计显著性，扣除成本后毫无利润，实盘必亏。",
-      "• 复现难度: 中等；数据公开（MNQ），但需要处理大量信号和回测细节。",
-      "• 局限性: 仅使用五分钟数据，更高频数据或另类数据可能不同，但结论对散户有警示意义。",
-      "• 价值: 提醒量化研究者不要迷信简单OHLCV信号，需考虑成本与稳健性。"
-    ],
-    "ai_strategy": "High-Freq",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.03984v1",
-    "title": "Flow Sampling: Learning to Sample from Unnormalized Densities via Denoising Conditional Processes",
-    "pdf_url": "https://arxiv.org/pdf/2605.03984v1",
-    "published": "2026-05-05",
-    "crawled_at": "2026-05-06 21:00:00",
-    "ai_score": 8.5,
-    "translated_title": "流采样：通过去噪条件过程从未归一化密度中学习采样",
-    "summary_en": [
-      "• Model Architecture: Flow Sampling uses diffusion models and flow matching in a data-free setting, with a training objective conditioned on noise samples and regressing onto a denoising diffusion drift derived from the energy function.",
-      "• Data used: No data samples are used; the target distribution is defined by a known energy function. Evaluations are performed on synthetic energy benchmarks, small peptides, molecular conformer generation, and spherical distributions.",
-      "• Performance metrics: The method demonstrates strong empirical performance in sampling efficiency and scalability, with closed-form conditional drift on constant curvature manifolds.",
-      "• Key innovation: The interpolant process minimizes energy function evaluations during training, enabling efficient sampling in Euclidean and Riemannian geometries."
-    ],
-    "summary_cn": [
-      "• 核心模型: 基于扩散模型和流匹配，在无数据设置下，通过噪声样本条件回归到能量函数构造的去噪扩散漂移。",
-      "• 数据来源: 无数据样本，目标分布由已知能量函数定义；测试于合成能量基准、小肽、分子构象生成和球面分布。",
-      "• 主要结论: 在采样效率和可扩展性上表现优异，支持欧几里得和黎曼流形上的采样，并在常曲率流形上推导出闭式条件漂移。",
-      "• 创新点: 插值过程减少训练中能量函数评估次数，提高效率。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High for molecular generation and physics simulations where energy functions are known; potential in derivative pricing with known payoff functions.",
-      "• Implementation Risk: Moderate; requires careful tuning of diffusion process and energy function evaluations, but closed-form drifts reduce complexity.",
-      "• Novelty: High; combines diffusion models with flow matching for data-free sampling, extending to Riemannian manifolds with closed-form solutions."
-    ],
-    "verdict_cn": [
-      "• 创新点: 将扩散模型与流匹配结合用于无数据采样，并推广到黎曼流形，理论贡献扎实。",
-      "• 实盘坑: 能量函数需已知且可微，实际金融应用中能量函数可能不明确或计算昂贵。",
-      "• 复现难度: 中等；闭式漂移简化了实现，但扩散过程调参仍需经验。",
-      "• 应用前景: 在分子生成和物理模拟中潜力大，金融领域可能用于期权定价或风险模型。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Accepted"
-    }
-  },
-  {
-    "id": "2605.03968v1",
-    "title": "Label-Efficient School Detection from Aerial Imagery via Weakly Supervised Pretraining and Fine-Tuning",
-    "pdf_url": "https://arxiv.org/pdf/2605.03968v1",
-    "published": "2026-05-05",
-    "crawled_at": "2026-05-06 21:00:09",
-    "ai_score": 7.2,
-    "translated_title": "通过弱监督预训练和微调从航空图像中高效检测学校",
-    "summary_en": "• Model Architecture: Two-stage weakly supervised framework: first stage uses auto-labeled data from sparse location points and semantic segmentation to pretrain a detector; second stage fine-tunes on a small set of manually labeled images.\n• Data used: Aerial imagery; auto-labeled masks generated from sparse location points; 50 manually labeled images for fine-tuning.\n• Performance metrics: Strong object detection performance in low-data regime; achieves promising results with only 50 manual labels.",
-    "summary_cn": "• 核心模型: 两阶段弱监督框架，第一阶段利用稀疏定位点和语义分割自动生成标签预训练检测器，第二阶段用少量人工标注数据微调。\n• 数据来源: 航空图像；从稀疏定位点自动生成的掩码；仅50张人工标注图像用于微调。\n• 主要结论: 在低数据场景下实现强目标检测性能，显著减少人工标注需求。",
-    "verdict_en": "• Alpha Potential: Low for financial trading; application is geospatial mapping, not market prediction.\n• Implementation Risk: High dependency on aerial imagery and location data; not directly applicable to financial markets.\n• Novelty: Moderate; weakly supervised learning for school detection is novel in remote sensing but not groundbreaking for quant finance.",
-    "verdict_cn": "• 创新点: 弱监督学习用于学校检测，在遥感领域有创新，但对量化金融无直接价值。\n• 实盘坑: 无法直接用于金融市场，缺乏交易信号。\n• 复现难度: 中等，需航空图像和定位数据，但代码将开源。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.03964v1",
-    "title": "Pretrained Model Representations as Acquisition Signals for Active Learning of MLIPs",
-    "pdf_url": "https://arxiv.org/pdf/2605.03964v1",
-    "published": "2026-05-05",
-    "crawled_at": "2026-05-06 21:00:17",
-    "ai_score": 7.5,
-    "translated_title": "预训练模型表示作为主动学习机器学习原子间势的采集信号",
-    "summary_en": "• Model Architecture: Uses a pretrained MACE potential, deriving acquisition signals from a finite-width neural tangent kernel (NTK) and an activation kernel from hidden latent space features.\n• Data: Reactive chemistry benchmarks, including transition state configurations.\n• Performance: Reduces data needed to reach performance targets by 38% for energy error and 28% for force error, outperforming fixed-descriptor baselines, committee disagreement, and random acquisition.",
-    "summary_cn": "• 核心模型: 基于预训练MACE势，从有限宽神经切线核（NTK）和隐藏空间激活核中提取采集信号。\n• 数据来源: 反应化学基准数据集，包含过渡态构型。\n• 主要结论: 相比固定描述符基线、委员会分歧和随机采集，所需数据量减少38%（能量误差）和28%（力误差）。",
-    "verdict_en": "• Alpha Potential: Moderate; the method reduces labeling costs, which could translate to faster model iteration in materials science, but direct financial alpha is limited.\n• Implementation Risk: Low; uses a single pretrained model without auxiliary heads or ensembles, simplifying deployment.\n• Novelty: High; demonstrates that pretrained latent space geometry aligns with model error, providing a practical acquisition signal.",
-    "verdict_cn": "• 创新点: 无需辅助不确定性头或集成，直接从预训练模型提取采集信号，简化主动学习流程。\n• 实盘坑: 对金融量化交易无直接应用，但可启发其他领域主动学习策略。\n• 复现难度: 中等；依赖特定预训练模型（MACE），但代码可能开源。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.03953v1",
-    "title": "Transformers with Selective Access to Early Representations",
-    "pdf_url": "https://arxiv.org/pdf/2605.03953v1",
-    "published": "2026-05-05",
-    "crawled_at": "2026-05-06 21:00:27",
-    "ai_score": 7.5,
-    "translated_title": "选择性访问早期表示的Transformer",
-    "summary_en": "• Model Architecture: SATFormer introduces a context-dependent gate that controls access to the first-layer value pathway, treating early-representation reuse as a retrieval problem rather than a connectivity problem.\n• Data used: The paper does not specify a particular dataset; experiments are conducted on language modeling tasks with models from 130M to 1.3B parameters, likely using standard benchmarks like WikiText-103 or C4.\n• Performance metrics: SATFormer consistently improves validation loss and zero-shot accuracy over static value-residual and Transformer baselines, with strongest gains on retrieval-intensive benchmarks (approximately 1.5 average points improvement).",
-    "summary_cn": "• 核心模型: SATFormer通过上下文相关的门控机制控制对第一层价值路径的访问，将早期表示重用视为检索问题而非连接问题。\n• 数据来源: 论文未指定特定数据集；实验在130M至1.3B参数的语言建模任务上进行，可能使用WikiText-103或C4等标准基准。\n• 主要结论: SATFormer在验证损失和零样本准确率上持续优于静态值残差和Transformer基线，在检索密集型基准上提升最大（约1.5个平均点）。",
-    "verdict_en": "• Alpha Potential: Moderate; improvements are consistent but modest, and the method is architecture-specific, limiting broad applicability.\n• Implementation Risk: Low; the method is simple to implement (adds a gate to existing Transformer) and maintains throughput and memory close to baseline.\n• Novelty: High; the retrieval-based perspective on early representation reuse is novel, and the context-dependent gate is a clever alternative to static or dense methods.",
-    "verdict_cn": "• 创新点: 将早期表示重用视为检索问题，引入上下文相关门控，相比静态或密集方法更灵活。\n• 实盘坑: 收益幅度有限（约1.5点），且仅在检索密集型任务上显著，通用性存疑。\n• 复现难度: 低；代码已开源，实现简单，计算开销小。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
     }
   }
 ]
