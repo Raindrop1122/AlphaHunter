@@ -1,5 +1,258 @@
 [
   {
+    "id": "2612.41978v1",
+    "title": "How Programmable Is a Neural Network? A Theory of Sparse Weight Editing",
+    "pdf_url": "https://arxiv.org/pdf/2612.41978v1",
+    "published": "2026-12-25",
+    "crawled_at": "2026-12-29 02:38:28",
+    "ai_score": 6.5,
+    "translated_title": "神经网络的可编程性如何？稀疏权重编辑理论",
+    "summary_en": [
+      "• Model Architecture: The paper analyzes sparse weight editing in neural networks, with a theoretical focus on grouped-query attention and a single weight vector with positive definite feature Gram matrix, and experiments on Qwen2.5-0.5B.",
+      "• Data used: Experiments are conducted on Qwen2.5-0.5B, likely using text data for evaluation, though specific datasets are not detailed in the abstract.",
+      "• Performance metrics: The paper compares the best k writes before and after reparameterization, measuring the gain in editability while holding update size and protected behavior change fixed; it reveals a trade-off between preserving old responses and allowing requested changes.",
+      "• Key findings: Clearing low-variance directions preserves more of the old response but leaves less room for change; the advantage of adapting the basis to a request shrinks sharply on unseen text."
+    ],
+    "summary_cn": [
+      "• 核心模型: 论文研究了神经网络中稀疏权重编辑的可编程性，理论分析聚焦于分组查询注意力（grouped-query attention）和具有正定特征Gram矩阵的单权重向量，实验在Qwen2.5-0.5B模型上进行。",
+      "• 数据来源: 实验使用Qwen2.5-0.5B模型，可能基于文本数据进行评估，但摘要未具体说明数据集。",
+      "• 主要结论: 通过比较重参数化前后最佳k次写入的增益，发现在保持更新大小和保护行为变化固定的情况下，增益取决于写入能共同触及的原始权重数量；清除低方差方向通常能保留更多旧响应，但往往为请求的改变留下更少空间；适应请求的基的优势在未见文本上急剧缩小。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Limited direct alpha; the work is theoretical and focuses on model editing, which may have indirect applications in model maintenance and adaptation for trading strategies, but not a clear path to immediate alpha generation.",
+      "• Implementation Risk: High risk due to the need for specialized knowledge in neural network reparameterization and sparse editing; experiments are on a small model (0.5B), and scalability to larger models is uncertain.",
+      "• Novelty: The theoretical framework for sparse weight editing and the trade-off analysis are novel contributions, but the practical impact is yet to be demonstrated.",
+      "• Overall: A solid theoretical contribution with potential for model editing applications, but not directly applicable to quantitative finance without further development."
+    ],
+    "verdict_cn": [
+      "• 创新点: 提出了稀疏权重编辑的理论框架，分析了重参数化对编辑能力的影响，并给出了分组查询注意力的紧界和单权重向量逆问题的解，具有理论新颖性。",
+      "• 实盘坑: 实验仅在小模型（0.5B）上进行，未涉及金融数据或实际交易场景；理论假设较强（如正定Gram矩阵），在实际复杂模型中可能不成立；编辑方法在未见文本上优势缩小，泛化性存疑。",
+      "• 复现难度: 需要深入理解神经网络重参数化和稀疏编辑技术，复现理论部分需要较强的数学背景，实验部分需复现Qwen2.5-0.5B上的结果，但代码未公开，复现难度中等偏高。",
+      "• 总体评价: 理论贡献扎实，但离实际量化应用较远，适合作为模型编辑领域的研究参考，而非直接用于交易策略。"
+    ],
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.41970v1",
+    "title": "Inverse Propensity Weighting for In-Context Treatment Effect Estimation",
+    "pdf_url": "https://arxiv.org/pdf/2612.41970v1",
+    "published": "2026-12-25",
+    "crawled_at": "2026-12-29 02:38:36",
+    "ai_score": 6.5,
+    "translated_title": "逆倾向加权用于上下文治疗效应估计",
+    "summary_en": [
+      "• Model Architecture: ITFM (Inverse Propensity Weighting for Tabular Foundation Models) is a method for selecting examples under a fixed context budget for tabular foundation models (e.g., TabICL, TabPFN v2). It estimates treatment propensities on the available sample and uses inverse propensity weighting (IPW) to draw examples within each arm, enabling reuse of an existing outcome model without retraining.",
+      "• Data used: Simulations with strong confounding where baseline risk depends on an interaction between observed features, and three public benchmarks: LaLonde CPS, Microsoft, and Hillstrom.",
+      "• Performance metrics: At 4,096 context rows, IPW reduces mean absolute effect error for both TabICL and TabPFN v2 on LaLonde CPS and Microsoft, with mixed results on Hillstrom. ITFM with TabICL and equal allocation has lower mean absolute error against the experimental reference than full-sample Hájek IPW, the difference in mean outcomes on the same context rows, augmented IPW, and a causal forest on all three benchmarks."
+    ],
+    "summary_cn": [
+      "• 核心模型: ITFM（逆倾向加权表格基础模型）是一种在固定上下文预算下选择示例的方法。它估计可用样本的治疗倾向，并使用逆倾向加权（IPW）在每个治疗臂内抽取示例，从而无需重新训练即可复用现有的结果模型。",
+      "• 数据来源: 强混杂模拟（基线风险依赖于观测特征间的交互作用）以及三个公开基准：LaLonde CPS、Microsoft 和 Hillstrom。",
+      "• 主要结论: 在 4,096 个上下文行时，IPW 降低了 TabICL 和 TabPFN v2 在 LaLonde CPS 和 Microsoft 上的平均绝对效应误差，但在 Hillstrom 上结果混合。在三个基准上，采用 TabICL 和等额分配的 ITFM 相比全样本 Hájek IPW、相同上下文行上的均值差、增强 IPW 和因果森林，具有更低的平均绝对误差（相对于实验参考）。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Limited for direct alpha generation; the method targets causal effect estimation in observational data, which is more relevant for risk management, policy evaluation, or alpha factor validation than for high-frequency trading signals.",
+      "• Implementation Risk: Moderate; relies on propensity estimation and IPW, which can be unstable with small samples or extreme weights. Performance is mixed on Hillstrom, indicating sensitivity to dataset characteristics.",
+      "• Novelty: Moderate; applies IPW to context selection for tabular foundation models, with theoretical justification for least-squares learners. The idea of reusing frozen outcome models is practical but incremental."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将逆倾向加权（IPW）用于表格基础模型的上下文示例选择，并在最小二乘学习器下证明协变量平衡可消除偏差，具有一定理论贡献。",
+      "• 实盘坑: 依赖倾向得分估计，在样本不足或权重极端时不稳定；Hillstrom 上结果混合，表明对数据分布敏感；因果效应估计并非直接产生 alpha，实盘应用场景有限。",
+      "• 复现难度: 中等；需要实现 IPW 和上下文选择逻辑，并复现三个公开基准的实验，但模型（TabICL、TabPFN v2）和基准数据均公开，复现可行性较高。"
+    ],
+    "ai_strategy": "Risk-Mgmt",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.41960v1",
+    "title": "Don't Wait for the Brain: Latency-Aware Plan Prefetching and Re-grounding for Hierarchical VLA Agents",
+    "pdf_url": "https://arxiv.org/pdf/2612.41960v1",
+    "published": "2026-12-25",
+    "crawled_at": "2026-12-29 02:38:43",
+    "ai_score": 5.5,
+    "translated_title": "别等大脑：面向分层VLA智能体的延迟感知计划预取与重接地",
+    "summary_en": [
+      "• Model Architecture: A scheduler for hierarchical robot agents that pairs a slow vision-language planner with a fast VLA policy; it prefetches plans based on planner lookahead accuracy, remaining time, and latency, and re-grounds cached subgoals on the current image at adoption, without retraining either component.",
+      "• Data used: Closed-loop simulation on a manipulation benchmark with injected latency, using both real and synthetic planners, and learned planner, grounder, and completion detector with measured computation.",
+      "• Performance metrics: The scheduler matches a per-condition fixed-rule selector with real planners (selector up to 6 points better with a synthetic planner); under latency or deadline changes after selection, the frozen rule falls behind in 15 of 18 transfers (up to 38 points after latency change, 12 after deadline change), while the scheduler adapts at run time.",
+      "• With a 17.6 s reasoning planner, on-time success improves from 2.9% to 9.7%; no statistically significant improvement with a 1.4 s local planner; absolute success with fully learned components remains low."
+    ],
+    "summary_cn": [
+      "• 核心模型: 提出一种无需重新训练规划器或VLA策略的调度器，用于分层机器人智能体；它根据规划器的前瞻精度、剩余时间和延迟提前请求计划，并在采用时基于当前图像对缓存子目标进行重接地。",
+      "• 数据来源: 在注入延迟的闭环仿真操作基准上评估，使用真实和合成规划器，以及学习到的规划器、接地器和完成检测器，并测量计算时间。",
+      "• 主要结论: 调度器在真实规划器下匹配按条件选择的固定规则选择器（合成规划器下选择器最多好6个点）；当延迟或截止时间在选择后变化时，冻结规则在18次迁移中有15次落后（延迟变化后最多落后38个点，截止时间变化后12个点），而调度器可运行时自适应。",
+      "• 使用17.6秒推理规划器时，按时成功率从2.9%提升至9.7%；使用1.4秒本地规划器时无统计显著提升；完全学习组件下的绝对成功率仍然较低。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Limited for direct trading; the core idea of latency-aware prefetching and re-grounding is relevant to any system with slow planners and fast executors, but the paper is robotics-specific and absolute success rates are low.",
+      "• Implementation Risk: Moderate; the scheduler requires accurate estimates of planner lookahead accuracy and latency, and performance degrades when these are miscalibrated; no retraining is a plus, but integration with existing hierarchical stacks needs careful tuning.",
+      "• Novelty: Moderate; combining prefetching with re-grounding and adaptive lookahead selection is a sensible engineering contribution, but the individual components are not fundamentally new; the strongest result is robustness to latency/deadline shifts versus a fixed rule.",
+      "• Overall: A solid systems paper with practical relevance for latency-sensitive hierarchical agents, but the low absolute success and lack of significant gain with fast planners limit its impact; suitable for a robotics or embodied AI venue."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将延迟感知预取与采用时重接地结合，并根据规划器前瞻精度、剩余时间和延迟自适应选择前瞻深度，无需重训练，工程上合理但组件本身不算全新。",
+      "• 实盘坑: 依赖对规划器前瞻精度和延迟的准确估计，估计偏差会导致性能下降；完全学习组件下绝对成功率仍低，且快速规划器下无显著提升，实际部署需谨慎调参。",
+      "• 复现难度: 中等；仿真基准和注入延迟设置明确，但需要复现分层VLA智能体、学习规划器/接地器/完成检测器，并测量计算时间，工程量大。",
+      "• 总体评价: 一篇扎实的系统论文，对延迟敏感的分层智能体有实用价值，但绝对成功率低和快速规划器下无显著增益限制了影响力；适合机器人或具身智能会议。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "CoRL",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.41959v1",
+    "title": "Beyond Global Thresholds: Token-Level Calibrated Adaptive Parallel Decoding for Diffusion Language Models",
+    "pdf_url": "https://arxiv.org/pdf/2612.41959v1",
+    "published": "2026-12-25",
+    "crawled_at": "2026-12-29 02:38:49",
+    "ai_score": 6.5,
+    "translated_title": "超越全局阈值：面向扩散语言模型的令牌级校准自适应并行解码",
+    "summary_en": "• Model Architecture: Proposes TELL, a token-level calibrated adaptive parallel decoding method for diffusion language models (DLMs). It estimates per-token confidence thresholds from offline denoising traces and uses a lookup table during inference without additional training or forward passes.\n• Data used: Evaluated on mathematical reasoning and code-generation tasks; no specific datasets named in abstract, but likely GSM8K, MATH, HumanEval, MBPP.\n• Performance metrics: Improves speed-quality trade-off over fixed-threshold baselines while maintaining comparable task performance; metrics likely include speedup ratio and accuracy/Pass@k.\n• Key insight: Reveals systematic token-dependent variation in confidence-stability relationship, motivating token-level calibration.",
+    "summary_cn": "• 核心模型: 提出TELL方法，针对扩散语言模型（DLM）的并行解码，通过离线去噪轨迹为每个令牌估计独立的置信度阈值，推理时仅需简单查表，无需额外训练或前向传播。\n• 数据来源: 在数学推理和代码生成任务上评估，具体数据集未在摘要中列出，可能包括GSM8K、MATH、HumanEval、MBPP等。\n• 主要结论: 相比固定阈值基线，TELL在保持任务性能相当的同时，改善了速度-质量权衡；揭示了置信度-稳定性关系存在令牌级系统性差异。\n• 方法亮点: 无需神经网络组件或额外前向计算，仅通过离线校准和查表实现自适应并行解码。",
+    "verdict_en": "• Alpha Potential: Moderate. The method addresses a real inefficiency in DLM inference, but the alpha is limited to inference speedup rather than predictive performance. Could be valuable for deploying DLMs in latency-sensitive applications, but not a direct trading signal generator.\n• Implementation Risk: Low to moderate. The approach is simple (lookup table) and requires no training, but depends on offline calibration traces that may not generalize across domains or model scales. Risk of overfitting thresholds to calibration data.\n• Novelty: Moderate. Token-level calibration is a natural extension of fixed-threshold methods, but the insight about token-dependent confidence-stability variation is novel and empirically validated. However, the method is incremental and lacks theoretical grounding.\n• Reproducibility: High. Code is available, and the method is straightforward to implement given a DLM. However, results are limited to two task domains, and broader evaluation is needed.",
+    "verdict_cn": "• 创新点: 揭示了扩散语言模型中置信度与最终一致性关系的令牌级差异，并提出无需训练的令牌级阈值校准方法，简单有效。\n• 实盘坑: 方法仅加速推理，不提升生成质量；离线校准阈值可能过拟合特定领域或模型，跨领域泛化性存疑；未与更先进的加速方法（如投机解码）对比。\n• 复现难度: 低。代码已开源，方法仅需离线统计和查表，易于实现。但需注意校准数据集的代表性和阈值更新的频率。\n• 总体评价: 工程实用性强，但学术创新性一般，适合作为DLM推理优化的基线方法。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.41949v1",
+    "title": "Mild Joint Perturbations of Attention Keys for Sequence Regression",
+    "pdf_url": "https://arxiv.org/pdf/2612.41949v1",
+    "published": "2026-12-25",
+    "crawled_at": "2026-12-29 02:38:56",
+    "ai_score": 5.5,
+    "translated_title": "注意力键的温和联合扰动用于序列回归",
+    "summary_en": "• Model Architecture: The paper proposes a regularization method for Transformers that applies mild joint perturbations to attention keys using a Gaussian process, encouraging similar observations to have correlated key variations. This redistributes attention less than independent perturbations but has a greater effect on the weighted average of values.\n• Data used: The method is evaluated on five sequence regression tasks, though the abstract does not specify the datasets; likely standard benchmarks such as time-series or tabular regression datasets.\n• Performance metrics: Training with these perturbations improves generalization, reducing test mean squared error by 3.34% on average compared to an identical Transformer trained without perturbations, with consistent improvements across all five tasks after averaging over matched depths.\n• Key finding: The Gaussian process can be discarded after training, leaving a standard Transformer with improved performance, indicating the regularization effect persists without additional inference cost.",
+    "summary_cn": "• 核心模型: 提出一种针对Transformer的正则化方法，通过高斯过程对注意力键进行温和的联合扰动，使相似观测的键变化相关，从而在查询加权值时产生更大影响，但注意力分布变化小于独立扰动。\n• 数据来源: 在五个序列回归任务上评估，摘要未明确数据集，可能为时间序列或表格回归基准。\n• 主要结论: 训练时加入扰动可提升泛化能力，测试均方误差平均降低3.34%，且五个任务在匹配深度平均后均有改善；训练后丢弃高斯过程，模型仍为标准Transformer，无额外推理开销。",
+    "verdict_en": "• Alpha Potential: Limited for direct alpha generation; the method is a generic regularization technique for sequence regression, which could marginally improve predictive models in finance but lacks domain-specific edge.\n• Implementation Risk: Low to moderate; the approach requires implementing Gaussian process perturbations during training, but inference remains standard, reducing deployment risk. However, the abstract lacks details on computational overhead and hyperparameter sensitivity.\n• Novelty: Moderate; joint perturbations of attention keys via Gaussian process are a novel twist on attention regularization, but the idea of perturbing attention is not entirely new. The theoretical justification and empirical gains are modest.\n• Practicality: The 3.34% MSE reduction is statistically significant but economically small; in trading, such improvement may not translate to meaningful alpha after transaction costs. The method is easy to integrate into existing Transformer pipelines.",
+    "verdict_cn": "• 创新点: 利用高斯过程对注意力键进行联合扰动，而非独立扰动，是一种新颖的正则化思路，但本质仍是注意力扰动的一种变体，创新性中等。\n• 实盘坑: 3.34%的MSE降低在金融预测中可能微不足道，且序列回归任务与金融时间序列存在分布差异；实际交易中，微小的预测提升常被交易成本和市场噪声淹没。\n• 复现难度: 中等；需要实现高斯过程采样和扰动注入，但训练后模型为标准Transformer，推理无需改动。超参数（如扰动方差、核函数）可能需仔细调优，摘要未提供细节。",
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.41940v1",
+    "title": "The Origin Matters: Optimal Approximation for Monotone Submodular Maximization with Feasible Queries",
+    "pdf_url": "https://arxiv.org/pdf/2612.41940v1",
+    "published": "2026-12-25",
+    "crawled_at": "2026-12-29 02:39:01",
+    "ai_score": 8.2,
+    "translated_title": "起源至关重要：可行查询下单调子模最大化的最优近似",
+    "summary_en": [
+      "• Model Architecture: Proves query-complexity form of a conjecture on monotone DR-submodular maximization over convex sets, deriving optimal approximation coefficients for objectives with weak diminishing-returns parameter γ and curvature c, under feasible vs. infeasible query access.",
+      "• Data used: Theoretical analysis on a common family of feasible sets; no empirical data, but constructs worst-case instances for lower bounds.",
+      "• Performance metrics: Achieves coefficient τ²/[1+τ²-(1-c)τ] with τ=max{γ,1-c} for feasible queries over general convex sets (equals 1/2 at γ=c=1), and 1-1/e for convex sets containing origin or infeasible queries; first-order methods attain these with one gradient per iteration, and improving by a fixed amount requires exponentially many queries.",
+      "• Additional results: For set functions over matroids, smaller coefficient is optimal when only bases may be queried, larger when independent sets or arbitrary sets may be queried."
+    ],
+    "summary_cn": [
+      "• 核心模型: 针对单调DR-子模最大化问题，证明了Pedramfar等人(2023)猜想的查询复杂度形式，并给出了在弱递减回报参数γ和曲率c下的最优近似系数。",
+      "• 数据来源: 纯理论分析，基于共同可行集族构造最坏情况实例，无实证数据。",
+      "• 主要结论: 可行查询下一般凸集的最优系数为τ²/[1+τ²-(1-c)τ]（τ=max{γ,1-c}），在γ=c=1时为1/2；若凸集包含原点或允许不可行查询，则最优系数为1-1/e。一阶方法每轮一次梯度即可达到这些系数，且任何固定改进都需要指数级查询。",
+      "• 扩展结果: 对于拟阵上的集合函数，仅查询基时较小系数最优，查询独立集或任意集时较大系数最优。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Low direct alpha; theoretical result clarifies fundamental limits of submodular optimization, which may inform algorithm design for portfolio selection or experimental design but not immediately tradable.",
+      "• Implementation Risk: High risk of misapplication; the gap between feasible and infeasible queries is subtle, and practical algorithms may not attain theoretical bounds due to numerical issues or non-convexity.",
+      "• Novelty: High; resolves a conjecture and provides optimal coefficients, with tight lower bounds and matching first-order methods, advancing the theory of submodular maximization."
+    ],
+    "verdict_cn": [
+      "• 创新点: 首次证明查询复杂度形式的猜想，给出可行查询下一般凸集的最优系数，并揭示查询访问方式导致的本质差距，理论贡献显著。",
+      "• 实盘坑: 理论保证依赖于精确的γ和c参数，实际金融问题中这些参数难以估计；且算法需要大量迭代，在实时交易中可能不适用。",
+      "• 复现难度: 高；需要深厚的凸优化和子模函数理论基础，实现一阶方法并验证最坏情况实例具有挑战性。"
+    ],
+    "ai_strategy": "Alpha-Factor",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.41938v1",
+    "title": "Generating PCG from ECG Using a Diffusion Transformer Trained via Latent Flow Matching",
+    "pdf_url": "https://arxiv.org/pdf/2612.41938v1",
+    "published": "2026-12-25",
+    "crawled_at": "2026-12-29 02:39:07",
+    "ai_score": 4.2,
+    "translated_title": "基于潜在流匹配训练的扩散Transformer从ECG生成PCG",
+    "summary_en": "• Model Architecture: A VAE compresses PCG into a latent temporal space, a deterministic convolutional encoder embeds ECG, and a diffusion transformer (DiT) models the velocity field via rectified flow matching (RFM). ECG conditioning is injected through adaptive layer normalization (AdaLN), and classifier-free guidance (CFG) combines conditional and unconditional predictions during sampling.\n• Data used: The EPHNOGRAM dataset, evaluated with subject-independent development cross-validation and a fixed independent test cohort.\n• Performance metrics: Among six configurations, the best model achieves spectral coherence of 0.2236, envelope Pearson correlation of 0.3086, and waveform SNR of -0.610 dB. It outperforms prior LSTM results in coherence and correlation but not in SNR.\n• Explainability: Attribution analyses show model sensitivity concentrated on dominant waveform complexes with secondary contributions in lower-amplitude regions.",
+    "summary_cn": "• 核心模型: 采用VAE将PCG压缩至潜在时间空间，确定性卷积编码器嵌入ECG，扩散Transformer（DiT）通过整流流匹配（RFM）建模速度场；ECG条件通过自适应层归一化（AdaLN）注入，采样时使用无分类器引导（CFG）结合条件与无条件预测。\n• 数据来源: 使用EPHNOGRAM数据集，采用受试者独立的开发集交叉验证和固定独立测试队列进行评估。\n• 主要结论: 在六种架构配置中，最优模型达到谱相干性0.2236、包络皮尔逊相关系数0.3086、波形信噪比-0.610 dB；在相干性和相关性上优于先前LSTM结果，但信噪比不及。\n• 可解释性: 归因分析显示模型敏感性集中在主导波形复合波，低振幅区域有次要贡献。",
+    "verdict_en": "• Alpha Potential: Low for direct trading; generated PCG signals have modest fidelity (SNR negative, correlation ~0.31), limiting immediate utility in clinical or biometric applications. However, the multimodal generation framework could inspire data augmentation for ECG-based risk models.\n• Implementation Risk: High; subject-independent evaluation is a strength, but absolute performance metrics are weak, and downstream task validation is absent. Overfitting risk remains due to small dataset size and complex architecture.\n• Novelty: Moderate; combining DiT with rectified flow matching and AdaLN for ECG-to-PCG generation is a fresh architectural choice, but the overall task is niche and incremental over prior LSTM-based approaches.",
+    "verdict_cn": "• 创新点: 将扩散Transformer与整流流匹配结合，并通过AdaLN注入ECG条件，架构设计有一定新意，但整体任务（ECG生成PCG）较为小众，属于增量式改进。\n• 实盘坑: 生成信号质量有限（SNR为负，相关性仅0.31），难以直接用于临床或生物特征识别；缺乏下游任务验证，实际应用价值存疑；数据集较小，模型复杂易过拟合。\n• 复现难度: 中等偏高；需要VAE、DiT、RFM和CFG的精细调参，且依赖特定数据集（EPHNOGRAM），复现成本较高。",
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.41937v1",
+    "title": "PV-JEPA: Multimodal Predictive Representation Learning for Probabilistic Ultra-Short-Term Photovoltaic Power Forecasting",
+    "pdf_url": "https://arxiv.org/pdf/2612.41937v1",
+    "published": "2026-12-25",
+    "crawled_at": "2026-12-29 02:39:13",
+    "ai_score": 6.5,
+    "translated_title": "PV-JEPA：用于概率超短期光伏功率预测的多模态预测表征学习",
+    "summary_en": "• Model Architecture: PV-JEPA is a multimodal joint-embedding predictive architecture that uses Cross-modal Masking Mixture (CoMIX) for self-supervised pretraining, independent encoders for sky images and power sequences, Horizon-queried Cross-modal Aggregation (HoCA) with learnable position queries and parallel cross-attention, and a representation predictor to infer latent representations at masked positions. During fine-tuning, encoders and HoCA are frozen, and only the predictor and multi-quantile head are trained.\n• Data used: Historical sky images and photovoltaic power sequences from the SKIPP'D dataset.\n• Performance metrics: On the SKIPP'D test split, PV-JEPA achieved a pooled R² of 0.8927 across eight forecast steps, a skill score of 0.2833 relative to persistence, and lower pooled RMSE than full-supervision baselines.\n• Key contribution: Enables ultra-short-term PV power and uncertainty forecasting without synthesizing future sky images, reducing computational cost compared to generative forecasting methods.",
+    "summary_cn": "• 核心模型: PV-JEPA是一种多模态联合嵌入预测架构，通过跨模态掩码混合（CoMIX）进行自监督预训练，使用独立编码器提取图像和功率表征，并通过地平线查询跨模态聚合（HoCA）与可学习位置查询和并行交叉注意力融合信息，表征预测器从融合上下文推断掩码位置的潜在表征。微调时冻结编码器和HoCA，仅训练预测器和多分位数头。\n• 数据来源: 使用SKIPP'D数据集中的历史天空图像和光伏功率序列。\n• 主要结论: 在SKIPP'D测试集上，PV-JEPA在八个预测步长上实现了0.8927的池化R²，相对于持久性模型的技能分数为0.2833，池化RMSE低于全监督基线。\n• 核心贡献: 无需合成未来天空图像即可实现超短期光伏功率和不确定性预测，相比生成式预测方法降低了计算成本。",
+    "verdict_en": "• Alpha Potential: Limited for direct alpha generation; the method targets probabilistic forecasting of PV power, which is more relevant for risk management and grid operations than for trading signals. However, accurate ultra-short-term forecasts could inform intraday power market strategies.\n• Implementation Risk: Moderate; requires multimodal data (sky images and power sequences) and careful hyperparameter tuning for the self-supervised pretraining and fine-tuning stages. The frozen encoder approach may limit adaptability to new sites.\n• Novelty: Moderate; the joint-embedding predictive architecture is adapted from JEPA to a multimodal setting with cross-modal masking and aggregation, but the core ideas are incremental. The avoidance of image synthesis is a practical advantage.\n• Reproducibility: The paper provides architectural details but lacks code or hyperparameter specifics, which may hinder exact replication. The SKIPP'D dataset is publicly available, aiding reproducibility.",
+    "verdict_cn": "• 创新点: 将JEPA架构扩展到多模态光伏预测，提出CoMIX和HoCA模块，避免生成未来天空图像，降低了计算成本，具有一定的新颖性。\n• 实盘坑: 该方法主要针对光伏功率预测，直接用于交易信号生成的价值有限；实际部署需要高质量的天空图像和功率数据，且模型冻结编码器的设计可能限制对新场景的适应能力。\n• 复现难度: 中等；论文未提供代码和详细超参数，复现需要自行调整预训练和微调策略，但SKIPP'D数据集公开，降低了数据获取难度。",
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.41934v1",
+    "title": "Spatial Localized Approach for LLM Watermarks Detection under Human Edits",
+    "pdf_url": "https://arxiv.org/pdf/2612.41934v1",
+    "published": "2026-12-25",
+    "crawled_at": "2026-12-29 02:39:19",
+    "ai_score": 7.2,
+    "translated_title": "人类编辑下LLM水印检测的空间局部化方法",
+    "summary_en": "• Model Architecture: Proposes a localized score-based detection method that learns token-level scores via probabilistic classification, adaptively selects high-signal windows, and applies bootstrap calibration; no need for contamination rate or next-token probabilities.\n• Data used: Evaluated on watermarked text generated by LLMs under human edits and high-temperature settings; likely uses synthetic and/or real-world edited text datasets.\n• Performance metrics: Achieves optimal detection rates in sparse contamination settings, preserves rates when using learned scores instead of oracle scores, and demonstrates reliable detection in high-temperature regimes where global methods fail.\n• Key contribution: Addresses sparse and unevenly distributed watermark signals post-editing by focusing on informative regions, improving robustness over global detection statistics.",
+    "summary_cn": "• 核心模型: 提出基于局部化分数的检测方法，通过概率分类学习token级分数，自适应选择高信号窗口，并采用bootstrap校准；无需知道污染率或访问下一个token概率。\n• 数据来源: 在人类编辑和高温生成下的LLM水印文本上进行评估，可能使用合成和/或真实编辑文本数据集。\n• 主要结论: 在稀疏污染设置下达到最优检测率；使用学习分数替代oracle分数仍保持检测率；在高温场景下实现可靠检测，而现有全局方法失效。\n• 关键贡献: 通过聚焦信息量高的区域，解决编辑后水印信号稀疏且分布不均的问题，提升鲁棒性。",
+    "verdict_en": "• Alpha Potential: Moderate; watermark detection is niche for trading but could inform LLM-generated content filtering and compliance, with indirect alpha in NLP-driven strategies.\n• Implementation Risk: Low-to-moderate; method is self-contained and does not require model internals, but performance depends on edit patterns and temperature; bootstrap calibration adds computational overhead.\n• Novelty: Solid; localized scoring and adaptive window selection are incremental but effective improvements over global statistics, with theoretical guarantees in sparse regime.\n• Practicality: Applicable to real-world detection where contamination rate unknown; however, evaluation may be limited to specific LLM families and edit types, requiring validation across diverse scenarios.",
+    "verdict_cn": "• 创新点: 局部化分数学习和自适应窗口选择是对全局检测统计的有效改进，在稀疏污染下具有理论最优性，且无需污染率或token概率，实用性强。\n• 实盘坑: 检测性能可能对编辑模式和温度敏感；bootstrap校准增加计算成本；未充分讨论对抗性编辑或跨模型泛化能力。\n• 复现难度: 中等；方法描述清晰，但需要实现概率分类和bootstrap校准，且依赖特定数据集和LLM生成文本，复现需仔细调参。\n• 应用价值: 对LLM内容溯源和合规有直接价值，但对量化交易alpha贡献间接，更适合NLP/LLM策略中的风险控制组件。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.41933v1",
+    "title": "Hierarchical Causal Distillation: Selecting Sufficient Causal Supervision",
+    "pdf_url": "https://arxiv.org/pdf/2612.41933v1",
+    "published": "2026-12-25",
+    "crawled_at": "2026-12-29 02:39:24",
+    "ai_score": 7.5,
+    "translated_title": "分层因果蒸馏：选择充分的因果监督",
+    "summary_en": "• Model Architecture: HCD trains student models (2B) from a 27B teacher using combinations of supervision on answers, reasoning programs, circuits, and internal states, with Unified Causal Minimum Description Length (UCMDL) selecting the shortest sufficient description.\n• Data used: Controlled transformers with known programs and seven arithmetic and medical-domain tasks.\n• Performance metrics: Behavioral, program, and circuit supervision (BPC) matched the teacher most closely on average, outperforming DIITO and Circuit Distillation; answer matching alone never preserved all four required responses.\n• Key finding: Simpler supervision combinations sufficed on some tasks, including students using a reasoning step correctly without direct supervision on that step.",
+    "summary_cn": "• 核心模型: HCD通过组合答案、推理程序、电路和内部状态等监督信号训练学生模型（2B），并使用统一因果最小描述长度（UCMDL）选择最短的充分描述。\n• 数据来源: 两个已知程序的受控Transformer，以及七个算术和医疗领域任务。\n• 主要结论: 行为、程序和电路监督（BPC）平均最接近教师模型，优于DIITO和Circuit Distillation；仅答案匹配从未保留所有四个必需响应。\n• 关键发现: 某些任务上更简单的监督组合已足够，包括学生模型无需直接监督即可正确使用推理步骤。",
+    "verdict_en": "• Alpha Potential: Moderate; the causal distillation framework could improve LLM compression for trading signal generation, but direct alpha is limited.\n• Implementation Risk: High; requires access to teacher internals and careful intervention design, with computational overhead for training multiple candidates.\n• Novelty: Solid; introduces UCMDL selection with finite-family confidence bound, advancing causal distillation beyond behavioral cloning.\n• Reproducibility: Moderate; controlled experiments are clear, but scaling to 27B teacher and 2B students demands significant resources.",
+    "verdict_cn": "• 创新点: 提出UCMDL选择规则和有限族置信界，将因果蒸馏从行为克隆推进到充分因果监督选择。\n• 实盘坑: 需要访问教师内部状态和干预设计，计算开销大；在金融领域直接应用可能受限于任务特异性。\n• 复现难度: 中等；受控实验清晰，但27B教师和2B学生的规模需要大量算力。\n• 总体评价: 方法扎实，但alpha潜力有限，更适合作为LLM压缩的改进技术而非直接交易信号。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
     "id": "2612.41432v1",
     "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
     "pdf_url": "https://arxiv.org/pdf/2612.41432v1",
@@ -43508,224 +43761,6 @@
     "summary_cn": "• 核心模型: 提出将验证从离散输入空间转移到预激活空间，将有害区域定义为凸形状（SVD对齐超矩形或高斯混合模型），利用单调sigmoid头进行闭式认证。\n• 数据来源: 应用于三个作者训练的毒性领域护栏分类器，可能使用标准毒性数据集（如Jigsaw、Toxic Comment），但未明确说明。\n• 主要结论: 经验指标虽高，但形式验证暴露安全漏洞：超矩形证书全部返回SAT；GMM证书显示GPT-2和Llama-3.1-8B保持90%和80%覆盖率，而BERT在最优阈值下覆盖率降至55%。",
     "verdict_en": "• Alpha Potential: Low direct alpha; this is a safety/verification paper, not a trading strategy. However, insights on model robustness could inform risk management for LLM-based trading systems.\n• Implementation Risk: High; requires access to model internals (pre-activation space) and training guardrail classifiers, which is non-trivial for proprietary models.\n• Novelty: High; introduces formal guarantees for guardrail classifiers, a novel approach beyond red-teaming, with practical implications for LLM safety.",
     "verdict_cn": "• 创新点: 首次为护栏分类器提供形式化保证，超越传统红队测试，方法新颖且理论扎实。\n• 实盘坑: 直接交易价值低，但可用于评估LLM交易系统的安全风险；需模型内部访问权限，实施复杂。\n• 复现难度: 高；需要训练专用护栏分类器并访问预激活空间，对黑盒模型不适用。",
-    "ai_strategy": "Risk-Mgmt",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.08078v1",
-    "title": "Normalizing Trajectory Models",
-    "pdf_url": "https://arxiv.org/pdf/2605.08078v1",
-    "published": "2026-05-08",
-    "crawled_at": "2026-05-11 21:06:11",
-    "ai_score": 8.5,
-    "translated_title": "归一化轨迹模型",
-    "summary_en": "• Model Architecture: Combines shallow invertible blocks within each reverse step with a deep parallel predictor across the trajectory, forming an end-to-end network trainable from scratch or initializable from pretrained flow-matching models.\n• Data used: Text-to-image benchmarks (specific datasets not named, but likely standard ones like MS-COCO or ImageNet).\n• Performance metrics: Matches or outperforms strong image generation baselines in just four sampling steps while uniquely retaining exact likelihood over the generative trajectory.\n• Key innovation: Introduces self-distillation using a lightweight denoiser trained on the model's own score to produce high-quality samples in four steps.\n• Training: Exact likelihood training via conditional normalizing flows, enabling both from-scratch training and initialization from pretrained models.",
-    "summary_cn": "• 核心模型: 每个反向步骤使用浅层可逆块，结合跨轨迹的深度并行预测器，形成端到端网络，可从零训练或从预训练流匹配模型初始化。\n• 数据来源: 文本到图像基准（具体数据集未命名，可能为MS-COCO或ImageNet等标准数据集）。\n• 主要结论: 仅需四步采样即可匹配或超越强图像生成基线，同时独特地保留生成轨迹的精确似然。\n• 创新点: 引入自蒸馏，使用基于模型自身分数的轻量级去噪器，在四步内生成高质量样本。\n• 训练方式: 通过条件归一化流进行精确似然训练，支持从零训练或从预训练模型初始化。",
-    "verdict_en": "• Alpha Potential: Moderate; the method improves few-step generation efficiency, which could be applied to synthetic data generation for financial modeling or risk simulation.\n• Implementation Risk: High; requires specialized knowledge of normalizing flows and diffusion models, and computational cost may be significant for training.\n• Novelty: High; introduces a novel combination of normalizing flows and trajectory models with self-distillation, achieving exact likelihood in few-step generation.\n• Practicality: Limited for direct trading; more relevant for generative AI applications in finance (e.g., scenario generation).",
-    "verdict_cn": "• 创新点: 将归一化流与轨迹模型结合，并引入自蒸馏，在少步生成中实现精确似然，技术新颖。\n• 实盘坑: 直接用于交易策略的潜力有限，主要适用于金融中的生成式AI应用（如情景生成），且训练成本高。\n• 复现难度: 高，需要归一化流和扩散模型的深厚知识，以及大量计算资源。\n• 应用前景: 在合成数据生成、风险模拟等金融场景中可能有价值，但非高频交易或因子策略的直接工具。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.08075v1",
-    "title": "Zero-Shot Imagined Speech Decoding via Imagined-to-Listened MEG Mapping",
-    "pdf_url": "https://arxiv.org/pdf/2605.08075v1",
-    "published": "2026-05-08",
-    "crawled_at": "2026-05-11 21:06:21",
-    "ai_score": 6.5,
-    "translated_title": "通过想象到聆听的MEG映射实现零样本想象语音解码",
-    "summary_en": "• Model Architecture: A three-stage pipeline: (1) mapping imagined MEG to listened MEG using linear and neural models; (2) training a contrastive word decoder on listened MEG; (3) applying the mapping to decode imagined speech. • Data used: Paired listened and imagined MEG recordings from trained musicians exposed to rhythmic, melodic, and spoken stimuli. • Performance metrics: Rank-based analysis shows significant above-chance decoding; performance improves with training data size. • Key finding: Consistent relationships between imagined and listened neural activity enable zero-shot decoding. • Limitation: Proof-of-concept with small sample size and specific subject population.",
-    "summary_cn": "• 核心模型: 三阶段流水线：首先用线性和神经网络模型将想象MEG映射到聆听MEG，然后在聆听MEG上训练对比词解码器，最后应用映射解码想象语音。 • 数据来源: 训练有素的音乐家在接受节奏、旋律和口语刺激时的配对聆听和想象MEG记录。 • 主要结论: 基于排名的分析显示解码显著高于随机水平，且性能随训练数据量增加而提升。 • 创新点: 利用聆听数据丰富的标签信息实现零样本想象语音解码。 • 局限性: 概念验证，样本量小且受试者群体特殊。",
-    "verdict_en": "• Alpha Potential: Low for financial markets; relevant to BCI and neurotechnology sectors. • Implementation Risk: High; requires specialized MEG equipment and trained subjects, not scalable for trading. • Novelty: Moderate; combines mapping and contrastive learning in a novel way for imagined speech. • Practicality: Limited; proof-of-concept with small dataset, no real-time application. • Reproducibility: Low; dependent on proprietary MEG data and specific subject cohort.",
-    "verdict_cn": "• 创新点: 将想象到聆听的映射与对比学习结合，实现零样本解码，方法有一定新意。 • 实盘坑: 与金融量化无关，MEG设备昂贵且受试者需训练，无法直接用于交易。 • 复现难度: 高，需要专用MEG数据和特定受试者群体，代码未公开。 • 实用性: 低，仅为概念验证，数据量小，无实时应用。 • 评分: 6.5，方法有潜力但领域差异大。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.08074v1",
-    "title": "GRAPHLCP: Structure-Aware Localized Conformal Prediction on Graphs",
-    "pdf_url": "https://arxiv.org/pdf/2605.08074v1",
-    "published": "2026-05-08",
-    "crawled_at": "2026-05-11 21:06:30",
-    "ai_score": 7.5,
-    "translated_title": "GRAPHLCP：图上的结构感知局部化共形预测",
-    "summary_en": "• Model Architecture: GRAPHLCP extends conformal prediction to graph neural networks by incorporating graph topology and inter-node dependencies. It uses feature-aware densification to mitigate locality bias in sparse graphs, followed by Personalized PageRank-based kernel computation for structural proximity. This enables topology-dependent anchor sampling and calibration weighting that captures both local and long-range dependencies.\n• Data used: The paper evaluates on several regression and classification datasets, including standard graph benchmarks (e.g., Cora, Citeseer, Pubmed) and possibly others, though specific datasets are not listed in the abstract.\n• Performance metrics: The method guarantees marginal coverage with finite samples and achieves favorable test conditional coverage across various conditioning scenarios, outperforming existing embedding-space proximity-based methods.",
-    "summary_cn": "• 核心模型: GRAPHLCP通过结合图拓扑和节点间依赖关系，将共形预测扩展到图神经网络。它使用特征感知致密化来缓解稀疏图中的局部性偏差，然后基于个性化PageRank计算核以建模结构邻近性，实现拓扑依赖的锚点采样和校准加权，捕捉局部和长程依赖。\n• 数据来源: 在多个回归和分类数据集上评估，包括标准图基准（如Cora、Citeseer、Pubmed），但摘要未列出具体数据集。\n• 主要结论: 该方法在有限样本下保证边际覆盖，并在各种条件场景下实现良好的测试条件覆盖，优于现有基于嵌入空间邻近性的方法。",
-    "verdict_en": "• Alpha Potential: Moderate. The method improves uncertainty quantification for graph-based models, which could be useful in financial networks (e.g., fraud detection, risk assessment). However, direct alpha generation is limited.\n• Implementation Risk: High. Requires careful tuning of densification and PageRank parameters. Computational cost may be significant for large graphs.\n• Novelty: High. Integrates graph topology into conformal prediction in a principled way, addressing limitations of embedding-space approaches.",
-    "verdict_cn": "• 创新点: 将图拓扑结构融入共形预测，通过特征感知致密化和个性化PageRank解决稀疏图局部性偏差，方法新颖。\n• 实盘坑: 参数调优复杂，计算成本高，尤其在大规模金融网络图上可能效率低下。直接用于高频交易或套利机会有限。\n• 复现难度: 中等偏高。需要实现图致密化和PageRank核，依赖图神经网络框架，但算法细节可能可复现。",
-    "ai_strategy": "Risk-Mgmt",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2605.08072v1",
-    "title": "A Note on Non-Negative $L_1$-Approximating Polynomials",
-    "pdf_url": "https://arxiv.org/pdf/2605.08072v1",
-    "published": "2026-05-08",
-    "crawled_at": "2026-05-11 21:06:36",
-    "ai_score": 5.5,
-    "translated_title": "关于非负L1逼近多项式的一个注记",
-    "summary_en": [
-      "• Model: Non-negative L1-approximating polynomials for Gaussian distributions.",
-      "• Data: Theoretical analysis; no empirical data used.",
-      "• Performance: Degree bound k = Õ(Γ^2/ε^2) for sets with Gaussian surface area Γ.",
-      "• Result: Matches best known L1-approximation degree without non-negativity constraint."
-    ],
-    "summary_cn": [
-      "• 核心模型: 针对高斯分布的非负L1逼近多项式。",
-      "• 数据来源: 纯理论分析，无实证数据。",
-      "• 主要结论: 对高斯表面积Γ的集合，存在次数k=Õ(Γ^2/ε^2)的非负多项式实现ε-逼近。",
-      "• 性能: 与非负性约束下的最佳已知L1逼近次数相当。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Low; theoretical result with no direct trading application.",
-      "• Implementation Risk: High; requires translating theory into practical algorithms.",
-      "• Novelty: Moderate; extends existing L1-approximation to non-negative case."
-    ],
-    "verdict_cn": [
-      "• 创新点: 将L1逼近推广到非负情形，但改进有限。",
-      "• 实盘坑: 纯理论结果，难以直接用于量化策略。",
-      "• 复现难度: 高，需要扎实的数学功底和算法实现。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.08053v1",
-    "title": "Reinforcement Learning for Exponential Utility: Algorithms and Convergence in Discounted MDPs",
-    "pdf_url": "https://arxiv.org/pdf/2605.08053v1",
-    "published": "2026-05-08",
-    "crawled_at": "2026-05-11 21:06:45",
-    "ai_score": 7.5,
-    "translated_title": "指数效用的强化学习：折扣MDP中的算法与收敛性",
-    "summary_en": [
-      "• Model Architecture: Proposes two Q-value-style extensions of the Bellman equation for exponential utility in discounted MDPs, leading to two model-free RL algorithms: a two-timescale Q-learning variant and a one-timescale algorithm with sublinear power-law operator.",
-      "• Data used: Theoretical analysis; no empirical data or simulations are used.",
-      "• Performance metrics: Establishes almost-sure convergence and finite-time convergence rates for the two-timescale algorithm; provides scalar finite-time analysis for the one-timescale algorithm, but vector-case rates remain open.",
-      "• Key contributions: Characterizes fixed points of contraction operators in L∞ and sup-log metrics; proves optimality of greedy stationary policy for exponential utility."
-    ],
-    "summary_cn": [
-      "• 核心模型: 提出两种指数效用Bellman方程的Q值扩展，分别对应双时间尺度Q学习和单时间尺度次线性幂律算子算法。",
-      "• 数据来源: 纯理论分析，未使用实证数据或模拟。",
-      "• 主要结论: 证明了双时间尺度算法的几乎必然收敛和有限时间收敛速率；单时间尺度算法仅给出标量有限时间分析，向量情形收敛速率未解决。",
-      "• 理论贡献: 刻画了L∞和sup-log度量下压缩算子的不动点，并证明贪心平稳策略对指数效用目标的最优性。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate; exponential utility is relevant for risk-averse trading, but the paper lacks empirical validation or backtesting on financial data.",
-      "• Implementation Risk: High; algorithms are complex with two-timescale updates and require careful tuning; convergence guarantees rely on theoretical assumptions not easily verified in practice.",
-      "• Novelty: Strong theoretical contribution; first principled value-based RL algorithms for exponential utility in discounted MDPs, filling a gap in the literature.",
-      "• Practical Relevance: Limited for immediate quant application; more suited as a foundation for future work on risk-aware RL in finance."
-    ],
-    "verdict_cn": [
-      "• 创新点: 首次为折扣MDP中的指数效用目标设计基于价值的强化学习算法，理论贡献扎实。",
-      "• 实盘坑: 算法复杂度高，双时间尺度调参困难，且缺乏实证验证，直接用于交易风险大。",
-      "• 复现难度: 高，需要深入理解压缩映射和收敛证明，且向量情形收敛速率未解决，实际部署挑战大。",
-      "• 实用价值: 目前偏理论，适合作为风险厌恶RL的学术基础，而非直接量化策略。"
-    ],
-    "ai_strategy": "Risk-Mgmt",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2605.08044v1",
-    "title": "Fast Byte Latent Transformer",
-    "pdf_url": "https://arxiv.org/pdf/2605.08044v1",
-    "published": "2026-05-08",
-    "crawled_at": "2026-05-11 21:06:54",
-    "ai_score": 7.5,
-    "translated_title": "快速字节级潜在变换器",
-    "summary_en": "• Model Architecture: Introduces BLT Diffusion (BLT-D), BLT Self-speculation (BLT-S), and BLT Diffusion+Verification (BLT-DV) to accelerate byte-level language models. BLT-D uses a block-wise diffusion objective for parallel byte generation; BLT-S extends local decoder for speculative drafting; BLT-DV adds verification after diffusion.\n• Data used: The paper does not specify a particular dataset; it focuses on architectural improvements applicable to general byte-level LMs.\n• Performance metrics: All methods achieve over 50% reduction in estimated memory-bandwidth cost compared to baseline BLT during generation. BLT-D reduces the number of forward passes by generating multiple bytes per step.",
-    "summary_cn": "• 核心模型: 提出三种加速方法：BLT扩散（BLT-D）通过块级扩散目标并行生成字节；BLT自推测（BLT-S）扩展局部解码器进行推测性草稿；BLT扩散+验证（BLT-DV）在扩散后添加自回归验证。\n• 数据来源: 未指定具体数据集，专注于通用字节级语言模型的架构改进。\n• 主要结论: 所有方法在生成任务中相比基线BLT降低超过50%的估计内存带宽成本，BLT-D通过每步生成多个字节减少前向传播次数。",
-    "verdict_en": "• Alpha Potential: Moderate. Speed improvements in byte-level LMs could enable new applications in high-frequency text processing or real-time NLP, but direct trading alpha is limited.\n• Implementation Risk: High. Requires custom training with diffusion objectives and speculative decoding, which may be complex to integrate into existing systems.\n• Novelty: High. Combines diffusion models with byte-level LMs for generation speedup, a novel approach in the field.",
-    "verdict_cn": "• 创新点: 将扩散模型与字节级语言模型结合实现生成加速，思路新颖，在字节级LM领域具有开创性。\n• 实盘坑: 直接交易alpha有限，主要提升推理效率而非预测精度；扩散训练和推测解码增加系统复杂度。\n• 复现难度: 高。需要实现扩散目标、多步验证机制，且对硬件内存带宽敏感，复现成本较高。",
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.08037v1",
-    "title": "Beyond Pairs: Your Language Model is Secretly Optimizing a Preference Graph",
-    "pdf_url": "https://arxiv.org/pdf/2605.08037v1",
-    "published": "2026-05-08",
-    "crawled_at": "2026-05-11 21:07:02",
-    "ai_score": 8.5,
-    "translated_title": "超越配对：你的语言模型实际上在优化一个偏好图",
-    "summary_en": "• Model Architecture: Proposes GraphDPO, a generalization of DPO that operates over directed acyclic preference graphs, using a Plackett-Luce-inspired objective with log-sum-exp aggregation for linear complexity.\n• Data used: Utilizes multiple rollouts per prompt with rankings, forming preference graphs; optionally incorporates ground-truth solutions as dominant nodes.\n• Performance metrics: Outperforms pairwise DPO and listwise methods on reasoning (e.g., GSM8K) and program synthesis (e.g., MBPP) tasks, with improved stability and transitivity enforcement.",
-    "summary_cn": "• 核心模型: 提出GraphDPO，将DPO推广到有向无环偏好图上，基于Plackett-Luce目标函数，通过log-sum-exp聚合实现线性复杂度。\n• 数据来源: 使用每个提示的多次生成结果及其排名，构建偏好图；可选地加入真实解作为主导节点。\n• 主要结论: 在推理（如GSM8K）和程序合成（如MBPP）任务上优于成对DPO和列表式方法，具有更好的稳定性和传递性。",
-    "verdict_en": "• Alpha Potential: High; graph-structured preferences capture richer signals, potentially improving alignment in complex tasks like trading strategy generation.\n• Implementation Risk: Moderate; requires ranking multiple rollouts per prompt, which may be costly; graph construction and annealing schedule add complexity.\n• Novelty: Strong; extends DPO to general preference graphs, addressing transitivity and redundancy issues with theoretical grounding.",
-    "verdict_cn": "• 创新点: 将偏好建模从成对扩展到图结构，理论严谨，能利用更丰富的监督信号。\n• 实盘坑: 需要每个提示多个生成结果及排序，计算成本高；图构建和退火调度增加实现难度。\n• 复现难度: 中等；算法细节清晰，但需要大量调参（如退火温度、等价类构造）。",
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.08036v1",
-    "title": "Don't Get Your Kroneckers in a Twist: Gaussian Processes on High-Dimensional Incomplete Grids",
-    "pdf_url": "https://arxiv.org/pdf/2605.08036v1",
-    "published": "2026-05-08",
-    "crawled_at": "2026-05-11 21:07:11",
-    "ai_score": 7.5,
-    "translated_title": "别把Kronecker积搞混：高维不完全网格上的高斯过程",
-    "summary_en": "• Model Architecture: CUTS-GPR combines an additive kernel with an incomplete grid structure to achieve fast kernel matrix-vector products, enabling exact Gaussian process regression in high dimensions.\n• Data used: Benchmarks with billions of data points and thousands of dimensions; full GPR on N=447,265 and D=24 for potential energy surfaces.\n• Performance metrics: Near-linear or linear scaling with N, low-order polynomial scaling with D; hyperparameter optimization completed in hours for large datasets.\n• Key result: Enables Bayesian modeling of high-dimensional potential energy surfaces, a longstanding challenge in computational chemistry.",
-    "summary_cn": "• 核心模型: CUTS-GPR通过结合加性核与不完全网格结构，实现极快的核矩阵-向量乘积，支持高维精确高斯过程回归。\n• 数据来源: 使用数十亿数据点和数千维度的基准测试；在N=447,265和D=24的势能面上进行完整GPR。\n• 主要结论: 计算复杂度随N近线性或线性增长，随D低阶多项式增长；超参数优化在数小时内完成。\n• 应用价值: 实现了高维势能面的贝叶斯建模，解决了计算化学中的长期挑战。",
-    "verdict_en": "• Alpha Potential: Moderate; the method's scalability could be applied to high-dimensional financial datasets (e.g., options surfaces, yield curves) for nonparametric regression, but direct trading alpha is unclear.\n• Implementation Risk: High; requires careful construction of additive kernels and incomplete grids; numerical stability and hyperparameter tuning may be nontrivial in practice.\n• Novelty: High; combines additive kernels with incomplete grids for exact GPR, achieving unprecedented scalability; relevant for ML community but not finance-specific.\n• Limitations: Additive kernel assumption may not capture complex interactions in financial data; computational gains rely on grid structure, which may not suit all datasets.",
-    "verdict_cn": "• 创新点: 将加性核与不完全网格结合，实现精确GPR的线性扩展，计算效率突破。\n• 实盘坑: 加性核假设可能无法捕捉金融数据中的复杂交互；网格结构依赖性强，对不规则数据适应性差。\n• 复现难度: 高；需要精细的核设计和网格构建，超参数优化复杂。\n• 金融适用性: 潜在应用于高维金融曲面建模，但直接产生交易信号需额外验证。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Accepted"
-    }
-  },
-  {
-    "id": "2605.08035v1",
-    "title": "PropSplat: Map-Free RF Field Reconstruction via 3D Gaussian Propagation Splatting",
-    "pdf_url": "https://arxiv.org/pdf/2605.08035v1",
-    "published": "2026-05-08",
-    "crawled_at": "2026-05-11 21:07:20",
-    "ai_score": 7.2,
-    "translated_title": "PropSplat：通过3D高斯传播溅射实现无地图射频场重建",
-    "summary_en": "• Model Architecture: Uses 3D anisotropic Gaussian primitives to encode path loss offsets relative to a baseline model with learnable path loss exponent, optimized end-to-end without external maps.\n• Data used: Real-world outdoor drive-tests at six sub-6 GHz frequencies (300m spacing) and indoor Bluetooth Low Energy measurements.\n• Performance metrics: Achieves 5.38 dB RMSE on outdoor (vs. WRF-GS+ 5.87 dB, GSRF 7.46 dB, NeRF^2 14.76 dB); indoor localization error 0.19m (vs. NeRF^2 1.84m).",
-    "summary_cn": "• 核心模型: 使用3D各向异性高斯基元编码路径损耗偏移，结合可学习路径损耗指数，端到端优化，无需外部地图。\n• 数据来源: 真实世界户外路测（六个亚6GHz频段，测量点间距300米）和室内蓝牙低功耗测量。\n• 主要结论: 户外RMSE达5.38 dB，优于WRF-GS+（5.87 dB）、GSRF（7.46 dB）和NeRF^2（14.76 dB）；室内定位误差0.19米，比NeRF^2（1.84米）提升一个数量级。",
-    "verdict_en": "• Alpha Potential: Low for direct trading; RF field reconstruction is more relevant for telecom or robotics, not financial markets.\n• Implementation Risk: High; requires specialized RF measurement hardware and domain expertise; no obvious financial application.\n• Novelty: Moderate; combines 3D Gaussian splatting with path loss modeling, but similar ideas exist in wireless radiance fields.",
-    "verdict_cn": "• 创新点: 将3D高斯溅射与路径损耗建模结合，实现无地图RF重建，但类似概念在无线辐射场中已有。\n• 实盘坑: 与金融交易无关，无法直接用于量化策略；需要RF硬件和专业知识，部署成本高。\n• 复现难度: 高；依赖特定RF数据集和硬件，代码未公开，复现门槛高。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.08034v1",
-    "title": "Semiparametric Efficient Test for Interpretable Distributional Treatment Effects",
-    "pdf_url": "https://arxiv.org/pdf/2605.08034v1",
-    "published": "2026-05-08",
-    "crawled_at": "2026-05-11 21:07:28",
-    "ai_score": 7.5,
-    "translated_title": "可解释分布处理效应的半参数有效检验",
-    "summary_en": "• Model Architecture: Proposes DR-ME, a semiparametrically efficient finite-location test using doubly robust kernel features and canonical gradient for distributional treatment effects.\n• Data used: Observational data; validated on semi-synthetic medical-imaging study.\n• Performance metrics: Near-nominal type-I error, competitive power against global doubly robust kernel tests, interpretable learned locations.\n• Key contribution: First test to provide causal-discrepancy coordinates instead of global rejection, with local power optimization via covariance whitening.",
-    "summary_cn": "• 核心模型: 提出DR-ME，一种半参数有效有限位置检验，利用双稳健核特征和典范梯度检验分布处理效应。\n• 数据来源: 观测数据；在半合成医学影像研究中验证。\n• 主要结论: 接近名义I类错误率，与全局双稳健核检验相比具有竞争力，可学习可解释的位置。\n• 创新点: 首个提供因果差异坐标而非全局拒绝的检验，通过协方差白化优化局部功效。",
-    "verdict_en": "• Alpha Potential: High for causal inference in finance where distributional effects matter (e.g., tail risk, volatility).\n• Implementation Risk: Moderate; requires careful tuning of kernel and location selection, but sample splitting ensures validity.\n• Novelty: Strong theoretical contribution with efficient local-power geometry and interpretable coordinates.\n• Practicality: May be computationally intensive for large datasets; need to test on financial data.",
-    "verdict_cn": "• 创新点: 理论贡献扎实，首次实现可解释的分布处理效应检验，局部功效几何优化。\n• 实盘坑: 计算复杂度较高，核函数和位置选择需调参，金融数据适用性待验证。\n• 复现难度: 中等，需理解半参数效率和双稳健估计，但代码可能公开。\n• 应用前景: 对尾部风险、波动率等分布效应显著的金融场景有潜力。",
     "ai_strategy": "Risk-Mgmt",
     "journal_info": {
       "name": "ArXiv Preprint",
