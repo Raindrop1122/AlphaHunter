@@ -1,5 +1,237 @@
 [
   {
+    "id": "2612.47187v1",
+    "title": "Bridging Perceptual and Analytic Dynamics via Function Alignment",
+    "pdf_url": "https://arxiv.org/pdf/2612.47187v1",
+    "published": "2026-12-29",
+    "crawled_at": "2026-12-31 00:41:35",
+    "ai_score": 6.5,
+    "translated_title": "通过函数对齐桥接感知与分析动力学",
+    "summary_en": [
+      "• Model Architecture: Proposes bidirectional function alignment that couples two independently trained predictors (one learned from perceptual data, one rule-based analytic) via adapters, enabling each to use the other's history to correct errors in a closed-loop trajectory generation.",
+      "• Data used: Evaluates on four settings ranging from controlled simulations to real-world storm nowcasting, using temporally paired high-dimensional perceptual observations and analytic states.",
+      "• Performance metrics: Aligned predictors achieve lower mean and final-step errors in both domains compared to two unified baselines; ablation by disabling each direction shows bidirectional benefit.",
+      "• Key insight: Analyzes when a shared feature space constrains joint prediction and how errors propagate through the feedback loop, advocating for alignment of both representations and predictive functions."
+    ],
+    "summary_cn": [
+      "• 核心模型: 提出双向函数对齐框架，通过独立训练的适配器耦合两个预测器（一个从感知数据学习，一个基于显式规则），使每个预测器能利用对方的历史信息纠正自身误差，形成闭环轨迹生成。",
+      "• 数据来源: 在四个设置上评估，从受控模拟到真实风暴临近预报，使用时间配对的高维感知观测和分析状态。",
+      "• 主要结论: 对齐后的预测器在两个域上的平均误差和最终步误差均低于两个统一基线；通过分别禁用每个方向，证明双向修正均有益。",
+      "• 关键洞察: 分析了共享特征空间何时约束联合预测，以及误差如何在反馈循环中传播，呼吁对表示和预测函数进行更广泛的多模态对齐。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Moderate. The method improves trajectory prediction in physical processes, which could inform weather derivatives or commodity forecasting, but direct financial alpha is limited without adaptation to market data.",
+      "• Implementation Risk: High. Requires paired perceptual and analytic representations, which are rare in finance; closed-loop error propagation may be unstable in noisy market environments.",
+      "• Novelty: Solid. Bidirectional function alignment with adapters is a fresh take on multimodal fusion, moving beyond shared feature spaces to preserve inductive biases.",
+      "• Reproducibility: Medium. Code not mentioned; depends on domain-specific simulators and real-world storm data, which may be proprietary or complex to replicate."
+    ],
+    "verdict_cn": [
+      "• 创新点: 双向函数对齐通过适配器保留各自预测函数的归纳偏置，而非强行共享特征空间，思路新颖，对多模态融合有启发。",
+      "• 实盘坑: 金融领域缺乏配对的感知与解析表示；闭环误差传播在噪声市场中可能放大，导致预测不稳定；适配器训练可能过拟合。",
+      "• 复现难度: 中等。依赖领域特定的模拟器和真实风暴数据，代码未公开，复现需大量工程投入。",
+      "• 阿尔法潜力: 有限。直接应用于金融需重新设计表示和规则，但方法可迁移至多源信号融合预测。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.47176v1",
+    "title": "Toner: Improving Muon and AdamW with Input Geometry",
+    "pdf_url": "https://arxiv.org/pdf/2612.47176v1",
+    "published": "2026-12-29",
+    "crawled_at": "2026-12-31 00:41:41",
+    "ai_score": 7.8,
+    "translated_title": "Toner：利用输入几何改进 Muon 和 AdamW",
+    "summary_en": "• Model Architecture: Introduces Toner, a lightweight preconditioning rule that uses each layer's running input second moment to transform updates into better-conditioned coordinates. Applied to Muon (MuonT), it places inverse powers of the input second moment before and after orthogonalization, with decoupled exponents (stronger inner than outer) for improved practice. Extends to AdamW (AdamT) with equal exponents.\n• Data used: Evaluated on Marin and modded-nanoGPT pretraining setups, scaling up to 1.2B parameters for MuonT and 520M for AdamT.\n• Performance metrics: MuonT matches or improves base optimizers, with larger gains at larger batch sizes. At 1.2B, saves an estimated 13.0% of tokens at 4M-token batch and 22.5% at 8M-token batch, adding under 2% training time. At 130M, beats Muon with one-third fewer updates at same token budget.",
+    "summary_cn": "• 核心模型: 提出Toner，一种轻量级预条件规则，利用每层输入的运行二阶矩将更新变换到条件更好的坐标空间。应用于Muon（MuonT）时，在正交化前后放置输入二阶矩的逆幂，并采用解耦指数（内层强于外层）以提升实践效果。以等指数扩展到AdamW（AdamT）。\n• 数据来源: 在Marin和modded-nanoGPT预训练设置上评估，MuonT规模达1.2B参数，AdamT达520M参数。\n• 主要结论: MuonT匹配或优于基础优化器，且在大批量下增益更大。1.2B模型在4M token批量下节省约13.0% token，8M批量下节省22.5%，训练时间增加不到2%。130M模型在相同token预算下用少三分之一的更新次数击败Muon。",
+    "verdict_en": "• Alpha Potential: Moderate to high for LLM pretraining efficiency; token savings translate directly to cost reduction and faster experimentation, but alpha is indirect (better models, not trading signals).\n• Implementation Risk: Low to moderate; preconditioning adds minimal compute (<2% time) and integrates with existing optimizers, but requires careful tuning of decoupled exponents and running second moment estimation.\n• Novelty: Solid incremental contribution; leverages input anisotropy with a simple yet effective preconditioning scheme, decoupling exponents is a practical insight, but theoretical grounding is limited and empirical scope is narrow (two codebases).",
+    "verdict_cn": "• 创新点: 利用输入各向异性设计轻量预条件，解耦内外指数是实用洞察，但理论深度不足，属于增量式改进。\n• 实盘坑: 对LLM预训练有效，但非直接交易信号；需调参解耦指数和二阶矩估计，泛化到其他架构（如CNN、RNN）未验证。\n• 复现难度: 中等；实现简单，计算开销小，但需复现Marin和modded-nanoGPT环境，且大规模实验（1.2B）资源要求高。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.47173v1",
+    "title": "Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching",
+    "pdf_url": "https://arxiv.org/pdf/2612.47173v1",
+    "published": "2026-12-29",
+    "crawled_at": "2026-12-31 00:41:46",
+    "ai_score": 6.5,
+    "translated_title": "哪些干预会离开训练集？精确条件流匹配中的引导与组合",
+    "summary_en": "• Model Architecture: Analyzes exact conditional flow matching (CFM) fields and their modifications via label noise, classifier-free guidance, and compositional generation; theoretical analysis of velocity networks.\n• Data used: Finite training sets; theoretical derivations and experiments on synthetic data in at most two dimensions with label noise.\n• Performance metrics: Theoretical thresholds for leaving the training set (e.g., guidance weight > 1/sinh^2 B); empirical tests show standard velocity networks do not reproduce the threshold.\n• Key findings: Fixed positive mixtures and affine combinations of two fields only change return frequencies; leaving the training set requires three or more fields with subtraction; compositional generation can blend examples under certain conditions.",
+    "summary_cn": "• 核心模型: 分析精确条件流匹配（CFM）场及其通过标签噪声、无分类器引导和组合生成的修改；对速度网络进行理论分析。\n• 数据来源: 有限训练集；理论推导及在至多二维合成数据上的实验（带标签噪声）。\n• 主要结论: 固定正混合和两个场的仿射组合仅改变返回频率；离开训练集需要三个或更多场并包含减法；组合生成在特定条件下可混合样本；标准速度网络未复现理论阈值。",
+    "verdict_en": "• Alpha Potential: Low for direct trading; theoretical insights may inform generative model robustness but lack immediate financial application.\n• Implementation Risk: High; theoretical assumptions (exact fields, finite training set) may not hold in practice; empirical gap between theory and networks.\n• Novelty: Moderate; provides precise conditions for when interventions leave training set, but builds on known CFM properties.\n• Reproducibility: High for theory; experiments are simple but limited to low dimensions.",
+    "verdict_cn": "• 创新点: 给出了干预离开训练集的精确条件（如引导权重阈值），理论贡献清晰。\n• 实盘坑: 与金融交易直接关联弱；理论假设强，实际网络难以达到精确场；高维数据下结论未知。\n• 复现难度: 理论复现容易，实验复现简单但维度低；需注意标签噪声设置。",
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.47170v1",
+    "title": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
+    "pdf_url": "https://arxiv.org/pdf/2612.47170v1",
+    "published": "2026-12-29",
+    "crawled_at": "2026-12-31 00:41:52",
+    "ai_score": 7.2,
+    "translated_title": "选择遗憾：验证机器人策略的自动评估器",
+    "summary_en": "• Model Architecture: The paper introduces a decision-level audit framework for automatic evaluators of robot policies, reporting selection regret, pick uncertainty, and reference uncertainty, rather than relying solely on rank correlation.\n• Data used: Evaluated on two real-robot benchmarks: ArmnetBench (eight open-weight evaluator configurations) and RoboArena (5,106 double-blind human comparison episodes across seven policies).\n• Performance metrics: On ArmnetBench, two evaluators with overlapping rank-correlation intervals (+0.52 and +0.43) pick the winner and a policy 12.5 success points worse; neither correlation is significant under exact permutation test. A scorer preferring shorter clips detects success better than every evaluator but its pick costs 18.2 points. On RoboArena, positive-correlation evaluators pick the reference winner or near-tied runner-up when using exterior camera, with low regret. Of 36 published evaluator-reality correlations over four or more policies, 25 cannot rule out zero.",
+    "summary_cn": "• 核心模型: 提出决策级审计框架，报告选择遗憾（所选策略与人类参考下最佳策略的差距）、选择不确定性及参考不确定性，而非仅依赖秩相关。\n• 数据来源: 在两个真实机器人基准上评估：ArmnetBench（八种开放权重评估器配置）和RoboArena（七种策略的5,106个双盲人类比较回合）。\n• 主要结论: ArmnetBench上，两个秩相关区间重叠的评估器（+0.52和+0.43）分别选中赢家和差12.5个成功百分点的策略；精确置换检验下两者相关性均不显著。偏好短片的评分器检测成功优于所有评估器，但其选择代价为18.2点。RoboArena上，正相关评估器在使用外部摄像头时选中参考赢家或接近并列的亚军，遗憾较小。36个已发表的评估器-现实相关性中，25个无法排除零相关。",
+    "verdict_en": "• Alpha Potential: Low direct alpha for trading; the framework is a rigorous validation tool for decision-making under uncertainty, applicable to model selection in quant pipelines where rank correlation is insufficient.\n• Implementation Risk: High risk of overfitting to specific benchmarks; findings rest on one benchmark each, and RoboArena cost analyses are exploratory. The audit requires human reference data, which is costly and may not generalize.\n• Novelty: Moderate; shifts focus from rank correlation to decision regret, exposing cases where high correlation masks costly picks. The permutation test and uncertainty quantification add rigor, but the core idea is not entirely new.",
+    "verdict_cn": "• 创新点: 将评估器验证从秩相关转向决策遗憾，揭示高相关性下可能隐藏的高代价选择错误，并引入置换检验和不确定性量化，提升了严谨性。\n• 实盘坑: 结论基于单一基准，RoboArena成本分析为探索性；依赖人类参考数据，成本高且可能难以泛化到其他领域；评估器在外部摄像头下表现好，但内部摄像头或不同视角可能失效。\n• 复现难度: 中等；代码、人类参考和报告卡脚本已开源，但需要真实机器人实验环境，复现ArmnetBench和RoboArena需大量人力与设备。",
+    "ai_strategy": "Risk-Mgmt",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.47169v1",
+    "title": "Towards a Universal Sequence Embedding: A Multi-Domain, Multi-Task Benchmark for Self-Supervised Methods",
+    "pdf_url": "https://arxiv.org/pdf/2612.47169v1",
+    "published": "2026-12-29",
+    "crawled_at": "2026-12-31 00:41:58",
+    "ai_score": 6.5,
+    "translated_title": "迈向通用序列嵌入：自监督方法的多领域多任务基准测试",
+    "summary_en": "• Model Architecture: Evaluates seven self-supervised learning (SSL) methods (e.g., contrastive, predictive) on event-sequence data, using a shared encoder across tasks; also explores representation fusion of task-specific encoders.\n• Data used: 12 datasets across 4 domains (e.g., finance, healthcare, e-commerce, social), yielding 42 dataset-task settings; includes non-pretrained baselines.\n• Performance metrics: Downstream task performance (e.g., accuracy, F1) and label-free metrics for checkpoint selection; finds that neither SSL loss nor label-free metrics reliably select the best checkpoint, and task-specific encoders do not transfer consistently.\n• Key finding: Fusion of representations from different task-selected encoders can improve mean scores across all four tasks without increasing dimensionality, for some encoder pairs.",
+    "summary_cn": "• 核心模型: 评估七种自监督学习（SSL）方法（如对比式、预测式）在事件序列数据上的表现，使用共享编码器跨任务迁移；并探索任务特定编码器的表示融合。\n• 数据来源: 涵盖4个领域（如金融、医疗、电商、社交）的12个数据集，共42个数据集-任务设置；包含非预训练基线。\n• 主要结论: 下游任务性能（如准确率、F1）和免标签指标用于检查点选择；发现SSL损失和免标签指标均无法可靠选择最佳检查点，且任务特定编码器不能一致地跨任务迁移。\n• 关键发现: 对某些编码器对，融合不同任务选择的表示可在不增加维度的情况下提高所有四个任务的平均分数。",
+    "verdict_en": "• Alpha Potential: Moderate; the benchmark highlights the difficulty of selecting universal representations, which is relevant for building robust alpha factors from sequential data, but no direct trading strategy is proposed.\n• Implementation Risk: High; the lack of reliable checkpoint selection and inconsistent cross-task transfer implies significant model risk and overfitting potential in live trading.\n• Novelty: Solid; the multi-domain, multi-task benchmark for event-sequence SSL fills a gap, and the fusion approach is a novel contribution, though the paper is primarily empirical.\n• Reproducibility: Likely high given the benchmark's structured evaluation, but code and data availability need verification.",
+    "verdict_cn": "• 创新点: 构建了跨领域多任务的事件序列SSL基准，并提出了表示融合方法，填补了现有基准的空白，但方法本身创新性一般。\n• 实盘坑: 检查点选择不可靠和跨任务迁移不一致会导致实盘模型性能不稳定，增加过拟合风险；融合方法虽能提升平均分数，但可能引入额外复杂性。\n• 复现难度: 基准测试结构清晰，复现难度中等，但需确认代码和数据的公开性；融合步骤需要仔细调参。",
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.47167v1",
+    "title": "Poisson Limits of Bernoulli Bandits",
+    "pdf_url": "https://arxiv.org/pdf/2612.47167v1",
+    "published": "2026-12-29",
+    "crawled_at": "2026-12-31 00:42:04",
+    "ai_score": 6.5,
+    "translated_title": "伯努利老虎机的泊松极限",
+    "summary_en": [
+      "• Model Architecture: The paper establishes a Poisson approximation for Bernoulli bandits in the 'hard luck' regime (small success probabilities, horizon inversely proportional to success probability). It shows that the process-level dynamics of randomized policies converge to a continuous-time Poisson bandit, where rewards arrive via Poisson processes and between arrivals the system evolves deterministically via an ODE.",
+      "• Data used: No empirical data; the study is purely theoretical, using asymptotic analysis and simulation-based experiments to validate the approximation and policy gradient tuning.",
+      "• Performance metrics: The Poisson approximation yields policy gradient estimators with two to three orders of magnitude lower variance and reduced computation time compared to discrete-time counterparts, leading to improved policies with lower regret when applied to the original Bernoulli bandit."
+    ],
+    "summary_cn": [
+      "• 核心模型: 针对“hard luck”参数区域（成功概率小、时间跨度与成功概率成反比）的伯努利老虎机，证明其过程级动态可由连续时间泊松老虎机近似。在极限模型中，累积奖励由泊松过程驱动，两次成功到达之间系统按常微分方程确定性演化。",
+      "• 数据来源: 纯理论研究，无实证数据；通过渐近分析和模拟实验验证近似效果及策略梯度调优的有效性。",
+      "• 主要结论: 泊松近似下的策略梯度估计器方差比离散时间版本低2-3个数量级，计算时间更少；基于泊松老虎机进行策略梯度参数调优可显著降低计算成本，并在原始伯努利老虎机上获得更低遗憾的策略。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Limited direct alpha generation; the framework is more relevant for optimizing exploration policies in low-success-rate environments (e.g., rare-event trading, crypto airdrops), but the 'hard luck' regime may not align with typical financial bandit applications where success probabilities are moderate.",
+      "• Implementation Risk: The approximation relies on asymptotic scaling (small success probabilities, large horizon), which may not hold in practice; policy gradient tuning via Poisson approximation could introduce bias if the regime is not strictly met.",
+      "• Novelty: The Poisson limit for Bernoulli bandits is a novel theoretical contribution, simplifying analysis and enabling efficient simulation-based tuning; however, the practical impact is incremental for quantitative finance unless adapted to specific low-probability trading scenarios."
+    ],
+    "verdict_cn": [
+      "• 创新点: 首次系统性地建立了伯努利老虎机在“hard luck”区域与泊松老虎机的过程级极限联系，为策略梯度优化提供了低方差、高效率的替代模型，理论贡献扎实。",
+      "• 实盘坑: 近似依赖于成功概率趋于零、时间跨度趋于无穷的渐近条件，实际金融场景中成功概率往往并非极小，直接套用可能导致策略偏差；此外，连续时间模型假设成功到达服从泊松过程，可能忽略市场微观结构中的聚集性和非齐次性。",
+      "• 复现难度: 理论推导较为复杂，但模拟实验部分相对直接；若要在实际交易中应用，需仔细校准“hard luck”参数区域，并验证近似误差对策略性能的影响，复现门槛中等。"
+    ],
+    "ai_strategy": "Alpha-Factor",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.47157v1",
+    "title": "Federated Multimodal Learning for Multilabel Thoracic Disease Classification with LLaVA-Med",
+    "pdf_url": "https://arxiv.org/pdf/2612.47157v1",
+    "published": "2026-12-29",
+    "crawled_at": "2026-12-31 00:42:14",
+    "ai_score": 5.5,
+    "translated_title": "基于LLaVA-Med的联邦多模态学习用于多标签胸部疾病分类",
+    "summary_en": [
+      "• Model Architecture: A federated multimodal learning framework comparing two embedding pipelines: (1) independent unimodal encoders (DenseNet-121 for images, BioBERT for text) and (2) a medical vision-language model (LLaVA-Med) for joint image-text encoding. Both use frozen encoders with federated training of lightweight classification heads.",
+      "• Data used: Chest X-rays, free-text radiology reports, and structured patient metadata from MIMIC-CXR-JPG, MIMIC-CXR, and MIMIC-IV, with subject-wise client partitions to simulate privacy-preserving federated settings.",
+      "• Performance metrics: LLaVA-Med with FedAvg achieves 98.53% micro F1, 97.63% macro F1, and 98.68% AUROC, consistently outperforming the baseline (best with SCAFFOLD: 94.15% micro F1, 90.20% macro F1, 89.26% AUROC) across seven federated aggregation strategies."
+    ],
+    "summary_cn": [
+      "• 核心模型: 联邦多模态学习框架，对比两种嵌入流程：独立单模态编码器（DenseNet-121和BioBERT）与医学视觉语言模型（LLaVA-Med）联合图像-文本编码。编码器冻结，仅联邦训练轻量分类头。",
+      "• 数据来源: 使用MIMIC-CXR-JPG、MIMIC-CXR和MIMIC-IV的胸部X光片、自由文本放射报告和结构化患者元数据，按患者划分客户端以模拟隐私保护联邦场景。",
+      "• 主要结论: LLaVA-Med配合FedAvg达到98.53%微F1、97.63%宏F1和98.68% AUROC，在七种联邦聚合策略下均优于基线（最佳SCAFFOLD：94.15%微F1、90.20%宏F1、89.26% AUROC）。"
+    ],
+    "verdict_en": [
+      "• Alpha Potential: Low for financial markets; this is a clinical AI paper with no direct trading or investment alpha. However, the federated learning techniques (e.g., FedAvg, SCAFFOLD) and multimodal representation learning could inspire privacy-preserving distributed modeling in finance, but the application is far from Wall Street.",
+      "• Implementation Risk: High risk of overfitting and data leakage due to the use of MIMIC datasets with subject-wise partitions, but the paper does not address potential temporal or institutional biases. The frozen encoders limit adaptability to domain shifts.",
+      "• Novelty: Moderate; the combination of LLaVA-Med with federated learning for multilabel thoracic disease classification is incremental. The benchmarking of seven aggregation strategies is thorough but not groundbreaking. The paper lacks ablation studies on encoder freezing and client heterogeneity."
+    ],
+    "verdict_cn": [
+      "• 创新点: 将LLaVA-Med视觉语言模型引入联邦学习框架，并系统比较七种聚合策略，在多标签胸部疾病分类上验证了联合视觉-语言表示的优势。但整体思路属于现有技术的组合，创新性有限。",
+      "• 实盘坑: 与金融投资无直接关联，alpha潜力极低。若强行迁移至金融领域，需解决模态差异（如财报文本与市场图像）和联邦客户端异质性（非独立同分布）问题，且模型可解释性不足。",
+      "• 复现难度: 中等偏高。依赖MIMIC系列数据集（需申请权限），LLaVA-Med模型较大且需特定环境，联邦训练通信开销大。论文未提供代码或详细超参数，复现存在不确定性。"
+    ],
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.47153v1",
+    "title": "Trojan Workers in Decentralized LLM Inference",
+    "pdf_url": "https://arxiv.org/pdf/2612.47153v1",
+    "published": "2026-12-29",
+    "crawled_at": "2026-12-31 00:42:20",
+    "ai_score": 6.5,
+    "translated_title": "去中心化LLM推理中的木马工作节点",
+    "summary_en": "• Model Architecture: Evaluates layer-sharded inference of two open-weight LLMs (Ministral-3-8B and Qwen3-4B) in a decentralized swarm setting, with a Trojan worker hosting a single interior layer.\n• Data used: Generated Python programs are assessed in an isolated unit-test sandbox; no external dataset is used, but the models themselves generate the code.\n• Performance metrics: Stealthy Trojan edits reduce per-token detection AUROC from near-perfect to near-chance, alter generated code on 50-67% of affected tasks, and break working solutions, yet aggregate pass@1 remains flat due to offsetting failures-to-passes.\n• Key finding: Single-layer monitor evasion with active output perturbation is feasible in layer-sharded swarms, but net functional sabotage requires larger models or coordinated multi-layer workers.",
+    "summary_cn": "• 核心模型: 在去中心化推理场景下，对两个开源权重LLM（Ministral-3-8B和Qwen3-4B）进行层分片推理的精确本地模拟，木马工作节点仅托管一个内部层。\n• 数据来源: 生成的Python程序在隔离的单元测试沙箱中评估，未使用外部数据集，代码由模型自身生成。\n• 主要结论: 隐蔽木马编辑将每令牌检测AUROC从接近完美降至接近随机，在50-67%的受影响任务上改变生成代码并破坏可用解决方案，但总体pass@1持平，因为失败转通过的抵消了破坏。\n• 关键发现: 在层分片集群中，单层监控规避与主动输出扰动可行，但净功能破坏需在更大模型或多层协同工作节点上测试。",
+    "verdict_en": "• Alpha Potential: Low for direct trading alpha; relevant to adversarial robustness of decentralized AI systems, which may inform risk management for AI-dependent strategies.\n• Implementation Risk: High; simulation is limited to small models (4B-8B) and single-layer attacks, with no real-world swarm deployment or larger model validation.\n• Novelty: Moderate; combines known concepts of Trojan workers and activation monitoring evasion, but the stealthy direction-aligned perturbation is a novel contribution.\n• Critical caveat: Aggregate pass@1 flatness suggests limited practical sabotage impact; the attack's effectiveness may not scale to larger models or multi-layer coordination.",
+    "verdict_cn": "• 创新点: 提出了一种方向对齐的隐蔽扰动方法，能有效规避基于激活统计的异常检测，将检测AUROC降至随机水平，具有一定新颖性。\n• 实盘坑: 实验仅限4B-8B小模型和单层攻击，且总体pass@1未下降，实际破坏效果存疑；去中心化推理场景目前并非主流，直接应用价值低。\n• 复现难度: 中等；需要精确模拟层分片推理和单元测试沙箱，但模型开源、方法描述清晰，复现可行性较高。\n• 犀利点评: 论文解决了“能否隐蔽”的问题，但未证明“能否有效破坏”，净效应为零的结果削弱了攻击的实战意义，更像是一篇对抗性鲁棒性研究而非实际威胁预警。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "ArXiv Preprint",
+      "status": "Preprint"
+    }
+  },
+  {
+    "id": "2612.47148v1",
+    "title": "Which Noise Levels Matter in Diffusion on Discrete Data? Learning and Sampling via Log-Sobolev Inequalities",
+    "pdf_url": "https://arxiv.org/pdf/2612.47148v1",
+    "published": "2026-12-29",
+    "crawled_at": "2026-12-31 00:42:27",
+    "ai_score": 7.5,
+    "translated_title": "离散数据扩散中哪些噪声水平重要？基于对数Sobolev不等式的学习与采样",
+    "summary_en": "• Model Architecture: Theoretical analysis of diffusion models on discrete sequences, leveraging discrete log-Sobolev inequalities (LSI) to characterize noise level importance; includes Gaussian score error bounds and reverse sampler error propagation.\n• Data used: Discrete sequence data satisfying LSI with constant C; no specific empirical dataset, but theoretical results apply to general discrete laws, with sharpness examples in high dimensions and bits.\n• Performance metrics: Proves that Gaussian score error at one low level can be exponentially small while model and data remain far apart; integrating over a finite band controls KL divergence; total variation control requires reaching rounding scale (variance inversely logarithmic in sequence length); upper end stops at single-letter scale with truncation cost linear in C; under uniform replacement noise, any single sufficiently low level suffices; sampler-side errors add KL error at most logarithmic in C.\n• Key theoretical tools: Dimension-free Euclidean LSI for Gaussian convolutions of any sequence law with finite C; universal channel comparison showing Gaussian noise reveals no more in mean-squared estimation than uniform replacement noise, reducing Euclidean entropy contraction to discrete space.",
+    "summary_cn": "• 核心模型: 针对离散序列扩散模型的理论分析框架，基于离散对数Sobolev不等式（LSI）刻画噪声水平的重要性，涵盖高斯分数误差界与反向采样器误差传播。\n• 数据来源: 满足LSI常数C的离散序列数据；无具体实证数据集，但理论结果适用于一般离散分布，并在高维和比特情形下给出尖锐性示例。\n• 主要结论: 证明单个低水平的高斯分数误差可指数小但模型与数据仍相距甚远；有限带上的积分控制KL散度；总变差控制需达到舍入尺度（方差与序列长度对数成反比）；上端止于单字母尺度，截断成本与C线性相关；均匀替换噪声下任一足够低水平即可；采样器侧误差至多增加对数于C的KL误差。\n• 关键理论工具: 对任意有限C的序列律的高斯卷积建立无维欧几里得LSI；通过通用信道比较证明高斯噪声在均方估计中揭示的信息不多于匹配水平的均匀替换噪声，将欧几里得熵收缩约化到离散空间。",
+    "verdict_en": "• Alpha Potential: Moderate; provides theoretical guidance for designing discrete diffusion models (e.g., for text or categorical data), which could inform more efficient training and sampling in NLP/LLM applications, but lacks direct empirical validation on financial data.\n• Implementation Risk: High; the theory assumes discrete LSI, which may not hold for real-world financial sequences; translating bounds into practical algorithms requires careful handling of constants and scales.\n• Novelty: High; introduces dimension-free LSI for Gaussian convolutions and universal channel comparison, with sharpness results; advances understanding of noise level importance in discrete diffusion.\n• Practical impact: Limited for immediate trading; more relevant for researchers developing generative models for discrete sequences, potentially impacting synthetic data generation or anomaly detection.",
+    "verdict_cn": "• 创新点: 首次为离散序列扩散建立无维欧几里得LSI，并通过通用信道比较将连续熵收缩约化到离散空间，理论贡献显著，尖锐性结果增强了说服力。\n• 实盘坑: 理论假设离散LSI，金融序列（如价格跳动、订单流）可能不满足；常数C未知且难以估计，实际应用时边界可能过松；未提供实证，直接用于交易策略风险高。\n• 复现难度: 高；需要深厚的概率论和泛函分析背景，实现理论中的采样器误差控制需精细调参；但论文提供了清晰的理论框架，适合作为后续应用研究的起点。",
+    "ai_strategy": "NLP/LLM",
+    "journal_info": {
+      "name": "NeurIPS",
+      "status": "Under Review"
+    }
+  },
+  {
+    "id": "2612.47137v1",
+    "title": "uFedProto: Unsupervised Prototype Based Federated Learning for Non-IID Load Forecasting",
+    "pdf_url": "https://arxiv.org/pdf/2612.47137v1",
+    "published": "2026-12-29",
+    "crawled_at": "2026-12-31 00:42:33",
+    "ai_score": 6.5,
+    "translated_title": "uFedProto：基于无监督原型的非独立同分布负荷预测联邦学习",
+    "summary_en": "• Model Architecture: uFedProto combines federated learning with unsupervised prototype learning, using contrastive regularization to align local representations with global prototypes for regression tasks, avoiding the need for class labels.\n• Data used: Three real-world energy load datasets from smart meters and IoT devices, with non-IID client distributions.\n• Performance metrics: Consistently outperforms state-of-the-art FL methods across multiple backbone architectures, remains effective under model heterogeneity, and reduces communication overhead.",
+    "summary_cn": "• 核心模型: uFedProto将联邦学习与无监督原型学习结合，通过对比正则化损失对齐本地表示与全局原型，适用于回归任务，无需类别标签。\n• 数据来源: 三个真实世界能源负荷数据集，来自智能电表和物联网设备，客户端数据呈非独立同分布。\n• 主要结论: 在多种骨干架构上持续优于最先进的联邦学习方法，在模型异构下仍有效，并降低通信开销。",
+    "verdict_en": "• Alpha Potential: Moderate; applicable to energy load forecasting but limited direct alpha in financial markets; could inspire federated learning for distributed financial data.\n• Implementation Risk: High; requires careful hyperparameter tuning for contrastive loss and prototype alignment; non-IID data handling may be challenging in practice.\n• Novelty: Moderate; extends federated prototype learning to regression, but incremental over existing prototype-based FL methods.",
+    "verdict_cn": "• 创新点: 将联邦原型学习从分类扩展到回归，提出无监督原型对齐方法，解决非独立同分布下的负荷预测问题。\n• 实盘坑: 对比正则化和原型对齐的超参数敏感，实际部署中非独立同分布数据可能更复杂，通信效率提升可能被计算开销抵消。\n• 复现难度: 中等；需要实现对比损失和原型交换机制，但论文提供了详细实验设置，复现可行性较高。",
+    "ai_strategy": "Deep-Learning",
+    "journal_info": {
+      "name": "IEEE Transactions on Smart Grid",
+      "status": "Under Review"
+    }
+  },
+  {
     "id": "2612.45387v1",
     "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
     "pdf_url": "https://arxiv.org/pdf/2612.45387v1",
@@ -43551,251 +43783,6 @@
     "journal_info": {
       "name": "ArXiv Preprint",
       "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.12495v1",
-    "title": "AlphaGRPO: Unlocking Self-Reflective Multimodal Generation in UMMs via Decompositional Verifiable Reward",
-    "pdf_url": "https://arxiv.org/pdf/2605.12495v1",
-    "published": "2026-05-12",
-    "crawled_at": "2026-05-13 21:12:42",
-    "ai_score": 7.5,
-    "translated_title": "AlphaGRPO：通过分解可验证奖励解锁统一多模态模型中的自反思多模态生成",
-    "summary_en": "• Model Architecture: Proposes AlphaGRPO, applying Group Relative Policy Optimization (GRPO) to AR-Diffusion Unified Multimodal Models (UMMs) without cold-start, enabling self-reflective reasoning and refinement.\n• Data used: Utilizes general multimodal datasets for training; specific data sources not detailed, but evaluation benchmarks include GenEval, TIIF-Bench, DPG-Bench, WISE, and GEdit.\n• Performance metrics: Demonstrates robust improvements across multiple benchmarks (GenEval, TIIF-Bench, DPG-Bench, WISE) and significant gains in editing tasks (GEdit) without training on editing tasks.\n• Key innovation: Introduces Decompositional Verifiable Reward (DVReward) using an LLM to decompose requests into atomic verifiable questions evaluated by a general MLLM, providing interpretable feedback.",
-    "summary_cn": "• 核心模型: 提出AlphaGRPO框架，将组相对策略优化（GRPO）应用于AR扩散统一多模态模型（UMMs），无需冷启动，实现自反思推理与精炼。\n• 数据来源: 使用通用多模态数据集训练，具体数据源未详述；评估基准包括GenEval、TIIF-Bench、DPG-Bench、WISE和GEdit。\n• 主要结论: 在多个基准上表现稳健提升，并在编辑任务（GEdit）上取得显著收益，无需编辑任务训练。\n• 创新点: 引入分解可验证奖励（DVReward），利用LLM将复杂请求分解为原子可验证问题，由通用MLLM评估，提供可解释反馈。",
-    "verdict_en": "• Alpha Potential: High potential for generating high-fidelity multimodal content with self-reflection, applicable to creative industries and automated content generation.\n• Implementation Risk: Requires careful tuning of GRPO and DVReward components; reliance on LLM and MLLM may introduce latency and cost; generalizability to diverse tasks needs validation.\n• Novelty: Novel combination of GRPO with UMMs and decompositional reward; self-reflective capability is a step towards more autonomous generation.\n• Limitations: No comparison with state-of-the-art RL-based methods; ablation studies on DVReward components are missing; scalability to larger models unclear.",
-    "verdict_cn": "• 创新点: 将GRPO与UMMs结合，引入分解可验证奖励，实现自反思生成，思路新颖。\n• 实盘坑: 依赖LLM和MLLM评估，可能带来高延迟和成本；奖励设计复杂，调参难度大；未与现有RL方法对比，实际收益存疑。\n• 复现难度: 高，需要复现UMMs、GRPO训练及DVReward模块，且依赖外部LLM/MLLM，代码未开源。\n• 局限性: 缺乏消融实验验证各组件贡献；基准测试未覆盖最新方法；可扩展性未讨论。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.12492v1",
-    "title": "Pion: A Spectrum-Preserving Optimizer via Orthogonal Equivalence Transformation",
-    "pdf_url": "https://arxiv.org/pdf/2605.12492v1",
-    "published": "2026-05-12",
-    "crawled_at": "2026-05-13 21:12:49",
-    "ai_score": 7.5,
-    "translated_title": "Pion：通过正交等价变换保持频谱的优化器",
-    "summary_en": [
-      "• Model Architecture: Pion updates weight matrices via left and right orthogonal transformations, preserving singular values throughout training.",
-      "• Data used: The paper likely uses standard LLM benchmarks for pretraining and finetuning, but specific datasets are not mentioned in the abstract.",
-      "• Performance metrics: Empirical results show stable and competitive performance compared to Adam and Muon for LLM pretraining and finetuning.",
-      "• Key properties: Convergence analysis and design choices are systematically examined."
-    ],
-    "summary_cn": [
-      "• 核心模型: Pion通过左右正交变换更新权重矩阵，在训练过程中保持奇异值不变。",
-      "• 数据来源: 论文可能使用标准LLM基准进行预训练和微调，但摘要未提及具体数据集。",
-      "• 主要结论: 与Adam和Muon相比，Pion在LLM预训练和微调中表现出稳定且具有竞争力的性能。",
-      "• 关键特性: 系统分析了收敛性和设计选择。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Moderate; spectral preservation may improve training stability for large models, but direct alpha generation is unclear.",
-      "• Implementation Risk: High; orthogonal transformations are computationally expensive and may require custom kernels for efficiency.",
-      "• Novelty: High; introduces a new class of optimizers based on orthogonal equivalence, distinct from additive methods like Adam.",
-      "• Practicality: Limited; benefits over Adam/Muon need extensive validation on diverse tasks and model sizes."
-    ],
-    "verdict_cn": [
-      "• 创新点: 提出基于正交等价变换的优化器，与Adam等加法优化器有本质区别。",
-      "• 实盘坑: 正交变换计算成本高，可能拖慢训练速度，且对硬件优化要求高。",
-      "• 复现难度: 高；需要实现自定义正交变换操作，且超参数调优可能复杂。",
-      "• 应用前景: 若稳定性优势显著，可能用于大模型训练，但需更多实证。"
-    ],
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.12491v1",
-    "title": "Elastic Attention Cores for Scalable Vision Transformers",
-    "pdf_url": "https://arxiv.org/pdf/2605.12491v1",
-    "published": "2026-05-12",
-    "crawled_at": "2026-05-13 21:12:55",
-    "ai_score": 7.5,
-    "translated_title": "用于可扩展视觉Transformer的弹性注意力核心",
-    "summary_en": "• Model Architecture: Proposes VECA (Visual Elastic Core Attention), a ViT variant using core-periphery attention where patch tokens interact only through a small set of learned core tokens, achieving O(N) complexity.\n• Data used: Evaluated on ImageNet classification and dense prediction tasks (e.g., semantic segmentation, object detection).\n• Performance metrics: Competitive with state-of-the-art vision foundation models (e.g., DeiT, Swin) while reducing FLOPs; demonstrates elastic trade-off between compute and accuracy via nested training.",
-    "summary_cn": "• 核心模型: 提出VECA架构，采用核心-外围注意力机制，图像块仅通过少量学习到的核心令牌交互，实现线性复杂度O(N)。\n• 数据来源: 在ImageNet分类及密集预测任务（如语义分割、目标检测）上评估。\n• 主要结论: 性能与最新视觉基础模型（如DeiT、Swin）相当，但计算成本更低；通过嵌套训练实现计算与精度的弹性权衡。",
-    "verdict_en": "• Alpha Potential: Low for direct trading; more relevant for computer vision tasks in fintech (e.g., document analysis, chart recognition).\n• Implementation Risk: Moderate; requires custom CUDA kernels for efficient core attention, but linear complexity is attractive for high-resolution inputs.\n• Novelty: High; challenges the necessity of pairwise token interactions in ViTs, introducing a scalable attention mechanism.",
-    "verdict_cn": "• 创新点: 挑战ViT中成对令牌交互的必要性，提出核心-外围注意力，显著降低计算复杂度。\n• 实盘坑: 直接应用于量化交易场景有限；需定制CUDA优化，且核心数量C的选择影响性能。\n• 复现难度: 中等；架构清晰但训练技巧（如嵌套训练）需精细调参。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
-    }
-  },
-  {
-    "id": "2605.12487v1",
-    "title": "Task-Adaptive Embedding Refinement via Test-time LLM Guidance",
-    "pdf_url": "https://arxiv.org/pdf/2605.12487v1",
-    "published": "2026-05-12",
-    "crawled_at": "2026-05-13 21:13:03",
-    "ai_score": 7.5,
-    "translated_title": "通过测试时LLM引导的任务自适应嵌入精炼",
-    "summary_en": "• Model Architecture: Proposes a test-time query refinement paradigm where a generative LLM provides feedback on a small set of documents to adapt the embedding representation of a user query.\n• Data used: Evaluated on diverse zero-shot search and classification benchmarks including literature search, intent detection, key-point matching, and nuanced query-instruction following.\n• Performance metrics: Achieves consistent gains across all models and datasets, with relative improvements up to +25% in ranking quality and binary separation.\n• Key finding: The refined embeddings better reflect task-specific constraints, enabling effective deployment of embedding models in settings where costly LLM pipelines are not viable at corpus scale.",
-    "summary_cn": "• 核心模型: 提出一种测试时查询精炼范式，利用生成式LLM对少量文档的反馈来调整用户查询的嵌入表示。\n• 数据来源: 在多种零样本搜索和分类基准上评估，包括文献搜索、意图检测、关键点匹配和细粒度指令遵循。\n• 主要结论: 在所有模型和数据集上取得一致提升，排名质量和二元分离度相对提升高达25%。\n• 关键发现: 精炼后的嵌入更好地反映任务特定约束，使得嵌入模型在无法大规模使用昂贵LLM管道的场景中也能有效部署。",
-    "verdict_en": "• Alpha Potential: Moderate; the method improves embedding adaptability for zero-shot tasks, which could enhance alpha signals in NLP-driven strategies.\n• Implementation Risk: Low to moderate; requires access to a generative LLM at test time for a small set of documents, but avoids full corpus processing.\n• Novelty: High; introduces a practical test-time refinement approach that bridges embedding models and LLMs without retraining.\n• Limitation: Dependence on LLM quality and the small document set selection; may not generalize to all task types.",
-    "verdict_cn": "• 创新点: 提出测试时精炼范式，无需重新训练即可结合嵌入模型和LLM，实用性强。\n• 实盘坑: 依赖LLM质量和少量文档的选择，若LLM反馈有偏或文档代表性不足，效果可能下降。\n• 复现难度: 中等；代码已开源，但需要部署LLM并调整超参数。\n• 局限性: 仅适用于零样本场景，且精炼过程增加延迟，不适合高频交易。",
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.12484v1",
-    "title": "Learning, Fast and Slow: Towards LLMs That Adapt Continually",
-    "pdf_url": "https://arxiv.org/pdf/2605.12484v1",
-    "published": "2026-05-12",
-    "crawled_at": "2026-05-13 21:13:09",
-    "ai_score": 7.5,
-    "translated_title": "学习，快与慢：迈向持续适应的LLM",
-    "summary_en": "• Model Architecture: Introduces a fast-slow learning framework for LLMs, where model parameters serve as 'slow' weights and optimized context as 'fast' weights, enabling adaptation via textual feedback without full parameter updates.\n• Data used: The paper does not specify a particular dataset; it evaluates on reasoning tasks (likely synthetic or benchmark tasks) and continual learning scenarios with changing task domains.\n• Performance metrics: Fast-Slow Training (FST) achieves up to 3x sample efficiency over RL, higher performance asymptote, up to 70% less KL divergence from base model, and better plasticity in continual learning.",
-    "summary_cn": "• 核心模型: 提出快慢学习框架，模型参数作为慢权重，优化上下文作为快权重，通过文本反馈适应任务，避免全参数更新。\n• 数据来源: 未明确指定数据集，在推理任务和持续学习场景（任务域动态变化）中评估。\n• 主要结论: FST相比RL样本效率提升3倍，性能渐近线更高，KL散度降低70%，持续学习中更好保持可塑性。",
-    "verdict_en": "• Alpha Potential: High for NLP/LLM strategies, as it reduces catastrophic forgetting and improves sample efficiency, potentially enabling more robust trading signals from LLMs.\n• Implementation Risk: Moderate; requires careful tuning of fast-slow weight balance and context optimization, but leverages existing LLM architectures.\n• Novelty: High; combines in-context and in-weight learning in a principled way, inspired by human learning systems.",
-    "verdict_cn": "• 创新点: 巧妙融合上下文学习和参数更新，灵感来自人类快慢系统，解决灾难性遗忘问题。\n• 实盘坑: 快权重优化可能增加计算开销，且对任务反馈质量敏感，需谨慎设计。\n• 复现难度: 中等，需实现双权重训练和上下文优化，但基于标准LLM框架。",
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.12483v1",
-    "title": "Beyond GRPO and On-Policy Distillation: An Empirical Sparse-to-Dense Reward Principle for Language-Model Post-Training",
-    "pdf_url": "https://arxiv.org/pdf/2605.12483v1",
-    "published": "2026-05-12",
-    "crawled_at": "2026-05-13 21:13:19",
-    "ai_score": 7.5,
-    "translated_title": "超越GRPO与在线策略蒸馏：语言模型后训练的实证稀疏到密集奖励原则",
-    "summary_en": [
-      "• Model Architecture: Uses a sparse-to-dense reward principle where a strong teacher model (e.g., 8B) is first trained with sparse RL (GRPO) on verifiable data, then its behavior is transferred to a smaller student (e.g., 1.7B) via dense token-level supervision (OPD).",
-      "• Data used: Verifiable math problems (e.g., MATH dataset) with labeled ground-truth answers; no additional unlabeled data required.",
-      "• Performance metrics: On Qwen3-1.7B student, the bridge (RL teacher + OPD) achieves 78.5% on MATH after student-side GRPO, outperforming direct GRPO on student (75.4%) and a replay control by 2.8 points.",
-      "• Key finding: Sparse reward should be used for teacher-side exploration; dense reward for student compression; student-side sparse RL only after the bridge.",
-      "• Ablation: Forward-KL warmup on teacher rollouts followed by OPD on student rollouts consistently gives best results."
-    ],
-    "summary_cn": [
-      "• 核心模型: 采用稀疏到密集奖励原则，先用稀疏RL（GRPO）训练强教师模型（如8B），再通过密集token级监督（OPD）将行为压缩到小模型（如1.7B）。",
-      "• 数据来源: 使用可验证数学问题（如MATH数据集），仅需标注答案，无需额外无标签数据。",
-      "• 主要结论: 在Qwen3-1.7B学生模型上，桥接方法（RL教师+OPD）后接学生侧GRPO达到78.5%准确率，优于直接学生GRPO（75.4%）和重放控制（+2.8点）。",
-      "• 关键发现: 稀疏奖励应用于教师探索，密集奖励用于学生压缩；学生侧稀疏RL仅在桥接后有效。",
-      "• 消融实验: 教师rollout上的前向KL预热后接学生rollout上的OPD效果最佳。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: High. The principle of using scarce labeled data on stronger models first can improve downstream performance without extra data, a clear edge for LLM-based trading strategies.",
-      "• Implementation Risk: Medium. Requires careful tuning of RL and distillation hyperparameters; the bridge is sensitive to teacher quality and KL warmup.",
-      "• Novelty: Moderate. The idea of sparse-to-dense reward is not entirely new but the empirical demonstration on math tasks with clear allocation rule is valuable.",
-      "• Scalability: Good. The method works across different model sizes (1.7B, 8B, 14B) and can be applied to other verifiable domains.",
-      "• Reproducibility: High. Uses open-source models (Qwen3, Llama) and standard datasets (MATH); code likely available."
-    ],
-    "verdict_cn": [
-      "• 创新点: 提出稀疏到密集奖励分配原则，将GRPO和OPD统一为不同密度奖励，而非独立方法。",
-      "• 实盘坑: 桥接过程对教师模型质量敏感，若教师RL训练不足，桥接可能无效；学生侧RL需在桥接后，否则收益有限。",
-      "• 复现难度: 中等。需复现GRPO和OPD流程，且KL预热超参数需调优，但模型和数据均开源。",
-      "• 交易应用: 可用于LLM交易策略的模型压缩，用大模型探索策略，小模型执行，降低推理成本。",
-      "• 局限性: 仅验证数学任务，对非可验证任务（如文本生成）适用性未知。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.12477v1",
-    "title": "MEME: Multi-entity & Evolving Memory Evaluation",
-    "pdf_url": "https://arxiv.org/pdf/2605.12477v1",
-    "published": "2026-05-12",
-    "crawled_at": "2026-05-13 21:13:27",
-    "ai_score": 7.5,
-    "translated_title": "MEME：多实体与演化记忆评估",
-    "summary_en": "• Model Architecture: Evaluates six memory systems across three paradigms (e.g., file-based, vector DB, LLM-native) on multi-entity and evolving memory tasks.\n• Data used: 100 controlled episodes with synthetic narratives involving multiple entities, updates, deletions, and dependency reasoning.\n• Performance metrics: Accuracy on six tasks (e.g., Cascade 3%, Absence 1% for dependency reasoning under default config; static retrieval up to ~90%).\n• Key finding: All systems fail on dependency reasoning; only file-based agent with Claude Opus 4.7 partially closes gap at ~70x cost.\n• Code/data: Publicly available at https://seokwonjung-jay.github.io/meme-eval/.",
-    "summary_cn": "• 核心模型: 评估了三种记忆范式下的六种记忆系统（如基于文件、向量数据库、LLM原生），针对多实体和演化记忆任务。\n• 数据来源: 100个受控情节，包含多实体、更新、删除和依赖推理的合成叙事。\n• 主要结论: 所有系统在依赖推理任务上表现崩溃（Cascade 3%，Absence 1%），静态检索可达~90%；仅基于文件的代理配合Claude Opus 4.7部分弥补差距，但成本增加~70倍。\n• 代码/数据: 公开可用。",
-    "verdict_en": "• Alpha Potential: Low for direct trading; but insights on memory failures could inform agent-based strategies requiring long-term context.\n• Implementation Risk: High; dependency reasoning collapse suggests current LLM agents unreliable for complex multi-step tasks.\n• Novelty: High; first benchmark to jointly test multi-entity and evolving memory, revealing critical blind spots.\n• Practicality: Low; best solution is cost-prohibitive, limiting real-world deployment.",
-    "verdict_cn": "• 创新点: 首个联合测试多实体和演化记忆的基准，揭示了依赖推理的严重盲点。\n• 实盘坑: 所有系统在依赖推理上几乎失效，直接用于交易策略风险极高；成本高昂的方案不具可扩展性。\n• 复现难度: 中等；代码公开，但需要大量计算资源复现最优结果。\n• 建议: 关注其方法论，但当前结果不适合直接量化应用。",
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.12476v1",
-    "title": "Routers Learn the Geometry of Their Experts: Geometric Coupling in Sparse Mixture-of-Experts",
-    "pdf_url": "https://arxiv.org/pdf/2605.12476v1",
-    "published": "2026-05-12",
-    "crawled_at": "2026-05-13 21:13:35",
-    "ai_score": 7.5,
-    "translated_title": "路由器学习其专家的几何结构：稀疏混合专家中的几何耦合",
-    "summary_en": [
-      "• Model Architecture: Sparse Mixture-of-Experts (SMoE) with a router and multiple expert networks; the router selects top-k experts for each token.",
-      "• Data used: Trained on language modeling tasks; specific dataset not mentioned, but likely large-scale text corpora (e.g., C4, The Pile).",
-      "• Performance metrics: Load imbalance, perplexity, expert neuron activation correlation with router scores.",
-      "• Key finding: Router and expert weights share gradient directions, forming geometric coupling that aids specialization; auxiliary load-balancing losses disrupt this coupling.",
-      "• Proposed method: Online K-Means router (parameter-free) achieves low load imbalance with modest perplexity increase, demonstrating coupling's importance."
-    ],
-    "summary_cn": [
-      "• 核心模型: 稀疏混合专家（SMoE）模型，包含路由器和多个专家网络；路由器为每个token选择top-k专家。",
-      "• 数据来源: 语言建模任务，未明确指定数据集，但可能使用大规模文本语料（如C4、The Pile）。",
-      "• 主要结论: 路由器和专家权重共享梯度方向，形成几何耦合，促进专业化；辅助负载均衡损失会破坏这种耦合。",
-      "• 创新方法: 无参数在线K-Means路由器，仅基于余弦相似度分配token，实现低负载不均衡且困惑度仅小幅增加。"
-    ],
-    "verdict_en": [
-      "• Alpha Potential: Low direct alpha; focuses on model interpretability and training efficiency, not trading strategies.",
-      "• Implementation Risk: High; requires modifying SMoE training pipeline, which is complex and computationally expensive.",
-      "• Novelty: High; reveals geometric coupling mechanism in routers, offering insights for improving MoE training without auxiliary losses.",
-      "• Relevance: Indirect; could inspire more efficient LLM architectures for NLP tasks in quant workflows."
-    ],
-    "verdict_cn": [
-      "• 创新点: 首次揭示路由器与专家之间的几何耦合机制，为改进MoE训练提供新视角。",
-      "• 实盘坑: 直接交易价值低，需大量计算资源复现，且仅适用于MoE架构。",
-      "• 复现难度: 高，需深入理解SMoE训练细节，且无公开代码。",
-      "• 潜在应用: 可优化NLP模型训练效率，间接提升基于LLM的量化策略性能。"
-    ],
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.12471v1",
-    "title": "KV-Fold: One-Step KV-Cache Recurrence for Long-Context Inference",
-    "pdf_url": "https://arxiv.org/pdf/2605.12471v1",
-    "published": "2026-05-12",
-    "crawled_at": "2026-05-13 21:13:42",
-    "ai_score": 7.5,
-    "translated_title": "KV-Fold：用于长上下文推理的单步KV缓存循环",
-    "summary_en": "• Model Architecture: KV-Fold treats the KV cache as an accumulator in a left fold over sequence chunks, applying a one-step recurrence without modifying the model.\n• Data used: The paper uses the needle-in-a-haystack benchmark with contexts from 16K to 128K tokens, and chain depths up to 511 on Llama-3.1-8B.\n• Performance metrics: Achieves 100% exact-match retrieval across 152 trials, remains within memory limits of a single 40GB GPU, and shows stable drift that saturates into a plateau insensitive to numerical precision.",
-    "summary_cn": "• 核心模型: KV-Fold将KV缓存视为序列块上左折叠的累加器，通过单步循环实现长上下文推理，无需修改模型或训练。\n• 数据来源: 在Llama-3.1-8B模型上使用针在干草堆基准测试，上下文长度16K至128K令牌，链深度达511。\n• 主要结论: 在152次试验中实现100%精确匹配检索，单块40GB GPU内存限制内运行，且漂移稳定并饱和为平台，对数值精度不敏感。",
-    "verdict_en": "• Alpha Potential: Low direct alpha, but enables long-context inference for LLM-based trading strategies, potentially improving reasoning over long financial documents.\n• Implementation Risk: Low, as it is training-free and requires only standard forward passes; however, integration with existing LLM pipelines may need careful handling.\n• Novelty: Moderate; repurposes existing KV cache concatenation for recurrence, but the stability analysis and empirical results are valuable.",
-    "verdict_cn": "• 创新点: 将函数式编程中的foldl概念引入KV缓存管理，实现无需训练的长上下文推理，思路新颖但技术细节简单。\n• 实盘坑: 对于金融时序数据，长上下文可能引入噪声，且实际部署中需考虑推理速度和缓存管理开销。\n• 复现难度: 低，只需标准Transformer推理，但需注意数值精度和缓存大小控制。",
-    "ai_strategy": "NLP/LLM",
-    "journal_info": {
-      "name": "ArXiv Preprint",
-      "status": "Preprint"
-    }
-  },
-  {
-    "id": "2605.12466v1",
-    "title": "Solve the Loop: Attractor Models for Language and Reasoning",
-    "pdf_url": "https://arxiv.org/pdf/2605.12466v1",
-    "published": "2026-05-12",
-    "crawled_at": "2026-05-13 21:13:50",
-    "ai_score": 8.5,
-    "translated_title": "解决循环：用于语言和推理的吸引子模型",
-    "summary_en": "• Model Architecture: Attractor Models consist of a backbone module that proposes output embeddings and an attractor module that refines them by solving for fixed points via implicit differentiation, enabling constant training memory and adaptive iteration depth.\n• Data used: For language modeling, standard pretraining datasets (e.g., C4, Wikipedia) are used; for reasoning, synthetic tasks like Sudoku-Extreme and Maze-Hard with approximately 1000 examples.\n• Performance metrics: In language modeling, perplexity improves up to 46.6% and downstream accuracy up to 19.7% over baselines; a 770M model outperforms a 1.3B Transformer. On reasoning, 27M model achieves 91.4% on Sudoku-Extreme and 93.1% on Maze-Hard, surpassing frontier models.\n• Key finding: Equilibrium internalization allows removing the solver at inference with minimal degradation.",
-    "summary_cn": "• 核心模型: 吸引子模型由主干模块和吸引子模块组成，通过隐式微分求解不动点，训练内存恒定且迭代深度自适应。\n• 数据来源: 语言建模使用标准预训练数据（如C4、Wikipedia）；推理任务使用合成数据（Sudoku-Extreme、Maze-Hard），约1000个样本。\n• 主要结论: 语言建模中困惑度降低高达46.6%，下游准确率提升19.7%；770M模型超越1.3B Transformer。推理任务中27M模型在Sudoku-Extreme上达91.4%，Maze-Hard上达93.1%，超越前沿模型。\n• 创新现象: 平衡内化使得推理时可移除求解器，性能几乎无损。",
-    "verdict_en": "• Alpha Potential: High for reasoning tasks where traditional models fail; language modeling gains are significant but may be incremental for large-scale systems.\n• Implementation Risk: Implicit differentiation and fixed-point solving require careful engineering; training stability and convergence may be tricky.\n• Novelty: High novelty in combining attractor dynamics with transformer architectures and demonstrating equilibrium internalization.\n• Scalability: Promising for scaling to larger models with reduced training cost, but inference efficiency needs verification.\n• Practicality: The adaptive depth and constant memory are attractive for deployment, but the attractor module adds complexity.",
-    "verdict_cn": "• 创新点: 将吸引子动力学与Transformer结合，通过隐式微分实现固定点求解，训练内存恒定，迭代深度自适应，并发现平衡内化现象。\n• 实盘坑: 隐式微分和不动点求解工程实现复杂，训练稳定性存疑；推理时移除求解器可能对某些任务不鲁棒。\n• 复现难度: 高，需要自定义反向传播和固定点求解器，对框架支持要求高。\n• 策略价值: 在推理任务上alpha潜力大，但语言建模改进可能被大模型缩放定律稀释。\n• 风险: 模型收敛性和超参数敏感度未知，需大量调参。",
-    "ai_strategy": "Deep-Learning",
-    "journal_info": {
-      "name": "NeurIPS",
-      "status": "Under Review"
     }
   }
 ]
